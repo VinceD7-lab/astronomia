@@ -111,3 +111,8 @@
 .prose figure.schema figcaption{font-size:.9rem;color:var(--doux);margin-top:.6rem;line-height:1.5}
 .prose figure.schema text{font-family:var(--lecture)}
 @media print{.prose figure.schema{break-inside:avoid}}
+
+/* vidéos du cours (converties en MP4 H.264) */
+.prose figure.video{margin:1.6rem 0;text-align:center}
+.prose figure.video video{display:inline-block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--trait);background:#000}
+.prose figure.video figcaption{font-size:.9rem;color:var(--doux);margin-top:.5rem}

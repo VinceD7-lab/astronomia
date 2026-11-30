@@ -1,0 +1,124 @@
+---
+/**
+ * Âge d’un amas ouvert : toutes les étoiles naissent ensemble sur la Séquence Principale ; les plus massives
+ * l’épuisent les premières et partent vers la branche des géantes. Le « coude » du diagramme HR donne l’âge.
+ * Remplace l’applet Java « diagHR » du site d’origine. Durées de vie : 10 · M^−2,5 milliards d’années.
+ */
+import { typesSpectraux } from '../../lib/etoiles';
+const X = (T: number) => 60 + ((Math.log10(40000) - Math.log10(T)) / (Math.log10(40000) - Math.log10(2800))) * 510;
+const Y = (Mv: number) => 30 + ((Mv + 8) / 20) * 260;
+---
+<div class="sim ageamas" data-ageamas data-pagefind-ignore>
+  <svg viewBox="0 0 600 340" role="img" aria-label="Diagramme HR d’un amas ouvert : les étoiles quittent la Séquence Principale par ordre de masse décroissante, ce qui forme un coude dont la position donne l’âge de l’amas.">
+    <g class="axes">
+      <line x1="60" y1="290" x2="575" y2="290" /><line x1="60" y1="30" x2="60" y2="290" />
+      {[30000, 10000, 6000, 4000, 3000].map((T) => <><line x1={X(T)} y1="290" x2={X(T)} y2="295" /><text x={X(T)} y="308" text-anchor="middle" class="etiq doux">{T.toLocaleString('fr-FR')} K</text></>)}
+      {[-5, 0, 5, 10].map((m) => <><line x1="55" y1={Y(m)} x2="60" y2={Y(m)} /><text x="50" y={Y(m) + 4} text-anchor="end" class="etiq doux">{m > 0 ? `+${m}` : m < 0 ? `−${-m}` : '0'}</text></>)}
+      {typesSpectraux.map((t) => <text x={X(t.T)} y="326" text-anchor="middle" class="etiq type">{t.type}</text>)}
+      <text x="575" y="326" text-anchor="end" class="etiq doux">type</text>
+      <text x="66" y="22" class="etiq doux">magnitude absolue</text>
+    </g>
+    <path data-sp class="sp" />
+    <text data-age x="570" y="52" text-anchor="end" class="etiq age"></text>
+    <text data-coude x="570" y="72" text-anchor="end" class="etiq doux"></text>
+    <g data-etoiles></g>
+  </svg>
+  <div class="controls">
+    <label>Âge de l’amas (échelle logarithmique) <input data-age-in type="range" min="0" max="1000" step="1" value="0" /><output data-age-out></output></label>
+    <div class="boutons">
+      <button type="button" data-creer>Créer un amas</button>
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-sp>–</b><span>étoiles sur la Séquence Principale</span></div>
+    <div><b data-res-g>–</b><span>géantes</span></div>
+    <div><b data-res-fin>–</b><span>étoiles mortes</span></div>
+  </div>
+  <p class="legende">Cinq étoiles par type spectral, de masses voisines. Le temps s’écoule sur une échelle logarithmique, de 1 million à 30 milliards d’années, pour que les étoiles de toutes les masses évoluent dans l’animation. Les étoiles mortes deviennent des naines blanches (en bas à gauche), ou explosent en supernovæ pour les plus massives.</p>
+</div>
+
+<style is:global>
+  .ageamas .axes line{stroke:var(--doux)}
+  .ageamas .sp{fill:none;stroke:var(--trait);stroke-width:14;stroke-linecap:round;opacity:.8}
+  .ageamas .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .ageamas .etiq.doux{fill:var(--doux)}
+  .ageamas .type{font-size:13px;fill:var(--sodium)}
+  .ageamas .age{font-size:16px;fill:var(--sodium)}
+  .ageamas [data-etoiles] circle{stroke:var(--doux);stroke-width:.6}
+</style>
+
+<script>
+  import { typesSpectraux, dureeVie } from '../../lib/etoiles';
+  import { animer, fmt } from '../../lib/animation';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const X = (T: number) => 60 + ((Math.log10(40000) - Math.log10(T)) / (Math.log10(40000) - Math.log10(2800))) * 510;
+  const Y = (Mv: number) => 30 + ((Mv + 8) / 20) * 260;
+  const LOG_MIN = 6, LOG_MAX = Math.log10(3e10); // âge en années
+  const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+
+  // Séquence Principale : température et magnitude interpolées en log de la masse
+  const tableau = [...typesSpectraux].reverse();
+  function surSP(M: number) {
+    const lm = Math.log10(M);
+    let k = 0;
+    while (k < tableau.length - 2 && Math.log10(tableau[k + 1].masse) < lm) k++;
+    const a = tableau[k], b = tableau[k + 1], u = (lm - Math.log10(a.masse)) / (Math.log10(b.masse) - Math.log10(a.masse));
+    return { T: 10 ** lerp(Math.log10(a.T), Math.log10(b.T), u), Mv: lerp(a.Mv, b.Mv, u) };
+  }
+  // géante rouge : plus lumineuse pour les étoiles massives (supergéantes)
+  const geante = (M: number) => ({ T: 3700, Mv: Math.max(-7.5, -0.5 - 2.6 * Math.log10(M) * 2) });
+  const couleur = (T: number) => (T > 20000 ? '#9bb0ff' : T > 9000 ? '#cad7ff' : T > 6500 ? '#f8f7ff' : T > 5300 ? '#fff4ea' : T > 4000 ? '#ffd2a1' : '#ffb56c');
+
+  document.querySelectorAll<HTMLElement>('[data-ageamas]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inAge = q<HTMLInputElement>('[data-age-in]'), groupe = q<SVGGElement>('[data-etoiles]');
+    let etoiles: { M: number; vie: number; c: SVGCircleElement; j: number }[] = [];
+    let logAge = LOG_MIN;
+
+    // tracé de la Séquence Principale, en fond
+    let d = '';
+    for (let i = 0; i <= 60; i++) { const M = 10 ** lerp(Math.log10(0.3), Math.log10(30), i / 60), p = surSP(M); d += `${i ? 'L' : 'M'}${X(p.T).toFixed(1)} ${Y(p.Mv).toFixed(1)}`; }
+    q('[data-sp]').setAttribute('d', d);
+
+    function creer() {
+      groupe.replaceChildren();
+      etoiles = [];
+      for (const t of typesSpectraux) for (let k = 0; k < 5; k++) {
+        const M = t.masse * (0.8 + 0.1 * k + Math.random() * 0.05), c = document.createElementNS(NS, 'circle');
+        groupe.append(c);
+        etoiles.push({ M, vie: dureeVie(M) * 1e9, c, j: Math.random() });
+      }
+      logAge = LOG_MIN; dessine();
+    }
+    function dessine() {
+      const age = 10 ** logAge;
+      let nSP = 0, nG = 0, nF = 0, coude = '';
+      for (const e of etoiles) {
+        const sp = surSP(e.M), g = geante(e.M), u = age / e.vie;
+        let T = sp.T, Mv = sp.Mv, r = 3 + Math.log10(e.M + 1) * 3, vis = 1;
+        if (u < 1) { nSP++; Mv -= 0.6 * u; }                                       // lent éclaircissement sur la SP
+        else if (u < 1.15) { nG++; const v = (u - 1) / 0.15; T = 10 ** lerp(Math.log10(sp.T), Math.log10(g.T), v); Mv = lerp(sp.Mv - 0.6, g.Mv, v); r *= 1 + v; }
+        else { nF++; if (e.M > 8) vis = 0; else { T = 12000 + 14000 * e.j; Mv = 10.5 + e.j; r = 2.5; } }
+        e.c.setAttribute('cx', X(T).toFixed(1)); e.c.setAttribute('cy', Y(Mv).toFixed(1)); e.c.setAttribute('r', r.toFixed(1));
+        e.c.setAttribute('fill', couleur(T)); e.c.setAttribute('opacity', String(vis));
+      }
+      // type spectral au coude : le plus massif encore sur la Séquence Principale
+      for (const t of typesSpectraux) if (dureeVie(t.masse) * 1e9 > age) { coude = t.type; break; }
+      q('[data-age]').textContent = age >= 1e9 ? `${fmt(age / 1e9, 1)} milliards d’années` : `${fmt(age / 1e6, 0)} millions d’années`;
+      q('[data-coude]').textContent = coude ? `coude de la Séquence Principale : type ${coude}` : '';
+      q('[data-age-out]').textContent = q('[data-age]').textContent;
+      q('[data-res-sp]').textContent = String(nSP); q('[data-res-g]').textContent = String(nG); q('[data-res-fin]').textContent = String(nF);
+      inAge.value = String(Math.round(((logAge - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 1000));
+    }
+    const { relancer } = animer(root, q('[data-lecture]'), (dt) => {
+      if (logAge >= LOG_MAX) return;
+      logAge = Math.min(LOG_MAX, logAge + dt * 0.18);
+      dessine();
+    });
+    inAge.addEventListener('input', () => { logAge = LOG_MIN + (+inAge.value / 1000) * (LOG_MAX - LOG_MIN); dessine(); });
+    q('[data-creer]').addEventListener('click', () => { creer(); relancer(); });
+    creer();
+  });
+</script>

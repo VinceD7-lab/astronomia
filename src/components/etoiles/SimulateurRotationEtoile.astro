@@ -1,0 +1,144 @@
+---
+/**
+ * Rotation d’une étoile et élargissement de ses raies spectrales par effet Doppler : le bord qui s’approche
+ * décale la lumière vers le bleu, celui qui s’éloigne vers le rouge. Seule compte la vitesse projetée sur la ligne
+ * de visée. Remplace l’animation « Rotation du Soleil » du site d’origine.
+ */
+const raies = [[656.3, 'Hα'], [486.1, 'Hβ'], [434.0, 'Hγ'], [410.2, 'Hδ']] as const;
+const id = 'rs-' + Math.random().toString(36).slice(2, 8);
+const SX = (l: number) => 20 + ((l - 390) / (690 - 390)) * 560; // position d’une longueur d’onde sur le spectre
+---
+<div class="sim rotsol" data-rotsol data-pagefind-ignore>
+  <svg viewBox="0 0 600 340" role="img" aria-label="Une étoile tachée tourne sur elle-même ; à droite, le profil de la raie H-alpha s’élargit avec la vitesse de rotation ; en bas, le spectre et ses quatre raies de l’hydrogène.">
+    <defs>
+      <radialGradient id={`${id}-disque`}><stop offset="0" stop-color="#ffe9a8" /><stop offset=".75" stop-color="#f7b955" /><stop offset="1" stop-color="#d9822b" /></radialGradient>
+      <linearGradient id={`${id}-spectre`} x1="0" x2="1">
+        <stop offset="0" stop-color="#6a3ad0" /><stop offset=".15" stop-color="#3b5bff" /><stop offset=".33" stop-color="#22b5d6" />
+        <stop offset=".5" stop-color="#3fd35a" /><stop offset=".65" stop-color="#f2e23b" /><stop offset=".8" stop-color="#f39a2b" /><stop offset="1" stop-color="#d8262b" />
+      </linearGradient>
+      <clipPath id={`${id}-clip`}><circle cx="130" cy="120" r="95" /></clipPath>
+    </defs>
+    <circle cx="130" cy="120" r="95" fill={`url(#${id}-disque)`} />
+    <g data-taches clip-path={`url(#${id}-clip)`}></g>
+    <line data-axe class="axe" />
+    <g class="fleches">
+      <line x1="40" y1="232" x2="80" y2="232" class="bleu" /><text x="60" y="250" text-anchor="middle" class="etiq bleu-t">vers nous</text>
+      <line x1="180" y1="232" x2="220" y2="232" class="rouge" /><text x="200" y="250" text-anchor="middle" class="etiq rouge-t">s’éloigne</text>
+    </g>
+    <text x="300" y="18" class="etiq doux">Profil de la raie Hα (zoom)</text>
+    <g class="axes"><line x1="300" y1="190" x2="590" y2="190" /><line x1="445" y1="30" x2="445" y2="194" class="grille" /></g>
+    <g data-grad-profil></g>
+    <path data-profil class="profil" />
+    <rect x="20" y="262" width="560" height="44" fill={`url(#${id}-spectre)`} />
+    <g data-raies>{raies.map(([l]) => <rect x={SX(l) - 0.75} y="262" width="1.5" height="44" class="raie" />)}</g>
+    {raies.map(([l, n]) => <text x={SX(l)} y="322" text-anchor="middle" class="etiq doux">{n}</text>)}
+    <text x="20" y="338" class="etiq doux">390 nm</text><text x="580" y="338" class="etiq doux" text-anchor="end">690 nm</text>
+  </svg>
+  <div class="controls">
+    <label>Vitesse à l’équateur <input data-v type="range" min="2" max="300" step="1" value="2" /><output data-v-out></output></label>
+    <label>Inclinaison de l’axe vers nous <input data-i type="range" min="0" max="90" step="1" value="0" /><output data-i-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-v-preset="2" data-i-preset="7">Soleil</button>
+      <button type="button" data-v-preset="286" data-i-preset="33">Altaïr</button>
+      <button type="button" data-v-preset="236" data-i-preset="85">Véga, vue par le pôle</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-vp>–</b><span>vitesse projetée v sin i</span></div>
+    <div><b data-res-ha>–</b><span>largeur de Hα</span></div>
+    <div><b data-res-rel>–</b><span>largeur relative Δλ / λ</span></div>
+  </div>
+  <p class="legende">Véga tourne presque aussi vite qu’Altaïr, mais on la voit par le pôle : ses raies restent fines. Inclinaison 0° : l’axe de rotation est dans le plan du ciel (on voit l’équateur par la tranche) ; 90° : on regarde l’étoile par le pôle, et la rotation n’élargit plus les raies. Sur le spectre, l’élargissement est exagéré 20 fois pour être visible.</p>
+</div>
+
+<style is:global>
+  .rotsol .axe{stroke:var(--texte);stroke-width:1.2;stroke-dasharray:6 4}
+  .rotsol .tache{fill:#5b2a10;opacity:.85}
+  .rotsol .fleches line{stroke-width:3}
+  .rotsol .bleu{stroke:#3b6bff}.rotsol .rouge{stroke:#e0333b}
+  .rotsol .bleu-t{fill:#5b85ff}.rotsol .rouge-t{fill:#ff5a62}
+  .rotsol .axes line{stroke:var(--doux)}
+  .rotsol .axes .grille{stroke:var(--trait);stroke-dasharray:3 4}
+  .rotsol .profil{fill:none;stroke:var(--sodium);stroke-width:2.2}
+  .rotsol .raie{fill:#000;opacity:.8}
+  .rotsol .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .rotsol .etiq.doux{fill:var(--doux)}
+</style>
+
+<script>
+  import { largeurRotation } from '../../lib/etoiles';
+  import { animer, fmt } from '../../lib/animation';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const RAIES = [656.3, 486.1, 434.0, 410.2];
+  const SX = (l: number) => 20 + ((l - 390) / (690 - 390)) * 560;
+  const RAD = Math.PI / 180;
+  // taches : latitude (°) et longitude de départ (°), comme dans l’animation d’origine
+  const TACHES = [[0, 0], [20, 60], [-10, 140], [8, 190], [-15, 250], [11, 320]];
+  const DEMI = 1.5; // demi-largeur de la fenêtre du profil, en nm
+
+  document.querySelectorAll<HTMLElement>('[data-rotsol]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inV = q<HTMLInputElement>('[data-v]'), inI = q<HTMLInputElement>('[data-i]');
+    const taches = q<SVGGElement>('[data-taches]');
+    const rects = [...root.querySelectorAll<SVGRectElement>('[data-raies] rect')];
+    let phase = 0;
+
+    // graduations du profil
+    const grad = q<SVGGElement>('[data-grad-profil]');
+    for (const d of [-1, -0.5, 0, 0.5, 1]) {
+      const x = 445 + (d / DEMI) * 145, t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', String(x)); t.setAttribute('y', '206'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'etiq doux');
+      t.textContent = d === 0 ? '656,3' : (d > 0 ? '+' : '−') + fmt(Math.abs(d), 1);
+      grad.append(t);
+    }
+    const legendeNm = document.createElementNS(NS, 'text');
+    legendeNm.setAttribute('x', '590'); legendeNm.setAttribute('y', '222'); legendeNm.setAttribute('text-anchor', 'end'); legendeNm.setAttribute('class', 'etiq doux');
+    legendeNm.textContent = 'écart en nm'; grad.append(legendeNm);
+
+    function dessine() {
+      const v = +inV.value, inc = +inI.value * RAD, iObs = 90 - +inI.value; // i : angle entre l’axe et la ligne de visée
+      // étoile : taches projetées sur le disque (axe incliné vers l’observateur)
+      taches.replaceChildren();
+      for (const [lat, lon] of TACHES) {
+        const l = lat * RAD, f = (lon * RAD + phase) % (2 * Math.PI);
+        const x = Math.cos(l) * Math.sin(f), yv = Math.sin(l), zv = Math.cos(l) * Math.cos(f);
+        const y = yv * Math.cos(inc) - zv * Math.sin(inc), z = zv * Math.cos(inc) + yv * Math.sin(inc);
+        if (z <= 0) continue;
+        const e = document.createElementNS(NS, 'ellipse');
+        e.setAttribute('cx', (130 + 95 * x).toFixed(1)); e.setAttribute('cy', (120 - 95 * y).toFixed(1));
+        e.setAttribute('rx', (9 * Math.sqrt(1 - x * x)).toFixed(1)); e.setAttribute('ry', (9 * Math.sqrt(1 - y * y)).toFixed(1));
+        e.setAttribute('class', 'tache'); taches.append(e);
+      }
+      const ax = q('[data-axe]'), h = 115 * Math.cos(inc);
+      ax.setAttribute('x1', '130'); ax.setAttribute('y1', (120 - h).toFixed(1)); ax.setAttribute('x2', '130'); ax.setAttribute('y2', (120 + h).toFixed(1));
+      // profil de Hα : raie propre gaussienne convoluée par le noyau de rotation (rotation rigide, sans assombrissement centre-bord)
+      const demi = largeurRotation(656.3, v, iObs) / 2, sigma = 0.03, noyau: number[] = [], N = 80;
+      for (let j = 0; j <= N; j++) { const u = -1 + (2 * j) / N; noyau.push(Math.sqrt(Math.max(0, 1 - u * u))); }
+      const somme = noyau.reduce((x, y) => x + y, 0);
+      let d = '';
+      for (let k = 0; k <= 290; k++) {
+        const dl = ((k - 145) / 145) * DEMI;
+        let prof = 0;
+        for (let j = 0; j <= N; j++) prof += noyau[j] * Math.exp(-(((dl - demi * (-1 + (2 * j) / N)) / sigma) ** 2) / 2);
+        prof = (0.85 * prof) / somme;
+        d += `${k ? 'L' : 'M'}${300 + k} ${(40 + 145 * prof).toFixed(1)}`;
+      }
+      q('[data-profil]').setAttribute('d', d);
+      // spectre : largeur des raies exagérée 20 fois
+      rects.forEach((r, k) => { const w = Math.max(1.5, (largeurRotation(RAIES[k], v, iObs) * 20 * 560) / 300); r.setAttribute('x', (SX(RAIES[k]) - w / 2).toFixed(1)); r.setAttribute('width', w.toFixed(1)); r.style.opacity = String(Math.max(0.25, 0.85 - w / 60)); });
+      const vp = v * Math.sin(iObs * RAD), larg = largeurRotation(656.3, v, iObs);
+      q('[data-v-out]').textContent = `${fmt(v, 0)} km/s`;
+      q('[data-i-out]').textContent = `${fmt(+inI.value, 0)}°`;
+      q('[data-res-vp]').textContent = `${fmt(vp, vp < 10 ? 1 : 0)} km/s`;
+      q('[data-res-ha]').textContent = `${fmt(larg, larg < 0.1 ? 3 : 2)} nm`;
+      q('[data-res-rel]').textContent = `${(larg / 656.3).toLocaleString('fr-FR', { maximumSignificantDigits: 2 })}`;
+    }
+    // la rotation affichée est accélérée, d’autant plus que la vitesse est grande
+    animer(root, q('[data-lecture]'), (dt) => { phase += dt * (0.25 + (+inV.value / 300) * 1.5); dessine(); });
+    inV.addEventListener('input', dessine); inI.addEventListener('input', dessine);
+    root.querySelectorAll<HTMLButtonElement>('[data-v-preset]').forEach((b) => b.addEventListener('click', () => { inV.value = b.dataset.vPreset!; inI.value = b.dataset.iPreset!; dessine(); }));
+    dessine();
+  });
+</script>

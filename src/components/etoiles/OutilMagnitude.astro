@@ -1,0 +1,71 @@
+---
+/**
+ * Calculette de la relation m − M = 5 log₁₀ d − 5 : on choisit la grandeur à calculer, les deux autres sont saisies.
+ * Remplace la calculette JavaScript du site d’origine (dont le calcul de la distance comportait une erreur de signe).
+ */
+const champs = [
+  ['M', 'Magnitude absolue M', '0.6'],
+  ['m', 'Magnitude apparente m', '15.8'],
+  ['d', 'Distance d (parsecs)', '10'],
+] as const;
+const nom = 'magn-' + Math.random().toString(36).slice(2, 8);
+---
+<div class="sim magn" data-magn data-pagefind-ignore>
+  <fieldset class="inconnue">
+    <legend>Grandeur à calculer</legend>
+    {champs.map(([k, l], i) => <label><input type="radio" name={nom} value={k} checked={i === 2} /> {l.split(' (')[0]}</label>)}
+  </fieldset>
+  <div class="controls">
+    {champs.map(([k, l, v]) => <label>{l} <input data-champ={k} type="number" step="any" value={v} inputmode="decimal" /></label>)}
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-formule>–</b><span>formule utilisée</span></div>
+    <div><b data-res>–</b><span>résultat</span></div>
+    <div><b data-res-module>–</b><span>module de distance m − M</span></div>
+  </div>
+</div>
+
+<style>
+  .magn .inconnue{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.85rem;color:var(--doux)}
+  .magn .inconnue legend{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem}
+  .magn .inconnue label{display:flex;gap:.35rem;align-items:center;color:var(--texte);cursor:pointer}
+  .magn input[type=radio]{accent-color:var(--oiii)}
+  .magn input[type=number]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+  .magn input[type=number]:read-only{border-style:dashed;color:var(--sodium)}
+</style>
+
+<script>
+  import { moduleDistance, distanceModule, PC_AL } from '../../lib/distances';
+  import { fmt } from '../../lib/animation';
+
+  const formules: Record<string, string> = { M: 'M = m − 5 log₁₀ d + 5', m: 'm = M + 5 log₁₀ d − 5', d: 'd = 10^((m − M + 5) / 5)' };
+
+  document.querySelectorAll<HTMLElement>('[data-magn]').forEach((root) => {
+    const champ = (k: string) => root.querySelector<HTMLInputElement>(`[data-champ="${k}"]`)!;
+    const q = (s: string) => root.querySelector(s)!;
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+    const arrondi = (x: number, n: number) => String(Math.round(x * 10 ** n) / 10 ** n);
+
+    function calcule() {
+      const inc = radios.find((r) => r.checked)!.value;
+      for (const k of ['M', 'm', 'd']) champ(k).readOnly = k === inc;
+      const M = +champ('M').value, m = +champ('m').value, d = +champ('d').value;
+      let res = '';
+      if (inc === 'd') {
+        const x = distanceModule(m, M); champ('d').value = arrondi(x, x < 100 ? 3 : 0);
+        res = x >= 1000 ? `${fmt(x / 1000, 2)} kpc, soit ${fmt((x * PC_AL) / 1000, 1)} milliers d’al` : `${fmt(x, 2)} pc, soit ${fmt(x * PC_AL, 1)} al`;
+      } else if (!(d > 0)) {
+        res = 'la distance doit être positive';
+      } else if (inc === 'M') {
+        const x = m - moduleDistance(d); champ('M').value = arrondi(x, 2); res = `M = ${fmt(x, 2)}`;
+      } else {
+        const x = M + moduleDistance(d); champ('m').value = arrondi(x, 2); res = `m = ${fmt(x, 2)}`;
+      }
+      q('[data-res-formule]').textContent = formules[inc];
+      q('[data-res]').textContent = res;
+      q('[data-res-module]').textContent = fmt(+champ('m').value - +champ('M').value, 2);
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener(i.type === 'radio' ? 'change' : 'input', calcule));
+    calcule();
+  });
+</script>

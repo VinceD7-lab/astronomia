@@ -1,0 +1,164 @@
+---
+title: Les étoiles doubles
+partie: 3
+chemin: 3eme_partie/etoilesDoubles.php
+maj: "18/08/2017"
+resume: "Doubles optiques et doubles vraies, astrométriques, photométriques et spectroscopiques : comment les reconnaître, et comment elles permettent de mesurer la masse des étoiles."
+---
+import Encadre from '../../../components/chapitre/Encadre.astro';
+import SimulateurCoupleEtoiles from '../../../components/etoiles/SimulateurCoupleEtoiles.astro';
+
+Les étoiles doubles sont des couples d’étoiles, apparents ou réels.
+
+Selon les moyens observationnels, on distingue quelques types d’étoiles doubles&#8239;:
+
+- *doubles optiques* - dues à la perspective&#8239;;
+- *doubles astrométriques* - observées par leur déplacement au cours du temps&#8239;;
+- *doubles photométriques* - montrant des variations de luminosité&#8239;;
+- *doubles spectroscopiques* - non observables directement, détectées par les variations du spectre&#8239;;
+
+Ce classement n’a aucune signification physique, puisqu’il est basé uniquement sur les différentes méthodes d’observation. Mais les propriétés physiques sont corrélées avec ces méthodes. Aussi, savoir qu’une étoile appartient à telle ou telle catégorie donne une information immédiate sur les propriétés accessibles, et font la pertinence de ce classement.
+
+## Doubles optiques, ou visuelles
+
+<span id="doubleVisuelle"></span>
+
+Ce sont des étoiles proches l’une de l’autre dans le ciel, par effet de perspective. Les étoiles occupent dans le ciel des positions aléatoires, car leur répartition est tout à fait quelconque. Il arrive quelquefois que deux étoiles se trouvent avoir une direction très voisine, alors que leurs distances sont assez différentes. Par effet de perspective, elles nous paraissent proches l’un de l’autre.
+
+De tels couples n’ont aucun intérêt sur le plan scientifique. Cependant, si un véritable couple (deux étoiles à très courte distance l’une de l’autre) est proche de la Terre, il peut être vu sous un aspect exactement semblable. Pour savoir si un tel couple visuel est dû à la perspective, il faut déterminer les distances des deux composantes.
+
+## Doubles vraies
+
+Les doubles vraies sont des couples d’étoiles liées par la gravité. Elles tournent autour de leur centre de gravité commun.
+
+Contrairement à ce que l’on a cru très longtemps, les étoiles doubles ne sont pas l’exception, mais la règle. Plus précisément, plus de 50 % des étoiles appartiennent à un système multiple, double, triple ou même quintuple. Nous verrons une étoile très connue qui à ce sujet est bien particulière&#8239;!
+
+Chaque étoile décrit une ellipse képlérienne, autour du centre de gravité du couple, qui est en un des foyers. Les excentricités de ces orbites sont égales.
+
+Soient E<sub>1</sub> et E<sub>2</sub> les étoiles. Notons a<sub>1</sub> et m<sub>1</sub> le demi grand axe et la masse de E<sub>1</sub>, a<sub>2</sub> et m<sub>2</sub> ceux de E<sub>2</sub>. Alors, le centre de masse est tel que&#8239;:
+
+m<sub>1</sub> a<sub>1</sub> = m<sub>2</sub> a<sub>2</sub>
+
+Plus la masse de E<sub>1</sub> est grande, plus petit sera son demi grand axe.
+
+Par exemple, si m<sub>1</sub> = 10 m<sub>2</sub>&#8239;: <br /> 10 m<sub>2</sub> a<sub>1</sub> = m<sub>2</sub> a<sub>2</sub> <br /> On peut simplifier par m<sub>2</sub> et on obtient&#8239;: a<sub>1</sub> = a<sub>2</sub> / 10
+
+<span id="cm"></span>
+
+Voici une animation montrant un couple d’étoiles de masses différentes (au départ m<sub>2</sub> = 2 m<sub>1</sub>, donc a<sub>1</sub> = 2 a<sub>2</sub>&#8239;; le rapport des masses est réglable), tournant autour de leur centre de gravité commun.
+
+<SimulateurCoupleEtoiles />
+
+L’animation permet de faire varier l’inclinaison des orbites, de 90° (les orbites sont vues de dessus), à 0° (elles sont vues exactement par la tranche). On peut également modifier l’excentricité des orbites. Il serait facile de démontrer qu’une ligne imaginaire joignant à tout instant les deux étoiles, devrait passer par le foyer commun (croix jaune) des orbites. L’animation permet de tracer ou non cette ligne pour le vérifier. Elle donne aussi la vitesse radiale de l’étoile 2, celle que mesure l’effet Doppler&#8239;: nulle quand les orbites sont vues de dessus, elle est maximale quand elles sont vues par la tranche.
+
+Si maintenant on se place dans un référentiel tel que l’une des étoiles (la plus massive par exemple) est fixe, alors l’autre décrit autour d’elle une orbite képlérienne aussi, mais son demi grand axe est la somme des deux vrais&#8239;:
+
+a = a<sub>1</sub> + a<sub>2</sub>
+
+Le bouton «&#8239;Référentiel lié à l’étoile 1&#8239;» de l’animation montre cette orbite relative.
+
+De plus, l’orbite n’est jamais vue dans les circonstances idéales de l’animation, mais en projection quelconque sur la ligne de visée.
+
+![](../../../assets/etoiles-doubles/KsiUMa.jpg)
+
+*ξ Ursæ Majoris*
+
+ξ UMa est une étoile proche, dont les deux composantes sont visibles. Sur ce schéma, remarquez que son orbite apparente, vue depuis la Terre, est bien une ellipse, mais que l’étoile principale n’est pas au foyer de cette ellipse. Ceci est un effet de perspective, et la déformation est fonction de l’inclinaison des orbites par rapport à la Terre. Un calcul permet de reconstruire l’orbite exacte, et donc de déterminer le demi grand axe a du couple. Cet effet de projection ne se produit pas dans l’animation, parce que le grand axe des deux orbites est toujours perpendiculaire à la ligne de visée.
+
+La valeur du demi grand axe de leur orbite, par rapport à la taille des étoiles, joue un rôle important dans les propriétés physiques. On parle de double lâche lorsque les composantes sont à des dizaines ou des centaines d’Unités Astronomiques (ce qui en fait déjà des étoiles très proches), et de couples serrés lorsque cette distance est inférieure à l’unité astronomique, tout en restant supérieure au rayon de l’étoile (sans quoi elles fusionnent).
+
+Dans un couple très serré, il peut y avoir échange de matière entre les deux composantes, mais ceci est une autre histoire, que nous verrons en étudiant les étoiles variables.
+
+## Doubles astrométriques
+
+<span id="doubleAstrometrique"></span>
+
+Les doubles que nous allons étudier maintenant sont de vrais couples, mais dans lesquels une seule composante, la plus brillante, est observable. Dans le cas contraire, ce seraient des couples optiques&#8239;! Mais l’étoile la plus brillante est assez proche de la Terre pour qu’on puisse analyser son mouvement propre.
+
+Toute étoile se déplace sur le fond du ciel, en ligne droite si on ne considère qu’un court intervalle de temps (quelques siècles...). Un couple n’échappe pas à la règle. Mais aucune des deux étoiles ne va suivre cette ligne idéale&#8239;; c’est le centre de masse qui la parcourra. Aussi, dans son mouvement elliptique autour du centre de masse, l’étoile principale va suivre une trajectoire ondulante, avec des boucles de part et d’autre de la trajectoire du centre de masse. Bien sûr, les deux boucles seront inégales, d’importance inversement proportionnelle aux masses des composantes.
+
+L’analyse de la trajectoire de Sirius a permi, dès 1830, de montrer que cette étoile est double, bien qu’il ait été impossible de voir le compagnon. Par des mesures astrophysiques, on a pu évaluer la masse de Sirius A. Et de son chemin dans le ciel déduire la masse du compagnon, Sirius B. On a vu que cette masse était de l’ordre d’une masse solaire, mais avec une luminosité très faible, alors indétectable. Il s’agissait donc d’une étoile de masse normale, mais beaucoup moins lumineuse qu’une étoile standard (de la Séquence Principale). L’explication était que sa surface était très petite, donc aussi son rayon. Il s’agissait d’une toute petite étoile. C’est la première [naine blanche](https://astronomia.fr/4eme_partie/nainesBlanches.php) détectée.
+
+## Doubles photométriques
+
+<span id="doublePhotometrique"></span>
+
+La méthode d’observation est ici la mesure de la quantité de lumière reçue, à l’aide d’une cellule photoélectrique autrefois, d’une camera CCD aujourd’hui. Lorsque la luminosité varie dans le temps de manière cyclique, avec des périodes où la lumière est constante, et deux minima, on en déduit qu’il s’agit d’une binaire.
+
+Les doubles photométriques montrent le cas où une étoile passe devant l’autre, produisant des éclipses. La luminosité étant de ce fait variable, on nomme ces étoiles [variables à éclipses](https://astronomia.fr/3eme_partie/variables/varEclipses.php). Nous les étudierons donc avec les autres variables.
+
+## Doubles spectroscopiques
+
+<span id="doubleSpectroscopique"></span>
+
+Les doubles spectroscopiques sont des étoiles apparemment simples, et ne montrant pas de variations significatives de la luminosité (il n’y a pas d’éclipses). Mais lorsqu’on prend un spectre de leur lumière, on observe parfois un dédoublement des raies spectrales. Si ce dédoublement est permanent, et périodique, on l’explique par la présence de deux étoiles, dont la vitesse par rapport à la Terre est différente, impliquant un effet Doppler lui aussi différent. C’est un couple d’étoiles vue en perspective. La vitesse des deux étoiles varie périodiquement au cours du temps, et les raies spectrales aussi. Voyez [l’animation](https://astronomia.fr/3eme_partie/variables/varEclipses_java/vEclipseSP_java/vEclipsesSp.html) explicative de ce phénomène.
+
+Si l’inclinaison de l’orbite par rapport à la Terre est assez faible, les étoiles s’éclipsent mutuellement, et on peut les détecter aussi comme doubles photométriques. Alors, ce sont des étoiles variables. Aussi, nous verrons l’explication des doubles spectroscopiques en étudiant les étoiles variables (l’animation indiquée ci-dessus explique également ce cas).
+
+## Masse
+
+Les étoiles doubles présentent un intérêt capital en astrophysique. Comment déterminer la masse d’une étoile&#8239;? Certainement pas en observant sa lumière. En fait, il n’existe qu’une seule façon **directe** de le faire&#8239;: déterminer son influence gravitationnelle sur un objet en orbite autour. C’est de cette façon qu’on a mesuré les masses des planètes, en observant le ballet de leurs satellites. La loi de la Gravitation Universelle de Newton permet de calculer la masse en fonction des paramètres de l’orbite.
+
+Toute la physique des étoiles est basée sur la connaissance de leur masse (théorème de Vogt-Russel), et celle-ci est le paramètre le plus important, qui détermine leur évolution. Heureusement, il y a suffisamment d’étoiles doubles de tous les types spectraux proches de la Terre, qui permettent de connaître les masses des étoiles de tous types. A partir de là, l’étude des étoiles a pu se faire.
+
+Considérons un couple orbital dont on puisse mesurer la période T, ainsi que les deux demi grands-axes apparents a<sub>1</sub> et a<sub>2</sub> (voir plus haut). Nous avons déjà les deux équations&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>a = a<sub>1</sub> + a<sub>2</sub></td><td></td><td>et</td><td></td><td>m<sub>1</sub> a<sub>1</sub> = m<sub>2</sub> a<sub>2</sub></td></tr>
+</tbody>
+</table>
+</div>
+
+a<sub>1</sub> et a<sub>2</sub> étant connus (mesurés sur le ciel), on calcule a et le rapport m<sub>1</sub> / m<sub>2</sub> = a<sub>2</sub> / a<sub>1</sub>&#8239;; désignons par r ce rapport r = m<sub>1</sub> / m<sub>2</sub>, qui est donc mesuré.
+
+Les deux objets suivent les lois de Kepler, et en particulier la troisième qui lie le demi grand-axe et la période&#8239;:
+
+a<sup>3</sup> / T<sup>2</sup> = m<sub>1</sub> + m<sub>2</sub>
+
+a et T étant connus, on en déduit la somme des masses m<sub>1</sub> + m<sub>2</sub>&#8239;; désignons par s cette somme s = m<sub>1</sub> + m<sub>2</sub>
+
+On connait donc, maintenant, la somme et le rapport des masses&#8239;:
+
+r = m<sub>1</sub> / m<sub>2</sub> =&gt; m<sub>1</sub> = r m<sub>2</sub>
+
+Reportons cette valeur de m<sub>1</sub> dans l’expression de la somme&#8239;:
+
+s = r m<sub>2</sub> + m<sub>2</sub> = m<sub>2</sub> (r + 1)
+
+d’où&#8239;:
+
+m<sub>2</sub> = s / (r + 1)
+
+m<sub>2</sub> est maintenant connue&#8239;; on reporte sa valeur dans l’expression de la somme et on en tire m<sub>1</sub>&#8239;:
+
+m<sub>1</sub> = s - m<sub>2</sub>
+
+Donc, s et r étant mesurés&#8239;:
+
+m<sub>2</sub> = s / (r + 1)
+
+m<sub>1</sub> = s - m<sub>2</sub>
+
+Ainsi, la mesure de T, a<sub>1</sub> et a<sub>2</sub> permet de calculer les masses des deux composantes du couple. Analysant par ailleurs leur lumière, on détermine leur type spectral. Ceci permet d’étudier le type spectral, c’est-à-dire le fonctionnement de l’étoile, en fonction de sa masse. C’est par là qu’on a pu déterminer une relation fondamentale entre la masse d’une étoile et sa luminosité, et fonder toute [l’astrophysique stellaire](../etoiles/#physique).
+
+## Systèmes multiples
+
+Quelques mots à propos des systèmes comprenant plus de deux étoiles.
+
+On y distingue assez souvent une structure hiérarchique, en ce sens qu’un système triple est souvent composé d’un couple dont le centre de masse est lui-même en orbite avec une troisième étoile. On trouve aussi deux couples, chacun jouant le même rôle qu’une étoile simple dans une association par 4.
+
+Un système multiple qui ne présenterait pas ce genre de particularité serait **dynamiquement instable**, et se dissocierait très rapidement après sa formation.
+
+La nature nous offre quelques beaux exemples. Ainsi, une étoile très connue de la Grande Ourse, **Mizar**, forme une double visuelle avec **Alcor**. Alcor est connue depuis l’Antiquité, mais il est probable que sa magnitude a diminué (sa luminosité a augmenté). Le nom Alcor vient de l’arabe, et évoque la difficulté. Cette petite étoile était donc un test de bonne vue, alors qu’aujourd’hui elle est facilement visible. Il s’agit d’un couple optique, les deux étoiles n’étant pas liées gravitationnellement&#8239;: Mizar est à 78 AL de nous, Alcor se situe 3 AL plus loin.
+
+Mais une observation télescopique d’amateur montre vite que Mizar est double. C’est même la première double télescopique connue, car elle a sans doute été vue par Galilée en 1620, et elle est mentionnée par Riccioli en 1650. Mieux, c’est la première double mesurée par photographie, par Georges Bond en 1857.
+
+Enfin, une observation spectroscopique de chacune des deux composantes nous révèle qu’elles sont toutes deux des doubles spectroscopiques&#8239;!
+
+Autre exemple magnifique&#8239;: **Albireo**, dans le Cygne (c’est l’étoile qui forme le bec du cygne). Albireo est un vrai couple orbital exceptionnel dans un petit télescope&#8239;: la première composante, A, est jaune orangée, la seconde, B, est bleu-vert. Les magnitudes sont assez proches (3,1 pour A, 5,1 pour B), et le contraste de couleur fait toute la beauté de ce couple bien connu des amateurs. L’écartement des deux étoiles est de 34,3" ce qui en fait un couple facile. Sa période est supérieure à 75.000 ans, mais elle est mal déterminée. La distance de ce système est de 385 AL.
+
+A est de type spectral K3II&#8239;; sa classe de luminosité II la place parmi les supergéantes&#8239;; son type K3 lui confère une température superficielle de 4.100 K. La magnitude et la température superficielle permettent de calculer son diamètre, qui est de l’ordre de 20 fois celui du Soleil. Mais A est de plus une binaire spectroscopique.
+
+B, la composante bleu-vert, est de type B8V&#8239;; c’est une naine de la Séquence Principale (classe V)&#8239;; le type B8 en fait une étoile massive et chaude&#8239;: 12.000 K&#8239;; son diamètre est 3 fois celui du Soleil. Cette étoile est en rotation très rapide, et la force centrifuge à l’équateur lui fait perdre de la masse. L’étoile est maintenant entourée d’un disque de matière provenant de cette perte.

@@ -1,0 +1,133 @@
+---
+/**
+ * Chaîne proton-proton I : deux protons forment un diproton (hélium 2) qui se brise aussitôt, sauf si une
+ * désintégration β⁺ (très rare, déclenchée par le bouton « Forcer ») le transforme en deutérium ; suivent
+ * l’hélium 3 puis l’hélium 4. Remplace l’animation « Fusion » du site d’origine.
+ */
+const reactions = [
+  ['p + p → ²He', 'isotope instable (10⁻²⁰ s)'],
+  ['²He → p + p', 'désintégration de l’hélium 2'],
+  ['²He → ²H + e⁺ + νₑ', 'désintégration bêta (14 × 10⁹ années)'],
+  ['²H + p → ³He + γ', 'formation de l’hélium 3 (6 s)'],
+  ['³He + ³He → ⁴He + 2 p', 'fusion de l’hélium 3 (10⁶ années)'],
+];
+---
+<div class="sim fusion" data-fusion data-pagefind-ignore>
+  <svg viewBox="0 0 600 330" role="img" aria-label="Animation de la chaîne proton-proton : rencontre de deux protons, diproton instable, désintégration bêta donnant un noyau de deutérium, formation de l’hélium 3 puis de l’hélium 4.">
+    {reactions.map(([r, c], i) => <text data-reaction={i} x="14" y={22 + i * 19} class="etiq reac"><tspan class="formule">{r}</tspan><tspan dx="10" class="doux">{c}</tspan></text>)}
+    <g data-scene></g>
+    <g class="legende-svg" transform="translate(14 312)">
+      <circle cx="6" cy="0" r="6" class="p" /><text x="16" y="4" class="etiq doux">proton</text>
+      <circle cx="86" cy="0" r="6" class="n" /><text x="96" y="4" class="etiq doux">neutron</text>
+      <circle cx="172" cy="0" r="3.5" class="pos" /><text x="180" y="4" class="etiq doux">positron e⁺</text>
+      <circle cx="282" cy="0" r="3" class="nu" /><text x="290" y="4" class="etiq doux">neutrino νₑ</text>
+      <path d="M380 0 q3 -5 6 0 t6 0 t6 0" class="gamma" /><text x="402" y="4" class="etiq doux">photon γ</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-forcer>Forcer la désintégration β⁺</button>
+      <button type="button" data-recommencer>Recommencer</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-etape>–</b><span>étape</span></div>
+  </div>
+  <p class="legende">Les durées indiquées sont les temps moyens d’attente de chaque réaction au cœur du Soleil. Sans intervention, le diproton se brise à chaque rencontre.</p>
+</div>
+
+<style is:global>
+  .fusion .p{fill:var(--halpha)}
+  .fusion .n{fill:var(--doux)}
+  .fusion .pos{fill:var(--sodium)}
+  .fusion .nu{fill:none;stroke:var(--texte);stroke-width:1.2}
+  .fusion .gamma{fill:none;stroke:var(--oiii);stroke-width:1.6}
+  .fusion .halo{fill:none;stroke:var(--sodium);stroke-width:1.2;stroke-dasharray:3 3}
+  .fusion .nom{font-family:var(--mono);font-size:16px;fill:var(--texte)}
+  .fusion .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .fusion .doux{fill:var(--doux)}
+  .fusion .reac{opacity:.22;transition:opacity .3s}
+  .fusion .reac.active{opacity:1}
+  .fusion .reac.active .formule{fill:var(--sodium)}
+  .fusion .reac.faite{opacity:.6}
+</style>
+
+<script>
+  import { animer } from '../../lib/animation';
+
+  type Particule = { x: number; y: number; t: 'p' | 'n' | 'pos' | 'nu' };
+  const NS = 'http://www.w3.org/2000/svg';
+  // disposition des nucléons dans un noyau de 2, 3 ou 4 nucléons (décalages autour du centre)
+  const forme: Record<number, [number, number][]> = {
+    2: [[-9, 0], [9, 0]], 3: [[-9, 6], [9, 6], [0, -9]], 4: [[-9, -9], [9, -9], [-9, 9], [9, 9]],
+  };
+  const noyau = (x: number, y: number, types: Particule['t'][]): Particule[] => types.map((t, i) => ({ x: x + forme[types.length][i][0], y: y + forme[types.length][i][1], t }));
+  const lerp = (a: number, b: number, u: number) => a + (b - a) * Math.min(1, Math.max(0, u));
+  const doux = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+
+  // les étapes : durée (s), réactions affichées, description, et dessin de la scène (u de 0 à 1)
+  type Etape = { d: number; reac: number[]; texte: string; nom?: [string, number, number]; scene: (u: number) => { parts: Particule[]; gamma?: [number, number, number, number] } };
+  const CY = 205;
+  const etapes: Record<string, Etape> = {
+    approche: { d: 2, reac: [0], texte: 'deux protons se rapprochent', scene: (u) => ({ parts: [{ x: lerp(90, 291, doux(u)), y: CY, t: 'p' }, { x: lerp(510, 309, doux(u)), y: CY, t: 'p' }] }) },
+    diproton: { d: 1.3, reac: [0], texte: 'diproton (hélium 2) instable', nom: ['²He', 300, CY - 34], scene: (u) => ({ parts: noyau(300 + Math.sin(u * 60) * 1.5, CY, ['p', 'p']) }) },
+    rupture: { d: 1.6, reac: [1], texte: 'l’hélium 2 se brise en deux protons', scene: (u) => ({ parts: [{ x: lerp(294, 90, doux(u)), y: lerp(CY, CY - 40, u), t: 'p' }, { x: lerp(306, 510, doux(u)), y: lerp(CY, CY + 40, u), t: 'p' }] }) },
+    beta: { d: 1.8, reac: [2], texte: 'désintégration β⁺ : un proton devient neutron', nom: ['²H', 300, CY - 34], scene: (u) => ({ parts: [...noyau(300, CY, ['p', 'n']), { x: lerp(300, 560, u), y: lerp(CY, 150, u), t: 'pos' }, { x: lerp(300, 560, u), y: lerp(CY, 280, u), t: 'nu' }] }) },
+    deuterium: { d: 2, reac: [2, 3], texte: 'un proton rencontre le deutérium', nom: ['²H', 300, CY - 34], scene: (u) => ({ parts: [...noyau(300, CY, ['p', 'n']), { x: lerp(90, 286, doux(u)), y: CY, t: 'p' }] }) },
+    helium3: { d: 1.8, reac: [3], texte: 'hélium 3, avec émission d’un photon γ', nom: ['³He', 300, CY - 36], scene: (u) => ({ parts: noyau(300, CY, ['p', 'p', 'n']), gamma: [300, CY, lerp(300, 120, u), lerp(CY, 140, u)] }) },
+    rencontre: { d: 2.2, reac: [4], texte: 'deux noyaux d’hélium 3 se rencontrent', scene: (u) => ({ parts: [...noyau(lerp(300, 270, doux(u)), CY, ['p', 'p', 'n']), ...noyau(lerp(520, 330, doux(u)), CY, ['p', 'n', 'p'])] }) },
+    helium4: { d: 2.4, reac: [4], texte: 'hélium 4, et deux protons libérés', nom: ['⁴He', 300, CY - 38], scene: (u) => ({ parts: [...noyau(300, CY, ['p', 'n', 'n', 'p']), { x: lerp(300, 120, doux(u)), y: lerp(CY, 250, u), t: 'p' }, { x: lerp(300, 480, doux(u)), y: lerp(CY, 150, u), t: 'p' }] }) },
+    fin: { d: Infinity, reac: [], texte: 'un noyau d’hélium 4 a été formé', nom: ['⁴He', 300, CY - 38], scene: () => ({ parts: noyau(300, CY, ['p', 'n', 'n', 'p']) }) },
+  };
+  const suite: Record<string, string> = { approche: 'diproton', diproton: 'rupture', rupture: 'approche', beta: 'deuterium', deuterium: 'helium3', helium3: 'rencontre', rencontre: 'helium4', helium4: 'fin' };
+
+  document.querySelectorAll<HTMLElement>('[data-fusion]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const scene = q<SVGGElement>('[data-scene]'), forcer = q<HTMLButtonElement>('[data-forcer]');
+    const lignes = [...root.querySelectorAll<SVGTextElement>('[data-reaction]')];
+    let etape = 'approche', u = 0, faites = new Set<number>();
+
+    function dessine() {
+      const e = etapes[etape], { parts, gamma } = e.scene(u);
+      scene.replaceChildren();
+      const el = (nom: string, attrs: Record<string, string | number>, texte?: string) => {
+        const n = document.createElementNS(NS, nom);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        if (texte) n.textContent = texte;
+        scene.append(n);
+      };
+      if (etape === 'diproton') el('circle', { cx: 300, cy: CY, r: 26, class: 'halo' });
+      for (const p of parts) el('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.t === 'pos' ? 4.5 : p.t === 'nu' ? 4 : 10, class: p.t });
+      if (gamma) {
+        const [x0, y0, x1, y1] = gamma, L = Math.hypot(x1 - x0, y1 - y0);
+        if (L > 4) {
+          const ux = (x1 - x0) / L, uy = (y1 - y0) / L; let d = `M${x0} ${y0}`;
+          for (let s = 0; s <= L; s += 3) d += `L${(x0 + ux * s - uy * 5 * Math.sin(s / 3)).toFixed(1)} ${(y0 + uy * s + ux * 5 * Math.sin(s / 3)).toFixed(1)}`;
+          el('path', { d, class: 'gamma' });
+        }
+      }
+      if (e.nom) el('text', { x: e.nom[1], y: e.nom[2], 'text-anchor': 'middle', class: 'nom' }, e.nom[0]);
+      lignes.forEach((l, i) => { l.classList.toggle('active', e.reac.includes(i)); l.classList.toggle('faite', faites.has(i) && !e.reac.includes(i)); });
+      q('[data-res-etape]').textContent = e.texte;
+      forcer.disabled = !(etape === 'approche' || etape === 'diproton');
+    }
+    function passer(nouvelle: string) { etapes[etape].reac.forEach((i) => faites.add(i)); etape = nouvelle; u = 0; }
+
+    const { relancer } = animer(root, q('[data-lecture]'), (dt) => {
+      const e = etapes[etape];
+      if (e.d === Infinity) return;
+      u += dt / e.d;
+      if (u >= 1) passer(suite[etape]);
+      dessine();
+    });
+    // la désintégration β⁺ doit se produire pendant que les deux protons sont en contact
+    forcer.addEventListener('click', () => {
+      if (etape === 'approche') { passer('diproton'); u = 0.6; }
+      if (etape === 'diproton') passer('beta');
+      dessine(); relancer();
+    });
+    q('[data-recommencer]').addEventListener('click', () => { etape = 'approche'; u = 0; faites = new Set(); dessine(); relancer(); });
+    dessine();
+  });
+</script>

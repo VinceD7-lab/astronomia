@@ -1,0 +1,107 @@
+---
+/**
+ * Couple d’étoiles de masses différentes tournant autour de leur centre de masse (foyer commun des deux orbites) :
+ * m₁ a₁ = m₂ a₂, inclinaison et excentricité réglables, vue relative liée à une étoile.
+ * Remplace l’applet Java « CoupleCM » du site d’origine.
+ */
+---
+<div class="sim couple" data-couple data-pagefind-ignore>
+  <svg viewBox="0 0 600 340" role="img" aria-label="Deux étoiles de masses différentes décrivent des ellipses autour de leur centre de masse commun ; la ligne qui les joint passe toujours par ce point.">
+    <path data-orbite1 class="orbite o1" /><path data-orbite2 class="orbite o2" />
+    <line data-ligne class="ligne" />
+    <g data-cm class="cm"><line x1="-7" y1="-7" x2="7" y2="7" /><line x1="-7" y1="7" x2="7" y2="-7" /></g>
+    <circle data-e1 class="e1" /><circle data-e2 class="e2" />
+    <text data-titre x="12" y="20" class="etiq doux"></text>
+  </svg>
+  <div class="controls">
+    <label>Inclinaison <input data-i type="range" min="0" max="90" step="1" value="60" /><output data-i-out></output></label>
+    <label>Excentricité <input data-e type="range" min="0" max="0.9" step="0.01" value="0.5" /><output data-e-out></output></label>
+    <label>Rapport des masses m₂ / m₁ <input data-q type="range" min="1" max="5" step="0.1" value="2" /><output data-q-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-opt="ligne" aria-pressed="true">Ligne joignant les étoiles</button>
+      <button type="button" data-opt="relatif" aria-pressed="false">Référentiel lié à l’étoile 1</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-a>–</b><span>a₁ / a₂</span></div>
+    <div><b data-res-r>–</b><span>distance des étoiles / a</span></div>
+    <div><b data-res-vr>–</b><span>vitesse radiale de l’étoile 2</span></div>
+  </div>
+  <p class="legende">Étoile 1 (rouge) de masse m₁, étoile 2 (turquoise) de masse m₂ ; la croix marque le centre de masse, foyer commun des deux orbites. Inclinaison 90° : orbites vues de dessus ; 0° : vues par la tranche. La vitesse radiale est celle que mesurerait l’effet Doppler (positive quand l’étoile s’éloigne de nous).</p>
+</div>
+
+<style>
+  .couple .orbite{fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+  .couple .o1{stroke:var(--halpha)}.couple .o2{stroke:var(--oiii)}
+  .couple .e1{fill:var(--halpha)}.couple .e2{fill:var(--oiii)}
+  .couple .ligne{stroke:var(--texte);stroke-width:1;opacity:.7}
+  .couple .cm line{stroke:var(--sodium);stroke-width:2.5}
+  .couple .cache{display:none}
+  .couple .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .couple .etiq.doux{fill:var(--doux)}
+</style>
+
+<script>
+  import { etatKepler } from '../../lib/mecanique';
+  import { demiAxes } from '../../lib/etoiles';
+  import { animer, fmt } from '../../lib/animation';
+
+  const A = 160, CX = 300, CY = 170;
+
+  document.querySelectorAll<HTMLElement>('[data-couple]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inI = q<HTMLInputElement>('[data-i]'), inE = q<HTMLInputElement>('[data-e]'), inQ = q<HTMLInputElement>('[data-q]');
+    const att = (s: string, o: Record<string, number | string>) => { const el = q<SVGElement>(s); for (const [k, v] of Object.entries(o)) el.setAttribute(k, typeof v === 'number' ? v.toFixed(1) : v); };
+    let M = 0, relatif = false;
+
+    // positions (en unités de a) de l’étoile 1 et de l’étoile 2 par rapport au centre de masse, ou par rapport à l’étoile 1
+    function positions(Mm: number) {
+      const e = +inE.value, qm = +inQ.value, { x, y } = etatKepler(Mm, e);
+      const k1 = qm / (1 + qm), k2 = 1 / (1 + qm); // a₁ = a·m₂/(m₁+m₂), a₂ = a·m₁/(m₁+m₂)
+      if (relatif) return { p1: [0, 0], p2: [x, y], o: [-e, 0] };   // ellipse relative centrée à l’écran
+      return { p1: [-k1 * x, -k1 * y], p2: [k2 * x, k2 * y], o: [0, 0] };
+    }
+    function ecran([x, y]: number[], o: number[]) {
+      const s = Math.sin((+inI.value * Math.PI) / 180);
+      return [CX + A * (x - o[0]), CY - A * (y - o[1]) * s];
+    }
+    function orbites() {
+      let d1 = '', d2 = '';
+      for (let k = 0; k <= 180; k++) {
+        const { p1, p2, o } = positions((2 * Math.PI * k) / 180), a = ecran(p1, o), b = ecran(p2, o);
+        d1 += `${k ? 'L' : 'M'}${a[0].toFixed(1)} ${a[1].toFixed(1)}`; d2 += `${k ? 'L' : 'M'}${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+      }
+      att('[data-orbite1]', { d: relatif ? '' : d1 }); att('[data-orbite2]', { d: d2 });
+      const { a1, a2 } = demiAxes(1, 1, +inQ.value);
+      q('[data-res-a]').textContent = fmt(a1 / a2, 1);
+      q('[data-i-out]').textContent = `${fmt(+inI.value, 0)}°`;
+      q('[data-e-out]').textContent = fmt(+inE.value, 2);
+      q('[data-q-out]').textContent = fmt(+inQ.value, 1);
+      q('[data-titre]').textContent = relatif ? 'Orbite relative : l’étoile 1 est prise pour origine' : 'Mouvement autour du centre de masse';
+    }
+    function dessine() {
+      const { p1, p2, o } = positions(M), a = ecran(p1, o), b = ecran(p2, o), cm = ecran([0, 0], o);
+      const qm = +inQ.value, r1 = 9, r2 = 9 * Math.cbrt(qm);
+      att('[data-e1]', { cx: a[0], cy: a[1], r: r1 }); att('[data-e2]', { cx: b[0], cy: b[1], r: r2 });
+      att('[data-ligne]', { x1: a[0], y1: a[1], x2: b[0], y2: b[1] });
+      q('[data-cm]').setAttribute('transform', `translate(${cm[0].toFixed(1)} ${cm[1].toFixed(1)})`);
+      q('[data-cm]').classList.toggle('cache', relatif);
+      const e = +inE.value, { r, E } = etatKepler(M, e);
+      q('[data-res-r]').textContent = fmt(r, 2);
+      // vitesse radiale (observateur dans le plan vertical, vers le bas de l’écran) : dérivée de y·cos i
+      const dydM = (Math.sqrt(1 - e * e) * Math.cos(E)) / (1 - e * Math.cos(E)), k2 = 1 / (1 + qm);
+      const vr = -k2 * dydM * Math.cos((+inI.value * Math.PI) / 180);
+      q('[data-res-vr]').textContent = Math.abs(vr) < 0.005 ? 'nulle' : `${vr > 0 ? '+' : '−'}${fmt(Math.abs(vr), 2)} (unités de 2πa/P)`;
+    }
+    animer(root, q('[data-lecture]'), (dt) => { M = (M + dt * (2 * Math.PI) / 6) % (2 * Math.PI); dessine(); });
+    [inI, inE, inQ].forEach((i) => i.addEventListener('input', () => { orbites(); dessine(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
+      const actif = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(actif));
+      if (b.dataset.opt === 'ligne') q('[data-ligne]').classList.toggle('cache', !actif);
+      else { relatif = actif; orbites(); dessine(); }
+    }));
+    orbites(); dessine();
+  });
+</script>

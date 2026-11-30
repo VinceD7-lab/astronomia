@@ -1,0 +1,1429 @@
+---
+title: Les étoiles
+partie: 3
+chemin: 3eme_partie/etoiles.php
+maj: "19/09/2025"
+resume: "Ce qu’est une étoile : constellations et noms, magnitudes, distances et mouvements propres, masse, rayon et luminosité, types spectraux, durée de vie, rotation, équilibre et sources d’énergie, perte de masse."
+epigraphe: "Li vagoun, dins de canestello, carrejon tout, e leù, leù, leù… mai carrejon pas lou souleù, mai carrejon pas lis estello…"
+---
+import Encadre from '../../../components/chapitre/Encadre.astro';
+import OutilConstellation from '../../../components/etoiles/OutilConstellation.astro';
+import OutilMagnitude from '../../../components/etoiles/OutilMagnitude.astro';
+import SimulateurGrandeOurse from '../../../components/etoiles/SimulateurGrandeOurse.astro';
+import SimulateurMasseDureeVie from '../../../components/etoiles/SimulateurMasseDureeVie.astro';
+import SimulateurMasseRayonLuminosite from '../../../components/etoiles/SimulateurMasseRayonLuminosite.astro';
+import SimulateurRotationEtoile from '../../../components/etoiles/SimulateurRotationEtoile.astro';
+
+## Définition
+
+<span id="Définiti"></span>
+
+### Qu’est-ce qu’une étoile&#8239;?
+
+<span id="Quecequu"></span>
+
+Si on cherche à aller au-delà de l’apparence -un petit point lumineux qui brille dans le ciel la nuit-, de nombreux problèmes se posent. D’abord, on peut utiliser un instrument d’optique puissant pour tenter de mieux les voir. Espoir vite déçu&#8239;: dans un instrument plus puissant, les points lumineux des étoiles apparaissent plus brillants, mais plus petits&#8239;! Ceci pour deux causes différentes&#8239;:
+
+- les étoiles sont si loin qu’on ne peut rien voir de leur surface même avec les meilleurs télescopes (ceci est heureusement en train de changer…)&#8239;;
+- les [propriétés de la lumière](../../partie-1/lumiere/) expliquent la plus petite taille d’un point lumineux dans un grand instrument.
+
+L’aspect ponctuel des étoiles dans les plus grands instruments a longtemps limité leur étude à des dénombrements et des statistiques. Nous verrons plus loin que ces méthodes ont permis de concevoir la forme de [notre galaxie](https://astronomia.fr/5eme_partie/voieLactee.php#formeVL).
+
+Pour étudier les étoiles, il faut donc utiliser d’autres techniques, plus évoluées que le simple regard. Il faut des instruments de mesure.
+
+Dans ce chapitre, nous allons voir ce que sont les étoiles, comment elles fonctionnent, comment elles se forment et évoluent, de leur naissance à leur mort. A côté des calmes étoiles normales, nous verrons quelques monstres, par leur taille, par leur masse, ou par leur densité. Nous verrons aussi que certaines montrent des variations d’éclat, et nous aborderons les relations qu’elles entretiennent entre elles.
+
+Avant d’aller plus loin, nous devons préciser un point de vocabulaire très important. Nous verrons que les étoiles sont diverses, mais qu’un classement est possible. Presque toutes les étoiles qu’on voit à l’œil nu partagent un même fonctionnement, et pour cette raison on les met dans un même ensemble qu’on appelle *séquence principale*. Tout ceci sera détaillé plus loin.
+
+## Les apparences
+
+<span id="apparenc"></span>
+
+### Les constellations
+
+<span id="constell"></span>
+
+Lorsqu’on regarde le ciel étoilé, certains dessins nous sautent aux yeux&#8239;; on appelle ces figures formées par les étoiles des *astérismes* (du latin *aster*, astre). Les astérismes les plus remarquables sont nommés *constellations*.
+
+Le ciel est comme un paysage&#8239;: pour pouvoir en parler, il faut avoir des repères. Les constellations jouent ce rôle, depuis la nuit des temps. Un bon observateur se doit de bien connaître le ciel.
+
+La plus belle de toutes les constellations est sans doute Orion, qui orne les nuits d’hiver. Elle est remarquable car elle est constituée d’étoiles qui sont toutes brillantes, alors que la plupart des autres constellations possèdent une ou deux étoiles brillantes, et d’autres plus discrètes.
+
+Des constellations ont été définies par tous les peuples. Les associations les plus évidentes se retrouvent partout, parfois avec des noms différents&#8239;: *la Grande Ourse* se nomme *le Chameau* chez les Touaregs. Chez les Arabes, elle évoque un *corbillard*. Le dessin est si caractéristique, qu’en France, on en fait une grande casserole, aux USA une grande louche, et en Chine, une mesure de grain.
+
+**Les constellations sont des figures formées par la perspective**. Orion, par exemple, associe des étoiles très proches de la Terre, et peu brillantes, à des étoiles beaucoup plus lointaines et très lumineuses. Ces figures n’ont donc aucun intérêt astronomique, hormis celui de constituer des repères simples dans le ciel, car elles n’ont pas d’existence physique.
+
+Orion
+
+Orion est la belle constellation qu’on voit le soir vers le sud en hiver. Voici une liste de ses étoiles principales, qui montre la disparité des distances à la Terre. Celles-ci s’étagent de 250 à 2 000 années-lumière. Le dessin visible est leur projection sur la sphère céleste, qui donne l’impression fort trompeuse qu’elles sont toutes à la même distance de nous.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>Bételgeuse</td><td>supergéante rouge</td><td>643 AL</td></tr>
+<tr><td>Rigel</td><td>supergéante</td><td>850 AL</td></tr>
+<tr><td>Bellatrix</td><td>géante bleue</td><td>250 AL</td></tr>
+<tr><td>Saiph</td><td>supergéante bleue</td><td>650 AL</td></tr>
+<tr><td>Alnitak</td><td>supergéante bleue</td><td>1 260 AL</td></tr>
+<tr><td>Mintaka</td><td>géante bleue</td><td>1 240 al</td></tr>
+<tr><td>Alnilam</td><td>supergéante rouge</td><td>2 000 AL</td></tr>
+</tbody>
+</table>
+</div>
+
+Les noms des constellations sont d’inspiration différente dans les deux hémisphères, pour des raisons historiques. Dans l’hémisphère nord, on trouve&#8239;:
+
+- des noms de personnages mythologiques&#8239;: Persée, Céphée, Andromède…
+- des noms d’animaux ayant eu un rôle dans la mythologie&#8239;: la Baleine, la Grande et la Petite Ourse, Pégase…
+- les noms des constellations zodiacales, qui ont une origine différente&#8239;: la Vierge, le Verseau, le Capricorne, la Balance…
+
+Les Arabes ont conservé les résultats de l’astronomie grecque, et ont fini par adopter les constellations définies par les grecs, en abandonnant les leurs. De ce fait, les noms des constellations sont, pour l’hémisphère nord, d’origine grecque, alors que les noms des étoiles sont pour la plupart d’origine arabe.
+
+De nombreux personnages mythologiques ont été envoyés dans le ciel par les dieux pour les récompenser d’actes héroïques, ou bien les mettre à l’abri… Cette opération s’appelle la *catastérisation*&#8239;! Ce qui signifie transformation en astérisme.
+
+<Encadre type="plus">
+Il est intéressant de découvrir la mythologie en rapport avec les constellations, car on peut y lire des histoires. Par exemple, on trouve dans le ciel *Céphée*, roi d’Ethiopie, et *Cassiopée* la reine. Cassiopée s’est prétendue plus belle que les Néréides, filles de Poséidon. Furieux, Poséidon envoie un monstre marin, *la Baleine*, ravager les côtes du royaume. Seul moyen de calmer Poséidon, Céphée doit sacrifier sa fille *Andromède* à la Baleine. Il l’attache donc à un rocher de la côte. Mais *Persée*, chevauchant *Pégase* (né du sang de Méduse), arrive en même temps que la Baleine, et lorsque celle-ci se précipite pour dévorer Andromède, il lui présente la tête de Méduse qu’il venait de tuer. A la vue de celle-ci, la Baleine est pétrifiée et Andromède sauvée. 6 constellations sont évoquées dans ce texte.
+</Encadre>
+
+### Le Zodiaque
+
+<span id="Zodiaque"></span>
+
+En tournant autour du Soleil chaque année, la Terre nous présente le ciel sous des aspects différents. La partie que nous voyons chaque nuit est celle qui est au-dessus de l'horizon. Pendant la journée, il y a des étoiles derrière le Soleil, que celui-ci nous empêche de voir par sa lumière. Nous ne voyons donc, à chaque saison, que celles qui lui sont opposées. Il y a donc des constellations d'hiver, de printemps, d'été ou d'automne.
+
+Vu de la Terre, le Soleil semble nous tourner autour au cours de l’année, en décrivant un grand cercle sur la sphère céleste. Il passe successivement devant chaque constellation qui s’étale de 5° à peu près de part et d’autre de ce cercle. Cette constellation, masquée par la lumière du Soleil, demeure invisible pendant quelques temps, jusqu’à ce que, la Terre s’étant déplacée, le Soleil ne soit plus devant la constellation.
+
+Les Babyloniens, peuple pastoral, ont défini et nommé les constellations zodiacales en fonction de leurs activités de bergers et de paysans. Le ciel leur servait ainsi de calendrier. Ils ont ainsi nommé *Bélier* la constellation dans laquelle se trouvait le Soleil au début du printemps, lorsque naissaient les agneaux. Au moment des labours, pour lesquels ils utilisaient des bœufs tirant la charrue, le Soleil se trouvait dans une constellation qui a pris le nom de *Taureau*. Le *Cancer* est plus difficile à définir. Si on regarde le point où le soleil se couche à l’horizon, on le voit se déplacer au cours d’une année, de soir en soir, du sud vers le nord pendant l’hiver et le printemps, puis du nord vers le sud en été et automne. Lorsque le Soleil change sa marche, autrement dit marche a reculons, il fait penser à une écrevisse. D’où le nom de la constellation associée, *Écrevisse* ou *Cancer* (crabe). Ils en ont décrit douze.
+
+Ces constellations, pour la plupart, portent donc des noms d’animaux. De là vient le nom de la bande de ces constellations, le *zodiaque*, du grec ζωδιακοσ, dérivé de ζωδιον, figure d’animal.
+
+Au moment de l’équinoxe de printemps, la Terre se trouve dans la position indiquée sur la figure ci-dessous&#8239;: le Soleil se profile devant les Poissons. Lorsqu’il est midi, c’est donc cette constellation qui culmine dans le ciel (bien qu’on ne puisse la voir). Si vous regardez le ciel à minuit, vous découvrirez donc au méridien la constellation exactement opposée. Si vous connaissez l’ordre de succession des constellations, il est donc facile de savoir dans laquelle se trouve le Soleil&#8239;: vous regardez quelle constellation culmine à minuit&#8239;; le Soleil est dans celle qui lui est opposée&#8239;! *Les Poissons* et *la Vierge*, par exemple, sont à l’opposé l’une de l’autre. Lorsque l’une se couche, l’autre se lève…
+
+![](../../../assets/etoiles/signe.gif)
+
+La liste de ces constellations est la suivante&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td colspan="12"><em>Méridien autour de midi</em></td></tr>
+<tr><td>21 mar<br />20 avr</td><td>20 avr<br />21 mai</td><td>21 mai<br />22 juin</td><td>22 juin<br />23 juil</td><td>23 juil<br />23 aou</td><td>23 aou<br />23 sep</td><td>23 sep<br />24 oct</td><td>24 oct<br />22 nov</td><td>22 nov<br />22 déc</td><td>22 déc<br />21 jan</td><td>21 jan<br />19 fév</td><td>19 fév<br />21 mar</td></tr>
+<tr><td>Poissons</td><td>Bélier</td><td>Taureau</td><td>Gémeaux</td><td>Cancer</td><td>Lion</td><td>Vierge</td><td>Balance</td><td>Scorpion<br />Ophiucus</td><td>Sagittaire</td><td>Capricorne</td><td>Verseau</td></tr>
+<tr><td>23 sep<br />24 oct</td><td>24 oct<br />22 nov</td><td>22 nov<br />22 déc</td><td>22 déc<br />21 jan</td><td>21 jan<br />19 fév</td><td>19 fév<br />21 mar</td><td>21 mar<br />20 avr</td><td>20 avr<br />21 mai</td><td>21 mai<br />22 juin</td><td>22 juin<br />23 juil</td><td>23 juil<br />23 aou</td><td>23aou <br />23 sep</td></tr>
+<tr><td colspan="12"><em>Méridien autour de minuit</em></td></tr>
+</tbody>
+</table>
+</div>
+
+Les dates supérieures correspondent au passage du Soleil au méridien autour de midi. Donc lorsque la constellation est invisible. Les dates de la partie inférieure sont décalées de six mois, et indiquent le passage de la constellation au méridien vers minuit, donc lorsqu’elle est le plus facilement observable. Vous voyez par exemple que le Sagittaire est au méridien aux alentours de minuit en juin-juillet.
+
+Le Scorpion n’est pas seul dans sa case. Il la partage avec le *Serpentaire*, *Ophiucus*. En réalité, le Scorpion est une constellation pratiquement australe, dont une petite partie seulement est dans le zodiaque. Les astronomes modernes ont défini le Serpentaire pour combler le vide.
+
+Lorsque les Babyloniens ont défini les constellations, le Soleil se trouvait dans le Bélier à l’équinoxe de printemps. Dans la figure, nous l’avons représenté dans les Poissons au même moment. Ce n’est pas une erreur, mais la conséquence d’un phénomène astronomique important, nommé *précession des équinoxes*. Le plan de l’équateur terrestre tourne lentement, et l’équinoxe de printemps est maintenant dans les Poissons. Il n’y restera d’ailleurs plus très longtemps, car il va passer dans le Verseau (le sens de la précession des équinoxes est de droite à gauche dans le tableau ci-dessus).
+
+Si vous avez les coordonnées d’un astre, mais pas l’indication de la constellation dans laquelle il se trouve, le petit outil ci-dessous vous la donnera, d’après les limites officielles des constellations&#8239;:
+
+<OutilConstellation />
+
+L’ancienne version de cet outil n’utilisait que des limites approchées, et donnait plusieurs constellations *susceptibles* d’abriter l’objet&#8239;; celle-ci applique les limites exactes fixées par l’UAI. Recherchez-le ensuite sur une carte.
+
+Dans l’hémisphère sud, il y a beaucoup plus d’océans que de terres émergées. Et les peuples habitant ces régions ne nous ont pas laissé de noms pour les constellations (on n’a peut-être pas trop cherché d’ailleurs). Toujours est-il que ce sont les marins du nord qui, en découvrant ces régions, ont défini et nommé les constellations. On y trouve des choses curieuses&#8239;: *le Microscope*, *la Machine Pneumatique*, *le Sextant*, *la Boussole*, *la Mouche*, *l’Oiseau de Paradis*, *le Toucan*… Une grande constellation a été définie, qui a pris le nom de *Navire* (Argos&#8239;; Argo était le bateau des Argonautes, compagnons de Jason à la recherche de la toison d’or)). Bien trop grande, cette constellation a été divisée par Nicolas-Louis de Lacaille au 18<sup>e</sup> siècle, donnant à chaque morceau le nom d’une partie du navire. C’est ainsi qu’on trouve *les Voiles*, *la Carène* et *la Poupe*. Ci-contre Le Navire Argo, Hévélius
+
+![](../../../assets/etoiles/navire_Argo.jpg)
+
+La définition usuelle des constellations, dont les frontières étaient floues, était insuffisante pour les besoins des astronomes. Ils ont voulu conserver leurs noms, mais en fixer les limites. C’est ce qu’a fait l’Union Astronomique Internationale (UAI). La carte ci-dessous montre bien la complexité des limites d’une constellation. Ces limites sont parallèles aux axes de coordonnées, et s’adaptent le mieux possible aux contours anciens, arrondis et mal définis.
+
+![](../../../assets/etoiles/ScoLib23.jpg)
+
+*carte du Scorpion et de la Balance, Société Astronomique de France*
+
+L’écliptique est la ligne en double pointillés. Le zodiaque s’étend de 5° de part et d’autre. On remarque sur cette carte que le Scorpion est tout juste dans le zodiaque&#8239;: seule la tête en fait partie. Et une autre constellation, *Ophiucus*, *le Serpentaire* en français, se trouve entre le Sagittaire et le Scorpion. De ce fait, le zodiaque comprend maintenant treize constellations et non douze&#8239;! (ceci a-t-il une importance&#8239;?)
+
+### Noms des étoiles
+
+<span id="Nomsétoil"></span>
+
+Les étoiles les plus brillantes et les plus remarquables ont été nommées par les bergers de Mésopotamie. Ensuite, les Grecs, les Egyptiens, les Arabes ont contribué à cette première reconnaissance du ciel.
+
+Voici quelques noms avec une explication&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>nom</th><th>explication</th><th>origine</th></tr>
+</thead>
+<tbody>
+<tr><td>Arcturus</td><td><em>Arctos oura</em>&#8239;: à la queue de l’ourse</td><td>grec</td></tr>
+<tr><td>Antarès</td><td><em>anti Arès</em>. Arès est le nom latin de Mars&#8239;; Antarès est rouge comme la planète, et supposée rivaliser avec elle</td><td>latin</td></tr>
+<tr><td>Aldébaran</td><td><em>Al-dabaran</em>&#8239;: celle qui est derrière (car elle suit les Pléiades)</td><td>arabe</td></tr>
+<tr><td>Sirius</td><td>la brûlante (Sothis pour les Égyptiens)</td><td>arabe</td></tr>
+<tr><td>Spica</td><td><em>l’Epi</em> de la Vierge</td><td>latin</td></tr>
+<tr><td>Procyon</td><td><em>Pro kounos</em>&#8239;: avant le chien (elle se lève avant la constellation du Grand Chien)</td><td>grec ancien</td></tr>
+<tr><td>Denebola</td><td><em>Al danahb al asad</em>&#8239;: la queue du lion</td><td>arabe</td></tr>
+<tr><td>Deneb Kaitos</td><td>la queue de la baleine</td><td>arabe</td></tr>
+</tbody>
+</table>
+</div>
+
+Lorsque certaines personnes ont tenté de faire œuvre scientifique en étudiant le ciel, il leur est vite apparu la nécessité de nommer un plus grand nombre d’étoiles. Bayer, en 1603 dans l’*Uranometria*, a choisi de nommer les étoiles avec des lettres grecques, et le nom de la constellation. La plus brillante est appellée α, la seconde plus brillante est β, etc. Les étoiles qui possédaient des noms, les plus brillantes, ont hérité en plus de cette dénomination. Par exemple, α du Lion (*Régulus*) ou bien β du Cygne (*Albireo*). De même, les astronomes ont traduit les noms des constellations en latin, langue morte et donc universelle. Le latin présente des déclinaisons. De ce fait, il faut utiliser le génétif pour nommer les étoiles&#8239;: on dira α Andromedæ et non pas α Andromede. Pour connaitre tous les noms des constellations et leurs génétifs, vous pourrez consulter le [tableau en annexe](https://astronomia.fr/7eme_partie/fiches/fic_histoire.php#NomsConst). Ce tableau présente en plus les abbréviations en trois lettres des noms des constellations, qui ont été également standardisées par l’UAI. L’étoile ci-dessus est alors notée α And, et ceci se lit α Andromedæ, son nom usuel est *Alphératz*.
+
+Ceci permet de nommer un plus grand nombre d’étoiles, mais l’alphabet grec est limité.
+
+Aux alentours de 1700, John Flamsteed a dessiné d’excellentes cartes du ciel, et a classé les étoiles d’ouest en est dans chaque constellation. Joseph Lalande les a ensuite numérotées dans cet ordre. Bien sûr, cette classification s’adresse seulement aux étoiles visibles à l’œil nu. On utilise le numéro de Flamsteed pour les étoiles qui n’ont pas de lettre grecque. Par exemple, 51 Peg, étoile numéro 51 dans la constellation de Pégase (lire 51 Pegasi, en utilisant le génétif).
+
+D’autre part, il est très difficile de repérer une petite étoile faible parmi toutes les autres… Seule son *adresse* dans le ciel permet de la retrouver&#8239;! L’adresse d’une étoile, ce sont ses coordonnées, mesurées précisément. Alors, les astronomes ont constitué des catalogues contenant des centaines de milliers d’étoiles, avec leurs positions et leurs caractéristiques. Mais il y a dans notre voisinnage, notre Galaxie, 200 milliards d’étoiles&#8239;! Aucun catalogue ne peut les contenir toutes… Il faut donc se limiter, et ceci se fait de deux façons différentes&#8239;:
+
+- en ignorant les étoiles faibles, et cataloguant toutes les étoiles du ciel plus brillantes qu’une limite donnée&#8239;;
+- en ne considérant que les étoiles ayant des propriétés physiques particulières bien définies, et ignorant toutes les autres, même brillantes.
+
+C’est pour cette raison qu’il existe de nombreux catalogues, chacun ayant été construit dans un but un peu particulier.
+
+Avant de parler des catalogues modernes, il faut dire que les Babyloniens, déjà, avaient constitué des listes rudimentaires d’étoiles. C’était il y a 6.000 ans à peu près. Ensuite, on a connaissance d’un catalogue établi par Hipparque en 127 avant JC, mais il a été détruit. Le premier catalogue ancien dont on dispose est celui de Claude Ptolémée, publié dans l’Almageste en 137 après JC. Il contient 1.028 étoiles. Plus tard, les Arabes au Moyen-Age et Tycho Brahé en 1594 ont constitué des catalogues de même importance. Pour trouver mieux, il faut attendre l’invention de la lunette, et son usage par Galilée.
+
+Les catalogues publiés au XVII<sup>e</sup> siècle (Lacaille, Bradley, Lalande) contenaient de 10.000 à 47.000 étoiles. Le catalogue d’Argelander publié en 1862 à Bonn, qui a pris le nom de *Bonner Durchmusterung* (Catalogue de Bonn), contenait 324.000 étoiles, et il a été complété en 1886 par 134.000 étoiles de l’hémisphère sud. Les étoiles de ce catalogue sont désignées par les initiales du catalogue BD, suivies de leur numéro. En 1914 a été terminé un autre supplément du BD, nommé *Cordoba Durchmusterung* (Catalogue de Cordoue, initiales CD), et qui contient 570.000 étoiles. Ce travail gigantesque a été fait visuellement… mais avec des télescopes bien sûr, puisque la plupart des étoiles référencées sont invisibles à l’œil nu.
+
+L’apparition de la photographie, permettant d’enregistrer des étoiles plus faibles que celles visibles dans le même instrument, a multiplié encore le volume des catalogues. Il devenait impossible de créer un catalogue de toutes les étoiles, et Kapteyn a proposé de choisir quelques zones d’un degré de côté, et de les cataloguer en détail. Ce sont les *Selected Areas*. Elles sont réparties uniformément sur la sphère céleste. Enfin, signalons *l’Atlas photographique du Palomar*, réalisé à l’aide du grand Schmidt de cet observatoire. Il couvre tout le ciel visible de ce site jusqu’à la 21<sup>e</sup> magnitude.
+
+L’ensemble de tous les catalogues édités regroupe une quinzaine de millions d’étoiles, ce qui est énorme si on regarde le travail nécessaire, et dérisoire en comparaison du nombre d’étoiles de la Galaxie&#8239;: 15 millions / 200 milliards, c’est-à-dire 0,0075 % du total…
+
+Les moyens à notre disposition aujourd’hui sont sans commune mesure avec les précédents. Le satellite Gaïa, construit après Hipparcos pour déterminer les positions et mouvements propres des étoiles, est entièrement automatique et fonctionne depuis juillet 2014. Sa mission s’est achevée le 15 janvier 2025. Le 13 juin 2022 a été publié son 3<sup>e</sup> catalogue, qui contient 1 811 709 771 étoiles&#8239;! Il n’y a pas d’erreur, c’est plus de 1,8 milliards d’étoiles. Le quatrième catalogue sortira en 2026 et le 5<sup>e</sup> et dernier en 2030. La précision sur les positions atteint le cent-millième de seconde d’arc… Il donne aussi les distances et mouvements propres des étoiles, ce qui remet en cause de précédentes certitudes.
+
+Mais le ciel ne contient pas que des étoiles. Un autre catalogue célèbre contenant d’autres objets, a été réalisé par le français Charles Messier. C’était un chercheur de comètes méticuleux (activité très importante à son époque). Il observait donc le ciel régulièrement, connaissait par cœur toutes les étoiles visibles avec son instrument, et cherchait tout nouveau point brillant. Les comètes se présentent comme de petites taches floues dans l’oculaire. Or dans le ciel, il y a de telles taches, qui ne sont pas des comètes. Alors, Charles Messier a noté précisément les positions de ces objets, génants pour sa recherche, dans un catalogue qui a pris son nom.
+
+Il se trouve que tous les objets de *Messier* (ceux de son catalogue) se sont avérés être des nébuleuses de gaz (où naissent des étoiles), ou bien des nébuleuses planétaires (reste d’explosions d’étoiles) ou bien encore des galaxies. Son catalogue a été enrichi, et il est toujours en usage. Les objets sont désignés par la lettre M suivi du numéro. Par exemple, la nébuleuse d’Orion est désignée par M 42.
+
+Sans chercher à être exhaustif, il faut encore signaler le catalogue *NGC*, ou *New General Catalog*, établi à la fin du XIX<sup>e</sup> siècle par Dreyer. Il désigne en particulier les mêmes objets que le catalogue de Messier, mais il est beaucoup plus riche (et plus récent). Les objets de Messier ont donc tous une désignation dans le NGC, mais on les note souvent par leur nom de Messier. Par exemple, la nébuleuse d’Orion est M 42 ou bien NGC 1976. Le catalogue NGC a été étendu par la suite sous le nom de *Index Catalog*, dans lequel les objets sont indiqués pas les deux lettres IC (suivies d’un numéro).
+
+Signalons enfin qu’il existe maintenant des catalogues d’objets très faibles ou même invisibles, mais très brillants dans d’autres longueurs d’onde (radio, ultraviolet, infrarouge, gamma, X). Le catalogue *3C* (3<sup>e</sup> catalogue des radiosources de Cambridge) est un très important catalogue de radiosources. En 1962, il a été étendu&#8239;: *3CR*, 3<sup>e</sup> catalogue de Cambridge révisé.
+
+### Magnitude visuelle
+
+<span id="Magnivisue"></span>
+
+Les étoiles ont été classées par éclat décroissant par Claude Ptolémée. Il a appellé *grandeur* l’impression de brillance d’une étoile&#8239;: les plus brillantes à l’œil nu sont de la première grandeur, les plus faibles de la sixième. Cette définition élémentaire correspond à la capacité de discrimination de l’œil, elle donne une indication grossière insuffisante pour un usage scientifique. En particulier, toutes les étoiles brillantes sont qualifiées de première grandeur, même si leurs éclats sont très différents. On remarque que le nombre qui exprime la grandeur est d’autant plus élevé que l’étoile est moins brillante.
+
+Plus tard, on a remplacé le mot *grandeur*, imprécis, par celui de *magnitude* (du latin *magnus*, grand). Les magnitudes déterminées comme précédemment sont appelées *magnitudes visuelles*. Elles ont été mieux définies que dans l’Antiquité, par comparaison de l’étoile concernée avec d’autres, les plus proches possibles, une un peu plus brillante et une un peu moins.
+
+Après l’invention de la lunette, on a prolongé les magnitudes vers le haut (vers les étoiles moins brillantes, invisibles à l’œil nu). Plus performants sont les instruments d’observation, plus faibles sont les étoiles visibles. Et leur nombre augmente très vite avec la magnitude limite accessible&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>magnitude limite</td><td>nombre d’étoiles</td><td>magnitude limite</td><td>nombre d’étoiles</td></tr>
+<tr><td>6</td><td>3.000</td><td>14</td><td>6.500.000</td></tr>
+<tr><td>8</td><td>23.000</td><td>16</td><td>20.900.000</td></tr>
+<tr><td>10</td><td>165.000</td><td>18</td><td>142.000.000</td></tr>
+<tr><td>121.100.00020506.000.000</td></tr>
+</tbody>
+</table>
+</div>
+
+Une analyse photométrique a montré qu’en passant d’une magnitude à la suivante, l’éclat de l’étoile diminue d’un facteur 2,5. Elle est 2,5 fois moins lumineuse. Donc, si on ajoute 1 à la magnitude, on divise la luminosité par 2,5&#8239;: ceci prouve (addition → multiplication) que l’échelle des magnitudes est logarithmique, et explique la formule ci-dessous.
+
+Actuellement, on est capable de photographier des étoiles de magnitude supérieure à 30, qui sont 1.000 milliards de fois moins brillantes que les étoiles de première magnitude…
+
+L’éclat apparent d’une étoile dépend de deux choses&#8239;:
+
+- **sa luminosité, qui caractérise le flot de lumière qu’elle émet**. Une ampoule de 100 W émet plus de lumière qu’une ampoule de 60 W&#8239;;
+- **sa distance à la Terre**. Une ampoule de 100 W, vue à 100 mètres, semble moins brillante qu’à 10 mètres.
+
+### Magnitude absolue
+
+<span id="Magniabsol"></span>
+
+On définit maintenant la *magnitude absolue*, comme étant la magnitude qu’aurait l’étoile si elle était à la distance standard de 10 parsecs (32,6 A.L., soit 32,6 10<sup>13</sup> km). Si la magnitude **absolue** d’une étoile est plus petite que celle d’une autre, elle est **réellement** plus brillante, elle émet davantage de lumière (si vous mettez des ampoules de 60 W et 100 W à 100 mètres de vous, les plus fortes paraîtront plus brillantes).
+
+<span id="formule"></span>Si d est la distance de l’étoile en parsecs, M sa magnitude absolue et m sa magnitude visuelle, alors&#8239;:
+
+<Encadre type="plus">
+m - M = 5 log<sub>10</sub> d - 5
+</Encadre>
+
+La calculette ci-dessous vous permet de calculer l’une des trois variables en fonction des deux autres. Elle vous donne l’expression de chaque variable permettant son calcul, tirée de la définition ci-dessus.
+
+<OutilMagnitude />
+
+Si on connait m (la magnitude visuelle mesurée) et d (sa distance mesurée par une méthode trigonométrique), alors on peut calculer sa magnitude absolue. Par ce moyen, on peut déterminer la magnitude absolue des astres proches (suffisamment pour que la distance puisse être déterminée). Fort heureusement, cette distance est assez grande pour qu’elle englobe tous types d’astres (hormis les quasars).
+
+La parallaxe d’une étoile est l’angle sous lequel on verrait, depuis cette étoile, le rayon de l’orbite terrestre. Elle permet de rattacher la distance des étoiles à ce rayon, qu’on peut mesurer en kilomètres.
+
+### Parallaxe spectroscopique, module de distance
+
+<span id="Parspemod"></span>
+
+Réciproquement, si on connait la magnitude absolue d’une étoile, et sa magnitude visuelle, on peut en déduire sa distance. Or certaines étoiles sont si particulières, qu’elles ont toutes la même magnitude absolue (variables de type RR Lyræ par exemple). Si on est capable de les reconnaître (par leur spectre…), on connait donc cette dernière. La mesure de leur magnitude apparente permet alors facilement d’évaluer leur distance, grâce à la relation m - M = 5 log d - 5. Cette méthode est nommée *parallaxe spectroscopique*.
+
+On appelle *module de distance* la quantité&#8239;:
+
+<Encadre type="plus">
+m - M
+</Encadre>
+
+**Exemple**&#8239;: l’amas M3 contient des variables RR Lyræ dont la magnitude absolue est M = 0,6. On les observe à la magnitude apparente m = 15,8. Utilisez la calculette ci-dessus pour calculer la distance de l’amas.
+
+Réponse&#8239;: 11 kilo parsecs (11.000 pcs).
+
+De la magnitude absolue, on peut déduire la luminosité L par&#8239;:
+
+<Encadre type="plus">
+M = - 2,5 log<sub>10</sub> L + cste loi de Pogson
+</Encadre>
+
+Certaines étoiles, qui étaient classées dans la première magnitude par les Anciens, sont en fait plus brillantes si on effectue une mesure de magnitude à l’aide d’une cellule photoélectrique. On a donc défini aussi des magnitudes négatives. Sirius, par exemple, est de magnitude -1,45.
+
+Pour bien comprendre ce que sont les magnitudes visuelle et absolue, indiquons enfin que le Soleil présente une magnitude visuelle de -26,72. Elle correspond à une magnitude absolue de +4,8. A 10 parsecs, il serait à peine visible à l’œil nu&#8239;!
+
+Contrairement à la magnitude apparente, qui dépend de la distance, la magnitude absolue est une propriété intrinsèque des étoiles&#8239;; elle ne dépend que de leurs propriétés physiques.
+
+Il faut, pour fixer les choses, donner une valeur à la constante. On la choisit telle que les magnitudes absolues du Soleil soient&#8239;: M<sub>B</sub> = 5,48 dans la bande spectrale autour de 0,436 µm (*bande B*, dans le bleu), et M<sub>V</sub> = 4,83 dans la bande autour de 0,545 µm (*bande V*, dans le vert).
+
+### Magnitude absolue bolométrique
+
+<span id="Magabsbol"></span>
+
+Cette dernière remarque montre que l’on peut définir la magnitude absolue dans un domaine restreint de longueurs d’onde. Ceci permet de comparer les couleurs des étoiles. Mais *a contrario*, on peut considérer la magnitude absolue correspondant à tout le domaine spectral. On parle alors de *magnitude absolue bolométrique*. Elle considère l’ensemble de la lumière émise, y compris dans l’infrarouge et l’ultraviolet. Certaines étoiles brillent plus dans l’un de ces domaines que dans le visible.
+
+## Les positions
+
+<span id="position"></span>
+
+### Distance des étoiles
+
+<span id="Distaétoil"></span>
+
+Pour les Anciens, les étoiles étaient toutes à la même distance de nous, collées sur la sphère des fixes. Mais n’oublions pas que la Terre était au centre de cette sphère, il ne pouvait donc pas y avoir de mouvements des étoiles, mise à part leur rotation diurne. Lorsque Copernic a introduit son système héliocentrique, il est devenu évident que la Terre devait se déplacer au cours de l’année autour du Soleil, et que les étoiles devaient présenter un mouvement apparent pour nous. Exactement de la même manière que les arbres du paysage semblent défiler devant nous quand nous nous déplaçons en train. Or ce mouvement apparent des étoiles est totalement insaisissable à l’œil nu. Les détracteurs du système héliocentrique en ont fait un argument contre cette idée, alors que ses partisans en ont conclu que les étoiles devaient être très loin&#8239;! En effet, les objets lointains ne changent guère de position apparente si on se déplace peu. De notre train, la montagne au loin semble immobile.
+
+On sait bien maintenant que Copernic avait raison, et que les étoiles sont très loin. La mesure de leurs distances est un problème très difficile, qui a été résolu il y a peu de temps. Les étoiles nous apparaissent comme des points sur la voûte céleste. De notre point d’observation (la Terre) nous n’avons pas la profondeur. Donc pas les moyens de mesurer des distances sans mettre en œuvre des méthodes spéciales.
+
+La diversité de ces méthodes se justifie par leur domaine d’application&#8239;: la plus précise se limite au voisinage très proche du Soleil. Plus loin, il faut utiliser une méthode moins directe, moins précise. Et plus on s’éloigne, plus la précision des critères se dégrade. Cependant, il existe plusieurs méthodes pour estimer la distance d’une étoile donnée&#8239;: en les comparant, on arrive à une valeur assez précise.
+
+Toutefois toutes les méthodes, sauf la première, sont basées sur les propriétés physiques des étoiles, et leur précision dépend de la stabilité de ces propriétés. Il convient donc d’étudier en priorité la structure et l’évolution des étoiles. [L’étude des distances](../../partie-1/distances/) fait l’objet d’un chapitre à part.
+
+Pour la mesure des distances stellaires, l’unité que nous avons définie pour les planètes ne convient pas. On a défini deux nouvelles unités, *l’année-lumière* et le *parsec*.
+
+L’*année-lumière* est la distance parcourue par la lumière en une année. Comme la lumière se déplace à 300.000 km par seconde, il suffit de multiplier ce nombre par le nombre de secondes qu’il y a dans l’année. Ce nombre de secondes est&#8239;: 60 × 60 × 24 × 365 = 31.536.000 secondes. L’année-lumière vaut donc en kilomètres&#8239;:
+
+31.536.000 × 300.000 = 9.460.800.000.000 km, soit approximativement (on n’en est pas à quelques milliards de kilomètres près) 10.000.000.000.000 km.
+
+On peut lire&#8239;: 10.000 milliards de km. On retiendra&#8239;:
+
+1 AL = 10<sup>13</sup> km.
+
+L’étoile la plus proche est située à 4,2 années-lumière. Notre galaxie mesure 100.000 années-lumière, et les plus lointaines galaxies connues sont à plus de dix milliards d’années-lumière…
+
+L’année-lumière pose un problème qui est important en physique&#8239;: elle définit une nouvelle unité qui n’a aucun rapport avec les précédentes. Puisqu’une année-lumière vaut 9.460.800.000.000 km, et l’unité astronomique 149.597.870,66 km, on en déduit facilement que 1 AL = 63.242 UA. On dit que ces deux unités sont rattachées l’une à l’autre, mais elles sont de nature différente.
+
+### Mouvements propres
+
+<span id="Mouvepropr"></span>
+
+Les mouvements que nous avons évoqués à propos de la mesure des distances étaient des mouvements apparents, produits par la rotation de la Terre autour du Soleil. Ceux que nous allons voir maintenant sont des déplacements des étoiles elles-mêmes, les unes par rapport aux autres. Pour différencier ces deux types de mouvements, il y a un critère simple&#8239;: les mouvements apparents dus à la rotation de la Terre autour du Soleil sont périodiques, de périodes 1 an. Les mouvements propres des étoiles sont non périodiques, ils vont toujours dans le même sens (à cause du principe d’inertie).
+
+Les étoiles se déplacent donc, mais tellement lentement en projection sur la sphère céleste qu’il faut des mesures très précises pour détecter leurs mouvements. Ou alors…
+
+Les mouvements propres des étoiles ont été découverts par Sir Edmund Halley, le découvreur de la comète. Il a comparé les positions de certaines étoiles brillantes mesurées en 1718, à celles faites dans l’Antiquité. Le temps séparant les deux séries de mesures est assez long pour que le déplacement soit très supérieur aux erreurs de mesure. Il a ainsi mis fin au dogme de la sphère des fixes. Il a notamment déterminé les mouvements propres d’Arcturus et d’Aldébaran. Sa méthode utilisait donc des mesures de précision médiocre (de l’ordre de la minute dans l’Antiquité), mais un temps très long pour que le déplacement soit très important.
+
+Maintenant, les moyens d’observation permettent de déterminer les mouvements propres de nombreuses étoiles, notamment grâce à la précision des données des satellites Hipparcos puis Gaïa, les deux de l’Agence Spatiale Européenne.
+
+L’étoile possédant le mouvement propre le plus important est l’étoile de Barnard&#8239;; elle se déplace sur le ciel de 10,3″ par an. C’est une petite étoile de magnitude 10. L’étoile de Kapteyn se déplace de 8,8″ par an. On voit que ces valeurs sont très faibles, c’est pourquoi les étoiles semblent fixes en première approximation.
+
+Ces étoiles sont toutes proches, car sinon la distance interdit de mesurer les mouvements propres dans un temps raisonnable. Pour les étoiles dont le mouvement propre et la distance sont connus, il est possible de déterminer la vitesse linéaire en projection sur la sphère céleste (en km/s).
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>nom</th><th>distance AL</th><th>parallaxe</th><th>mvt propre</th><th>vitesse<br />tangentielle<br />km/s</th><th>vitesse<br />radiale<br />km/s</th><th>vitesse<br />résultante <br />km/s</th><th>magnitude</th></tr>
+</thead>
+<tbody>
+<tr><td>étoile de Barnard</td><td>6,1</td><td>0,552″</td><td>10,31″</td><td>88</td><td>-108</td><td>139</td><td>9,7</td></tr>
+<tr><td>étoile de Kapteyn</td><td>12,7</td><td>0,256″</td><td>8,81″</td><td>163</td><td>+245</td><td>294</td><td>9</td></tr>
+<tr><td>9352 Lacaille</td><td>12</td><td></td><td>6,9″</td><td></td><td>+10</td><td></td><td>7,4</td></tr>
+<tr><td>CD -37° 15 492</td><td>15,5</td><td></td><td>6,09″</td><td></td><td>+24</td><td></td><td>8,3</td></tr>
+<tr><td>61 Cygni</td><td>11,1</td><td>0,294″</td><td>5,21″</td><td>84</td><td>-64</td><td>105</td><td>5,6</td></tr>
+<tr><td>Wolf 359</td><td>8,0</td><td>0,429″</td><td>4,70″</td><td>52</td><td>+13</td><td>54</td><td>13,5</td></tr>
+<tr><td>ε Indien</td><td>11,2</td><td>0,291″</td><td>4,69″</td><td>76</td><td>-40</td><td>89</td><td>4,7</td></tr>
+<tr><td>O2 Eridani A</td><td>15,9</td><td>0,205″</td><td>4,08″</td><td>94</td><td>-43</td><td>104</td><td>4,5</td></tr>
+<tr><td>Proxima Centauri</td><td>4,3&lt;</td><td>0,762</td><td>3,85″</td><td>24</td><td>-16</td><td>29&lt;</td><td>0,3</td></tr>
+<tr><td>Lalande 21185</td><td>7,9</td><td></td><td>4,78″</td><td></td><td>-87</td><td></td><td>7,6</td></tr>
+<tr><td>BD +5° 1 668</td><td>12,4</td><td></td><td>3,73″</td><td></td><td>+22</td><td></td><td>10,1</td></tr>
+<tr><td>8760 Lacaille</td><td>12,5</td><td></td><td>3,46″</td><td></td><td>+22</td><td></td><td>6,6</td></tr>
+<tr><td>étoile de Van Maanen</td><td>13,2</td><td></td><td>2,98″</td><td></td><td>+238</td><td></td><td>12,3</td></tr>
+</tbody>
+</table>
+</div>
+
+<span id="animUM"></span>
+
+Nous avons vu que les constellations ne sont que des apparences dues à la perspective. Puisque les mouvements propres des étoiles changent leurs positions respectives au cours du temps, les constellations doivent se déformer. C’est le cas par exemple de la Grande Ourse, qui était très différente il y a 100.000 ans, et qui sera encore autre dans 100.000 ans. L’animation ci-dessous vous montre son évolution passée et future.
+
+<SimulateurGrandeOurse />
+
+<details>
+<summary>Évolution de la Grande Ourse sur 200 000 ans</summary>
+
+Le présent est au milieu de la période. La date est donnée en siècles, une précision meilleure serait illusoire.
+
+L’animation part du dessin qu’offrait la constellation il y a 100 000 ans. Elle fait une pause pour montrer le dessin actuel, puis complète la période jusqu’à 100 000 ans dans le futur. Une dernière pause permet de voir le dessin dans 100 000 ans. Le curseur et les boutons permettent aussi d’aller directement à une date.
+
+L’étoile Megrez est prise pour point fixe&#8239;; elle est donc immobile. Toutes les autres se déplacent, mais selon leur mouvement propre apparent, qui dépend de leur vitesse réelle dans l’espace (mouvement propre vrai), et de leur distance à la Terre. Deux étoiles ont un mouvement propre très marqué (sur cette période), les autres semblent immobiles. Pourtant, à l’exception de Megrez, elles se déplacent toutes.
+
+Vous constaterez bien le déplacement de chacune des étoiles en faisant apparaître leurs trajets&#8239;: cliquez sur le bouton «&#8239;Trajets&#8239;» pour les afficher ou les cacher.
+
+Les autres constellations montrent évidemment un comportement semblable. Toutes les étoiles sont en mouvement, les unes par rapport aux autres, dans leur rotation d’ensemble autour de la Galaxie. De ce fait, les constellations ne sont que des illusions, dues à une perspective provisoire.
+
+Profitons de cette animation pour rappeler que Mizar est une double visuelle, Alcor étant une petite étoile plus faible à 11 minutes d’arc de Mizar. Mizar à son tour s’est avérée double, puis chacune de ses composantes s’est encore montrée double. Enfin, Alcor est aussi un couple. Au final, nous avons 6 étoiles&#8239;; 4 forment deux couples en orbite l’un autour de l’autre&#8239;; Alcor est un couple en orbite autour du système des quatre autres.
+
+</details>
+
+Il est facile de voir que Benetnash, il y a 100.000 ans, aurait paru appartenir à un autre astérisme car elle était éloignée des autres étoiles qui constituent la Grande Ourse actuelle. De même, dans le futur, Benetnash, Mizar, Alioth, Mégrez et Phegda formeront un astérisme bien évident. Dubhé et Mérak, trop éloignées, pourraient appartenir à une autre constellation, avec d’autres étoiles dont elle se seront rapprochées…
+
+Les constellations ne sont vraiment que des illusions d’optiques dues aux positions de la Terre et des étoiles constituantes. Elles sont aussi irréelles que le dessin fait à un instant donné par les voitures rouges circulant dans une ville.
+
+Qu’en pensent les astrologues&#8239;?
+
+### Projection du mouvement sur la sphère céleste
+
+<span id="Promousur"></span>
+
+Les mouvements propres des étoiles se font dans n’importe quelle direction, sans rapport avec la direction d’observation depuis la Terre. Les mouvements dont nous venons de parler sont la projection du mouvement réel sur la sphère céleste, on les appelle *mouvements tangentiels* (parce que c’est la projection du mouvement sur la tangente à la sphère céleste). La projection perpendiculaire se fait selon l’axe de visée&#8239;; on l’appelle *mouvement propre radial* (suivant le rayon de la sphère céleste). Le mouvement propre radial, d’approche ou d’éloignement, n’entraîne aucun déplacement par rapport aux autres étoiles (une voiture qui vient droit vers vous ne semble pas se déplacer par rapport aux arbres du paysage). Le seul moyen de détecter ce déplacement est la spectroscopie.
+
+Les vitesses mesurées sont comprises entre 20 et 60 km/s pour la grande majorité, mais les plus rapides atteignent jusqu’à 600 km/s.
+
+Nous allons passer maintenant aux propriétés physiques des étoiles.
+
+## Propriétés physiques
+
+<span id="Proprphysi"></span>
+
+### Masse d’une étoile
+
+<span id="Masseétoil"></span>
+
+Comme pour la distance, la masse d’une étoile est très difficile à mesurer, sauf cas particulier. Son observation ne nous apprend rien à ce sujet. Mais certaines étoiles sont doubles, et tournent l’une autour de l’autre. Dans un tel cas, l’application des lois de la gravitation, ou plus simplement d’une version améliorée des lois de Kepler, nous permet de calculer les masses des composantes.
+
+<Encadre type="plus">
+On considère une étoile double, dont les composantes ont les masses inconnues M<sub>1</sub> et M<sub>2</sub>. On mesure le demi-grand axe a de leur orbite (celle de A autour de B supposée fixe), et leur période orbitale T. On en déduit la somme s de leurs masses par application de la troisième loi de Kepler&#8239;:
+
+a<sup>3</sup> / T<sup>2</sup> = M<sub>1</sub> + M<sub>2</sub> = s
+
+Par observation prolongée des deux étoiles, on peut tracer leur trajectoire sur le ciel. Leur centre de gravité commun se déplace sur le ciel en ligne droite, et les deux étoiles tournent autour de ce point. Leur projection sur le ciel les fait osciller autour de la droite qui représente le mouvement global du système. Le mouvement de chacune est inversement proportionnel à sa masse. La plus massive bouge peu, la plus légère beaucoup. Donc, le rapport des écarts à cette droite, observable, donne le rapport des demi grands axes a<sub>1</sub> / a<sub>2</sub> qui [est égal](../etoiles-doubles/#doubleVisuelle) à l’inverse du rapport des masses&#8239;:
+
+M<sub>1</sub> / M<sub>2</sub> = a<sub>2</sub> / a<sub>1</sub> = r
+
+Maintenant, on connaît donc la somme et le rapport des masses, on peut déterminer chacune&#8239;:
+
+M<sub>1</sub> = r M<sub>2</sub>&#8239;; s = r M<sub>2</sub> + M<sub>2 </sub> = (r + 1) M<sub>2 </sub> ⇒ M<sub>2</sub> = s / (r + 1)&#8239;;
+
+M<sub>1</sub> se déduit facilement par M<sub>1</sub> = r M<sub>2</sub>.
+</Encadre>
+
+Toutes les étoiles ne sont pas doubles, et donc beaucoup échappent à cette méthode. Nous n’avons aucun moyen direct de mesurer la masse des étoiles simples. Mais la théorie des étoiles nous apprend que d’après leurs propriétés physiques, on peut les classer en divers types, observables grâce au spectre de leur lumière. Elle nous dit aussi que des étoiles de même type ont la même masse.
+
+Alors, si on trouve quelques étoiles de chaque type faisant partie d’un couple, on pourra en déduire leur masse, et par suite celle des étoiles simples de même type.
+
+Dans le cas particulier du Soleil, la mesure de la masse est très simple, car on dispose de tout son cortège planétaire pour appliquer les lois de Kepler. On trouve 2.000.000.000.000.000.000.000.000.000.000 kg.
+
+Avez-vous réussi à lire ce nombre&#8239;? Vous pouvez l’exprimer en tonnes, ça supprimera toujours 3 zéros…
+
+On peut le réécrire sous la forme 2 10<sup>30</sup> kg, qui est plus lisible, mais guère plus évocatrice…
+
+Devant la difficulté à manier des nombres pareils, qui n’ont guère de signification pour nous, les astronomes ont mis en usage une unité plus pratique&#8239;: tout simplement la masse du Soleil&#8239;! La masse d’une étoile sera donc donnée en masses solaires, ce qui est noté M<sub>⊙</sub>. Une étoile de 2 M<sub>⊙</sub> est donc beaucoup plus massive que notre Soleil. Ainsi, les masses sont directement comparables.
+
+Nous verrons que **la masse est le paramètre le plus important d’une étoile**&#8239;; c’est lui qui détermine en particulier sa durée de vie et son évolution.
+
+On retiendra&#8239;:
+
+**1 M<sub>⊙</sub> = 2 10<sup>30</sup> kg**
+
+La masse d’une étoile n’est pas quelconque. On peut considérer qu’elle est comprise entre les valeurs suivantes&#8239;:
+
+**0,08 M<sub>⊙</sub> &lt; M<sub>&#42;</sub> &lt; 120 M<sub>⊙</sub>**
+
+- la limite inférieure correspond à une température centrale (≃7 millions de degrés) juste suffisante pour permettre la fusion de l’hydrogène. Elle est définie par les propriétés physiques de l’hydrogène, et par la gravitation. Au-dessous de cette limite, la fusion du deutérium (hydrogène lourd) est possible. Mais cet isotope est rare, et la production d’énergie restera très faible. Les étoiles dont la masse est comprise entre 0,01 et 0,08 M<sub>⊙</sub> sont des *naines brunes*&#8239;: on qualifie ainsi des étoiles qui possèdent une source d’énergie propre par le deutérium, mais qui sont incapables de fusionner l’hydrogène. Au dessous de 0,01 M<sub>⊙</sub>, ce sont des planètes (aucune production d’énergie nucléaire).
+- la limite supérieure est beaucoup moins bien définie, car elle dépend de nombreux paramètres. En fait, rien n’interdit la formation d’étoiles plus massives que 120 M<sub>⊙</sub>, mais le débordement d’énergie nécessaire pour éviter leur écrasement gravitationnel est tel, qu’elles sont instables&#8239;: les couches extérieures sont violemment expulsées. Un bel exemple nous est donné par η Carinæ, qui atteint 150 M<sub>⊙</sub>.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>M&#42; &lt; 0,01 M<sub>⊙</sub></td><td>0,013 M<sub>⊙</sub> ≤ M&#42; ≤ 0,08 M<sub>⊙</sub></td><td>0,08 M<sub>⊙</sub> &lt; M&#42; &lt; 120 M<sub>⊙</sub></td></tr>
+<tr><td>objet planétaire</td><td>naine brune</td><td>étoile</td></tr>
+</tbody>
+</table>
+</div>
+
+Un moyen pratique de se rappeler l’intervalle de masse des naines brunes&#8239;: elles sont comprises entre 17 (*seventeen*) et 70 (*seventy*) masses joviennes (masses de Jupiter).
+
+### Luminosité
+
+<span id="Luminosi"></span>
+
+La *luminosité* d’une étoile représente la quantité d’énergie qu’elle émet dans l’espace à chaque seconde. Elle concerne toutes les longueurs d’onde, de l’infrarouge jusqu’à l’ultraviolet. Or seul le visible est… visible&#8239;! Donc, la luminosité mesurée simplement d’après les observations télescopiques ne concerne que ce domaine. Si on mesure réellement toutes les longueurs d’onde, on utilise la magnitude absolue bolométrique, et on l’utilise pour déterminer la luminosité exacte de l’étoile.
+
+La luminosité varie dans de très grandes proportions. Pour s’en rendre compte, il faut mesurer la brillance apparente des étoiles, et mesurer leur distance. On en déduit la quantité de lumière qu’elles émettent, donc leur luminosité. La mesure de la distance est difficile, et n’est très précise que pour les étoiles assez proches. Depuis la Terre, elle est fortement limitée par l’atmosphère et les mesures sont médiocres.
+
+Le satellite européen *Hipparcos* (ESA) a fait faire à la mesure des distances un bond d’un facteur 10 (mesure des positions 50 fois plus précise que sur Terre, magnitude limite 12,4, 118.000 étoiles mesurées). Et parmi toutes les étoiles dont on connait bien la distance, on rencontre tous les types spectraux. On peut en déduire des lois.
+
+*Gaia*, satellite également européen (ESA), atteint la magnitude limite 20,7. Il a observé plus d’un milliard d’objets (étoiles surtout), précision de 5 à 600 micro-seconde d’arc (jusqu’à 100 fois mieux qu’Hipparcos). Ces deux instruments ont fait faire à l’astronomie des progrès énormes. Dédiés à la mesure des positions des étoiles, avec leur précision, ils permettent de déterminer les distances précisément. De plus, Gaia fourni des mesures photométriques (brillance des étoiles). De ces informations, on peut déduire les caractéristiques physiques des étoiles, et améliorer considérablement les modèles théoriques.
+
+**0,005 L<sub>⊙</sub> &lt; L<sub>&#42;</sub> &lt; 900.000 L<sub>⊙</sub>**
+
+Les étoiles les moins lumineuses sont 200 fois moins brillantes que notre Soleil, et à l’opposé les plus brillantes rayonnent 900.000 fois plus que lui&#8239;!
+
+### Rayon
+
+<span id="Rayon"></span>
+
+Les tailles des étoiles sont aussi fort diverses&#8239;:
+
+**0,02 R<sub>⊙</sub> &lt; R<sub>&#42;</sub> &lt; 1.100 R<sub>⊙</sub>**
+
+Le rayon du Soleil est de 700.000 km. La plus petite étoile a donc un rayon de 0,02 × 700.000 = 14.000 km (c’est seulement le double du rayon de la Terre, la moitié du rayon d’Uranus&#8239;!). Par contre, la plus grosse a un rayon de 770 millions de kilomètres. C’est la distance de Jupiter au Soleil, ce qui signifie que si cette étoile était à la place de notre Soleil, Mercure, Vénus, la Terre, Mars et Jupiter seraient à l’intérieur…
+
+![](../../../assets/etoiles/etoileMax.gif)
+
+Ce schéma montre une étoile de taille maximum (en jaune), le Soleil (le petit point rouge au centre, très grossi…), avec les orbites des planètes Mercure, Vénus, la Terre, Mars et Jupiter.
+
+Les premières estimations de la taille des étoiles ont été faites d’après des mesures de luminosité, et de température superficielle. A température égale, chaque m<sup>2</sup> rayonne la même quantité d’énergie&#8239;; par conséquent, les plus lumineuses sont les plus grosses (celles qui présentent le plus de m<sup>2</sup>). De cette constatation sont venues les appellations d’étoiles géantes, et de naines. Il n’y a rien d’étonant, en voyant ce schéma, de penser que le Soleil est une naine…
+
+## Relations importantes
+
+<span id="Relatimpor"></span>
+
+On a trouvé empiriquement des relations entre la masse d’une étoile (de la Séquence Principale) et son rayon ou bien sa luminosité. Attention, ces relations n’indiquent pas comment se comporte une étoile particulière, mais comment varient les propriétés des étoiles lorsqu’on considère des masses croissantes.
+
+Ces relations ont été retrouvées par la théorie, et donnent une idée des propriétés d’une étoile particulière. Il est évident que si l’on veut une plus grande précision, on doit effectuer un calcul direct. Or les équations qui représentent la structure stellaire sont des équations aux dérivées partielles couplées, qui n’admettent pas de solution analytique générale. Pour un cas particulier donné, il faut faire une intégration numérique adaptée.
+
+### Relation masse-rayon
+
+<span id="Relmasray"></span>
+
+Les lois de puissance sont des formes particulières simples qui permettent d’estimer l’évolution d’une grandeur en fonction d’une autre. Une loi de puissance est de la forme générale
+
+y = x<sup>k</sup>
+
+Cette loi donne la valeur de y en fonction de celle de x. Si k &gt; 1, y croît plus vite que x. Si 0 &lt; k &lt; 1 y croît moins vite que x. Si k = 0, y est constante, et vaut toujours 1. Enfin, si k &lt; 0, y décroît lorsque x croît&#8239;; x<sup>-k</sup> = 1 / x<sup>k</sup> (si k est positif, -k est négatif). Bien sûr, plus k est grand, plus la variation de y sera rapide.
+
+L’intérêt de ces lois de puissance est la possibilité d’effectuer les calculs analytiques jusqu’au bout. On s’en sert souvent dans la théorie des étoiles. Un cas particulier très important est les *modèles polytropiques*&#8239;: on nomme ainsi les modèles dans lesquels **la pression interne est une loi de puissance de la masse volumique**. Ce cas particulier est totalement intégrable, et donne une solution analytique de la structure stellaire. Malheureusement, les étoiles réelles ne sont pas polytropiques… sauf quelques cas particuliers&#8239;! Les naines blanches en font partie, et on connait donc leur structure.
+
+Pour les naines (étoiles sur la Séquence Principale, comme par exemple le Soleil), il existe deux relations masse-rayon, selon la masse de l’objet, différant de la valeur de l’exposant&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>M ≤ 1,1 M<sub>⊙</sub></td><td>R = M<sup>0,57</sup></td></tr>
+<tr><td>M &gt; 1,1 M<sub>⊙</sub></td><td>R = M<sup>0,80</sup></td></tr>
+</tbody>
+</table>
+</div>
+
+La masse étant donnée en masses solaires, le rayon est obtenu en rayons solaires. Si donc M = 1 M<sub>⊙</sub> , on obtient R = 1 R<sub>⊙</sub>. Pour M = 2 M<sub>⊙</sub> (seconde formule), R = 1,74 R<sub>⊙</sub>&#8239;; pour M = 3 M<sub>⊙</sub>, R = 2,41 R<sub>⊙</sub>&#8239;; pour M = 0,5 M<sub>⊙</sub> (première formule), R = 0,67 R<sub>⊙</sub>.
+
+La limite entre les deux relations possède un sens physique&#8239;: les étoiles de masse inférieure à 1,1 masses solaires ont un intérieur radiatif et une enveloppe convective, c’est le contraire pour les autres. Cette limite sépare la Séquence Principale en *Séquence Principale inférieure*, et *Séquence Principale supérieure*.
+
+### Relation masse-luminosité
+
+<span id="Relmaslum"></span>
+
+On observe, et on justifie théoriquement, une relation de même type entre la masse et la luminosité d’une étoile de la Séquence Principale.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>M ≤ 1 M<sub>⊙</sub></td><td>L = M<sup>3,2</sup></td></tr>
+<tr><td>M &gt; 1 M<sub>⊙</sub></td><td>L = M<sup>3,88</sup></td></tr>
+</tbody>
+</table>
+</div>
+
+On remarque qu’il existe en fait deux relations, avec un exposant un peu différent. Le passage de l’une à l’autre se fait pour les étoiles dont la masse est la même que celle du Soleil. Nous verrons plus loin, en étudiant la source d’énergie des étoiles, que ce passage correspond à la transition entre deux mécanismes différents de fusion de l’hydrogène. Leur rendement étant légèrement différent, la relation qui en dépend doit être différente.
+
+Pour 2 M<sub>⊙</sub>, la luminosité est 14,7 L<sub>⊙</sub>. Une étoile deux fois plus massive que le Soleil émet 15 fois plus d’énergie que lui&#8239;; pourtant, elle ne possède que 8 fois plus de matière (hydrogène). Elle a donc plus de "carburant", mais elle le consomme deux fois plus vite, et sa durée de vie est donc inférieure.
+
+## Classification
+
+<span id="Classifi"></span>
+
+### Types spectraux
+
+<span id="Typesspect"></span>
+
+Quand on regarde attentivement le ciel, on arrive à distinguer quelques étoiles colorées. C’est le cas par exemple, en hiver, des deux magnifiques étoiles d’Orion&#8239;: Bételgeuse et Rigel. On voit bien que Bételgeuse est rouge, et Rigel bleue. Cette différence d’apparence traduit une différence de propriétés physiques.
+
+Si vous placez un morceau de fer dans une forge, il va commencer à briller lorsque sa température atteint les 800°. Il est alors rouge sombre. Si on continue le chauffage, il va passer au rouge vif, puis au blanc si on insiste. D’où l’expression *chauffé à blanc*. Par analogie, on en déduit que la couleur d’une étoile va nous renseigner sur sa température.
+
+Mais la couleur est difficile à apprécier, et ce ne sera pas un bon critère **direct** de classement. En fonction de la température, les divers éléments chimiques émettent de la lumière, et celle-ci ne dépend pas de leur nature (hydrogène, hélium, ou autre). Elle ne dépend **que de la température**, et donne un spectre continu coloré du violet au rouge. Par contre, l’atmosphère des étoiles est peu dense, produit très peu de lumière elle-même, et au contraire absorbe une partie de celle produite par la photosphère. L’absorption ne concerne que quelques couleurs très spécifiques, correspondant à des niveaux d’énergie des atomes. Et chaque type d’atome présente un spectre de raies bien précis, et différent de tous les autres. Tout ceci est expliqué dans un chapitre sur les [propriétés de la lumière](../../partie-1/lumiere/#Kirchhoff).
+
+On analyse donc la lumière de l’étoile à travers un prisme (ou à travers un réseau de diffraction plus souvent). Selon les raies d’absorption observées, on sépare les étoiles en un certain nombre de classes définies ci-dessous&#8239;:<br /><br /><span id="tabTypSpec"></span>
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>classe</th><th>caractéristiques spectrales</th><th>couleur</th><th>indice de couleur</th><th>température effective</th><th>exemple</th></tr>
+</thead>
+<tbody>
+<tr><td>O</td><td>He II, He I</td><td>bleue</td><td>-0,3</td><td>28.000 - 50.000</td><td>κ Per, ε Ori</td></tr>
+<tr><td>B</td><td>C</td><td>bleu-blanc</td><td>-0,2</td><td>9.900 - 28.000</td><td>Rigel, Spica</td></tr>
+<tr><td>A</td><td>H</td><td>blanche</td><td>0,0</td><td>7.400 - 9.900</td><td>Véga, Sirius</td></tr>
+<tr><td>F</td><td>métaux, H</td><td>jaune - blanc</td><td>0,3</td><td>6.000 - 7.400</td><td>Procyon</td></tr>
+<tr><td>G</td><td>Ca II, métaux</td><td>jaune</td><td>0,7</td><td>4.900 - 6.000</td><td>Soleil, α Cen A</td></tr>
+<tr><td>K</td><td>Ca II, Ca I, molécules</td><td>orange</td><td>1,2</td><td>3.500 - 4.900</td><td>Arcturus</td></tr>
+<tr><td>M</td><td>TiO, autres molécules, Ca I</td><td>rouge</td><td>1,4</td><td>2.000 - 3.500</td><td>Bételgeuse</td></tr>
+<tr><td>R</td><td>Cn, C2</td><td>rouge-orangé</td><td>1,7</td><td>3.500 - 5.400</td><td>…</td></tr>
+<tr><td>N</td><td>C2</td><td>rouge</td><td>&gt; 2</td><td>1.900 - 3.500</td><td>R Lep</td></tr>
+<tr><td>S</td><td>ZrO, autres molécules</td><td>rouge-orangé</td><td>1,7</td><td>2.000 - 3.500</td><td>R Cyg</td></tr>
+</tbody>
+</table>
+</div>
+
+**Tableau des classes spectrales**
+
+Les étoiles O par exemple montrent dans leur spectre des raies d’absorption de l’hélium ionisé (He II) et de l’hélium neutre (He I). Les étoiles B présentent des raies du carbone, mais plus de l’hélium. C’est dû au fait que l’hélium s’ionise à une très haute température, atteinte dans les étoiles O, mais pas dans les B. On remarquera qu’à partir de la classe K apparaissent des raies de molécules. Or les molécules sont fragiles, facilement détruites par la chaleur. Leur présence montre que ces étoiles sont beaucoup moins chaudes.
+
+Les étoiles R et N sont les étoiles carbonées. Ce sont toutes des géantes. Les S sont à faible teneur en carbone.
+
+Remarquez que la température n’est pas un critère de distinction entre les classes spectrales&#8239;: les étoiles de classes M, S et N ont les mêmes intervalles de températures, mais des compositions différentes.
+
+A l’intérieur de chaque classe, les étoiles sont numérotées de 0 à 9. La valeur 0 correspond aux étoiles les plus chaudes, et 9 aux moins chaudes. Ainsi, le type spectral G par exemple est divisée en G0, G1, … G9, les étoiles G0 ayant une température d’à peu près 6.000 K alors que les G9 n’ont que 4.900 K.
+
+**Exemple**&#8239;: La température du Soleil étant d’à peu près 5.700 K, et ses principales raies spectrales étant celles du Calcium ionisé et des métaux, quelle est sa classe&#8239;?
+
+Tout d’abord, le tableau ci-dessus montre que les étoiles ayant ces raies principalement sont de type spectral G. Il reste à déterminer la sous-classe.
+
+La classe G va de 4.900 à 6.000 K. Elle s’étend donc sur un intervalle de 6.000 - 4.900 = 1.100 K.
+
+Réparti sur dix sous-classes, cela donne 110 K par classe&#8239;; les sous-classes se répartissent donc ainsi&#8239;:
+
+![](../../../assets/etoiles/etoile02.gif)
+
+Il suffit de lire ce tableau pour voir que le Soleil est de classe G2.
+
+Pour être complet sur ce sujet, il faut considérer un ensemble de lettres qui viennent parfois modifier le type spectral, pour rendre compte de certaines particularités. On distingue des préfixes et des suffixes&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>Prefixes</th><th>caractéristique</th><th>signification</th></tr>
+</thead>
+<tbody>
+<tr><td>D</td><td><strong>D</strong>egenerate</td><td>Matière dégénérée</td></tr>
+<tr><td>d</td><td><strong>d</strong>warf</td><td>Ancienne notation, on dit maintenant <em>classe V</em> (voir plus bas)</td></tr>
+<tr><td>sd</td><td><strong>s</strong>ub<strong>d</strong>warf</td><td>remplacé par <em>classe VI</em></td></tr>
+<tr><td><strong>Suffixes</strong></td><td></td><td></td></tr>
+<tr><td>e</td><td>raies d’<strong>é</strong>mission</td><td>produites par un nuage chaud entourant l’étoile, ou par sa couronne</td></tr>
+<tr><td>m</td><td>raies <strong>m</strong>étalliques intenses</td><td></td></tr>
+<tr><td>n</td><td>raies d’absorption <strong>n</strong>ébulaires</td><td>dues en général à une rotation rapide</td></tr>
+<tr><td>neb</td><td>spectre <strong>néb</strong>ulaire mélangé à celui de l’étoile</td><td></td></tr>
+<tr><td>p</td><td><strong>p</strong>eculiar</td><td>un élément chimique présente des raies anormalement abondantes</td></tr>
+<tr><td>var</td><td><strong>var</strong>iable</td><td></td></tr>
+<tr><td>wl</td><td><strong>w</strong>eak <strong>l</strong>ines</td><td>raies faibles, caractérisant de vieilles étoiles pauvres en métaux</td></tr>
+</tbody>
+</table>
+</div>
+
+**Exemple**&#8239;: Proxima Centauri est de type dM5e
+
+**Remarque** si la Terre orbitait autour d’une naine rouge, pour avoir autant de lumière qu’autour du soleil, elle devrait être 1.000 fois plus près, donc à 150.000 km de l’étoile, soit 2 fois plus près que la Lune…<br />Si au contraire nous étions autour d’une étoile O, nous devrions être 200 fois plus loin, soit 5 fois plus loin que Pluton…
+
+### Classes de luminosité
+
+<span id="Classlumin"></span>
+
+La seconde propriété physique importante pour caractériser une étoile est basée sur la quantité de lumière qu’elle émet. À l’œil nu, on voit des étoiles d’éclat variable, mais cette apparence fait intervenir la distance. La magnitude absolue caractérise l’éclat des étoiles, elle est donc une mesure de la quantité de lumière émise.
+
+Cette quantité dépend de deux paramètres&#8239;:
+
+- la quantité de lumière émise par unité de surface&#8239;;
+- la surface émettrice.
+
+Prenons deux morceaux de fer, l’un ayant une surface double de l’autre. À la même température, le premier émet deux fois plus de lumière.
+
+Les étoiles se comportent de la même façon. À une même température, celle qui émet deux fois plus de lumière a une surface double. Cette remarque a permis de définir les classes de luminosité&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>classe</th><th>type d’étoile</th><th>exemple</th></tr>
+</thead>
+<tbody>
+<tr><td>O</td><td>supergéantes extrêmement lumineuses, hypergéantes</td><td>ρ Cas, S Dor</td></tr>
+<tr><td>Ia</td><td>supergéantes lumineuses</td><td>Bételgeuse, Deneb</td></tr>
+<tr><td>Ib</td><td>supergéantes moins lumineuses</td><td>Antarès, Canopus</td></tr>
+<tr><td>II</td><td>géantes brillantes</td><td>Polaris, H Lyrae</td></tr>
+<tr><td>III</td><td>géantes</td><td>Aldébaran, Arcturus, Capella</td></tr>
+<tr><td>IV</td><td>sous-géantes</td><td>-</td></tr>
+<tr><td>V</td><td><strong>Séquence Principale</strong> (naines)</td><td>Soleil, α Cen, Sirius, Véga, 61 Cyg</td></tr>
+<tr><td>Sd</td><td>sous-naines</td><td>…</td></tr>
+<tr><td>D</td><td>naines blanches</td><td>Sirius B, Procyon B, 40 Eri B</td></tr>
+</tbody>
+</table>
+</div>
+
+Les noms des classes appellent une explication. Lorsqu’on a compris qu’une grande luminosité correspond à une grande surface, donc un grand diamètre, on a réalisé qu’il existait des étoiles beaucoup plus grosses que notre Soleil, et on les a baptisées Géantes. On en a trouvé de plus grosses encore, dites supergéantes. On a alors réalisé que notre Soleil était finalement une toute petite étoile, donc une naine…
+
+Et au bout du compte, il n’y a pas d’étoiles normales&#8239;! ! (tout au moins pour la taille).
+
+La classe V, celle des naines, est qualifiée aussi de *Séquence Principale*. Ce terme vient du diagramme de Hertzprung-Russel, que nous étudierons plus loin.
+
+Le Soleil étant une naine de la Séquence Principale, est de classe V. Sa dénomination complète est donc G2 V.
+
+### Naines et géantes
+
+<span id="Nainegéant"></span>
+
+<sup></sup>Comment a-t-on découvert l’existence d’étoiles naines et géantes,*i.e.* comment a-t-on pu avoir une idée de leur diamètre, alors que celui-ci était (est encore dans la plupart des cas) totalement inobservable directement&#8239;?
+
+Très simplement parce qu’on a observé des étoiles de même température superficielle qui ont des éclats très différents. Une même température de surface implique une même quantité de lumière émise, pour chaque m<sup>2</sup>. Alors, celle qui brille le plus a davantage de m<sup>2</sup>&#8239;!
+
+Explicitons&#8239;:
+
+- la température de surface est connue par l’analyse de la lumière&#8239;: on détermine dans le spectre la longueur d’onde où se trouve l’intensité lumineuse maximum, et par la loi de [Stéfan-Boltzman](../../partie-1/lumiere/#Stefan), on en déduit la température (c’est ainsi qu’on a mesuré la température de surface du Soleil). On en déduit la quantité de lumière émise par m<sup>2</sup>.
+- on peut mesurer la magnitude visuelle de l’étoile, qui indique son éclat apparent, fonction de sa distance. Pour savoir quelle est la brillance réelle de l’étoile, il faut faire abstraction de sa distance, qui affaiblit son éclat.
+- si l’étoile est assez proche, on peut mesurer sa [parallaxe](../../partie-1/distances/#parallaxe), qui nous donnera sa distance.
+- la magnitude visuelle et la distance nous donnent la [magnitude absolue](#formule), qui mesure l’éclat intrinsèque de l’étoile. Nous connaissons maintenant la quantité de lumière émise par m<sup>2</sup> (point 1) et la quantité totale de lumière émise (point 3)&#8239;; il suffit de faire une division pour obtenir la surface de l’étoile.
+
+On a ainsi montré que certaines étoiles, de haute température superficielle, émettaient très peu de lumière&#8239;; donc leur surface était faible&#8239;: ce sont les **naines blanches**. On a montré par ailleurs que d’autres étaient assez froides (2.000° de température superficielle) et pourtant très lumineuses&#8239;: ce sont les **géantes rouges**.
+
+Plus tard, on a obtenu pour quelques étoiles des mesures plus directes de leur diamètre, qui ont confirmé cette explication.
+
+## Fonctionnement des étoiles
+
+<span id="Fonctétoil"></span>
+
+### Durée de vie sur la Séquence Principale
+
+<span id="Durviesur"></span>
+
+Eddington a montré que, pour maintenir son équilibre, une étoile doit rayonner une quantité d’énergie proportionnelle à M<sup>3,5</sup>.
+
+Nous allons en déduire l’ordre de grandeur de la durée de vie de l’étoile&#8239;:
+
+La durée de vie de l’étoile est&#8239;:
+
+- d’autant plus grande que sa réserve d’énergie est plus grande,
+- et d’autant plus petite que la production d’énergie est plus rapide.
+
+On en déduit qu’elle est proportionnelle à la réserve d’énergie, et inversement proportionnelle au taux de production d’énergie&#8239;:
+
+**durée de vie ∝ réserve d’énergie / taux de production**
+
+La réserve d’énergie est proportionnelle à la masse M de l’étoile (plus il y a d’hydrogène, plus elle peut en brûler&#8239;; elle brûlera seulement ce qui se trouve dans le cœur, mais c’est une proportion relativement constante)&#8239;; on peut donc remplacer ce terme par M<sub></sub>. Quand au taux de production de l’énergie, nous avons vu qu’il est proportionnel à M<sup>3,5</sup>. Notons V la durée de vie. Elle est donc proportionnelle à&#8239;:
+
+durée de vie = V ∝ M / M<sup>3,5</sup> = 1 / M<sup>2,5</sup>
+
+<Encadre type="plus">
+$$V \propto \frac{1}{M^{2,5}}$$
+</Encadre>
+
+Le symbole mathématique ∝ signifie&#8239;: *proportionnel à*. Il indique que V est égal à 1 / M<sup>2,5</sup> multiplié par une constante&#8239;: V = k / M<sup>2,5</sup>. Il reste à déterminer cette constante.
+
+On exprimera la masse en *masses solaires* M<sub>⊙</sub>. La formule doit donner, en particulier, la bonne durée de vie pour le Soleil. Donc si M = 1 M<sub>⊙</sub>, V = 10, en milliards d’années. Donc 10 = k / 1<sup>2,5</sup> = k. On substitue cette valeur k = 10 dans la formule, et on obtient&#8239;:
+
+**V = 10 / M<sup>2,5</sup> milliards d’années**
+
+Calculons la durée de vie de quelques étoiles&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>masse, en M<sub>⊙</sub></th><th colspan="3">durée de vie</th></tr>
+<tr><th></th><th>× vie solaire</th><th>en milliards d’années</th><th>en millions d’années</th></tr>
+</thead>
+<tbody>
+<tr><td>0,08</td><td>552 fois</td><td>5.500</td><td></td></tr>
+<tr><td>0,5</td><td>5,6 fois</td><td>56</td><td></td></tr>
+<tr><td>1</td><td>1 fois</td><td>10</td><td></td></tr>
+<tr><td>2</td><td>0,15 fois</td><td>1,8</td><td></td></tr>
+<tr><td>5</td><td>0,08 fois</td><td></td><td>200</td></tr>
+<tr><td>10</td><td>0,003 fois</td><td></td><td>30</td></tr>
+<tr><td>20</td><td>0,0005 fois</td><td></td><td>6</td></tr>
+<tr><td>40</td><td>0,00009 fois</td><td></td><td>1</td></tr>
+<tr><td>60</td><td>0,00004 fois</td><td></td><td>0,4</td></tr>
+<tr><td>100</td><td>0,00001 fois</td><td></td><td>0,1</td></tr>
+<tr><td>150</td><td>0,000003 fois</td><td></td><td>0,04</td></tr>
+</tbody>
+</table>
+</div>
+
+On peut maintenant faire un calcul inverse&#8239;: fixons une durée de vie, et calculons la masse de l’étoile&#8239;:
+
+V = 10 / M<sup>2,5</sup> ⇒ V × M<sup>2,5</sup> = 10 ⇒ M<sup>2,5</sup> = 10 / V ⇒ M = (10 / V)<sup>1 / 2,5</sup> = (10 / V) <sup>0,4</sup>
+
+<Encadre type="plus">
+M = (10 / V) <sup>0,4</sup>
+</Encadre>
+
+Prenant V = 13,7 milliards d’années, on trouve M = 0,88 M<sub>⊙</sub>.
+
+13,7 milliards d’années représente l’âge de l’Univers. Toutes les étoiles de masse inférieure à 0,88 M<sub>⊙</sub>, qui se sont formées juste après le Big Bang, ont une durée de vie supérieure à l’âge de l’Univers, et n’ont donc pas fini leur vie (sur la Séquence Principale). Seule la théorie peut donc nous renseigner sur leur avenir.
+
+<span id="animMDv"></span>
+
+Enfin, voici une animation qui vous permettra de voir la forme de la courbe. Les valeurs de la masse ont été limitées à l’intervalle de 0,2 à 5 masses solaires, car vous constaterez que la courbe tombe très très vite, lorsque la masse augmente un peu&#8239;: elle est très creuse. Avec un intervalle plus grand, le creux serait encore plus marqué, et la courbe illisible.
+
+<SimulateurMasseDureeVie />
+
+<details>
+<summary>Explications</summary>
+
+Cette animation montre la forme de la courbe qui relie la durée de vie d’une étoile de la séquence principale à sa masse, et permet de la calculer en déplaçant le curseur.
+
+Cette durée de vie étant inversement proportionnelle à la puissance 2,5 de la masse, la courbe est très abrupte pour les masses très faibles, et très plate au contraire pour les grandes masses. Pour la bonne lisibilité, les valeurs des masses sont limitées à 5 M<sub>⊙</sub> au maximum. Malgré cette limitation, il est encore nécessaire de partager cette étendue en deux volets différents, que l’on choisit grâce aux deux boutons. Le premier volet concerne les étoiles entre 0,08 et 0,5 M<sub>⊙</sub>&#8239;; le second les étoiles entre 0,5 et 5 M<sub>⊙</sub>.
+
+Pour les étoiles de faible masse, les durées de vie sont données en milliards d’années. Remarquez que pour la plus petite étoile, la durée de vie dépasse 5&#8239;500 milliards d’années, soit 400 fois l’âge actuel de l’Univers&#8239;! Autant dire qu’aucune de ces petites étoiles n’a atteint sa fin de vie, il s’en faut de beaucoup.
+
+Pour les étoiles les plus légères, la durée de vie s’exprime en milliards d’années&#8239;; pour les plus lourdes, en millions d’années. Le bouton «&#8239;Échelle logarithmique&#8239;» permet de lire toute la courbe d’un coup d’œil.
+
+Vous pouvez déterminer approximativement la masse d’une étoile dont la durée de vie est égale à l’âge de l’Univers, en déplaçant le curseur pour faire apparaître 13,8 milliards d’années comme durée de vie (vers 0,88 M<sub>⊙</sub>).
+
+La pente de la courbe côté gauche montre que, pour ces étoiles de très faible masse, la durée de vie décroît très vite avec la masse. De 5&#8239;520 milliards d’années pour les plus légères, elle tombe à la moitié (2&#8239;760 milliards d’années) pour des étoiles de 0,106 M<sub>⊙</sub>. Elle n’est plus que le quart (1&#8239;380 milliards d’années) pour M = 0,139 M<sub>⊙</sub>. On peut montrer facilement que la durée de vie est divisée par 2 à chaque fois que la masse est multipliée par 1,3195.
+
+Attention toutefois, ces relations polytropiques ne sont que des indications, qui donnent des ordres de grandeur. L’important est de constater la façon dont la durée de vie varie avec la masse, non d’en déterminer des valeurs sûres. Si on s’intéresse vraiment à une étoile particulière, il faut calculer son modèle à partir des équations d’équilibre, et non se fier à ces relations.
+
+</details>
+
+### Température superficielle
+
+<span id="Tempésuper"></span>
+
+On la note en général T<sub>eff</sub> (pour température effective).
+
+**2.000 K &lt; T<sub>eff</sub> &lt; 150.000 K**
+
+La température effective du Soleil est de 5.770 K. On voit donc qu’il est parmi les étoiles les plus froides. Heureusement pour nous&#8239;!
+
+Les étoiles dont la surface est la plus chaude sont des étoiles massives, dont les réactions nucléaires sont très rapides et violentes pour maintenir l’équilibre.
+
+La température superficielle d’une étoile naine s’exprime par&#8239;:
+
+T<sub>eff</sub> = (L / 4 π σ R<sup>2</sup>)<sup>1/4</sup>
+
+σ est la constante de Stefan-Boltzmann.
+
+Certaines étoiles particulières ont aussi une surface très chaude, mais pour une raison un peu différente. Ce sont les étoiles dites de **Wolf-Rayet**, qui ont perdu leur enveloppe. Ce que nous voyons est donc leur cœur mis à nu, et par conséquent très chaud à cause des réactions nucléaires qui s’y produisent. Par opposition à ces étoiles de Wolf-Rayet, on peut dire que les étoiles normales sont constituées d’un cœur protégé par une couverture.
+
+### Animation
+
+<span id="Animatio"></span>
+
+On peut réunir l’ensemble de ces valeurs dans une animation, qui permet de calculer les paramètres d’une étoile naine en fonction de sa masse&#8239;:
+
+<SimulateurMasseRayonLuminosite />
+
+<details>
+<summary>Explications</summary>
+
+Courbes donnant le rayon et la luminosité d’une étoile de la séquence principale.
+
+L’axe horizontal (abscisses) représente la masse M de l’étoile. Les deux courbes montrent l’évolution, en fonction de la masse&#8239;:
+
+- du rayon R (courbe turquoise, échelle de gauche)&#8239;;
+- de la luminosité L (courbe rouge, échelle de droite).
+
+Ces trois paramètres sont exprimés en unités solaires&#8239;: masse solaire, rayon solaire et luminosité solaire.
+
+La courbe turquoise (rayon de l’étoile) montre deux domaines, selon que la masse est inférieure ou supérieure à 1,1 M<sub>⊙</sub>. Dans le premier cas, le rayon varie comme la puissance 0,57 de la masse, dans le second, la puissance est un peu plus élevée, de 0,80. On remarque le point de raccord de ces deux fonctions.
+
+La courbe rouge (luminosité de l’étoile) présente aussi deux domaines, mais leur point de jonction est pour 1 masse solaire. Les exposants sont bien plus élevés que pour le rayon, de 3,2 et 3,88 respectivement pour les deux domaines de masses. Ces exposants entre 3 et 4 produisent une croissance très rapide de la luminosité, lorsque la masse augmente.
+
+</details>
+
+### Vitesse de rotation
+
+<span id="Vitesrotat"></span>
+
+Toutes les étoiles tournent sur elles-même, mais il faut une analyse assez fine pour le mettre en évidence. L’observation directe le montre pour le Soleil, grâce à sa grande proximité. Mais on ne peut résoudre la surface d’aucune autre étoile pour y voir des taches animées d’un mouvement de rotation. La mesure d’une vitesse de rotation ne peut donc se faire que par une méthode indirecte.
+
+Prenons le cas d’une étoile dont l’axe de rotation soit perpendiculaire à la ligne de visée (la Terre se trouve dans son plan équatorial). Elle nous présente un disque dont la partie gauche (par exemple) se rapproche de nous par la rotation, alors que la partie droite s’éloigne. La lumière émise par la matière qui se trouve à gauche et qui s’approche de nous, est donc décalée vers le bleu par effet Doppler. Par contre, la matière du côté droit s’éloigne, et la lumière qu’elle émet est décalée vers le rouge.
+
+L’animation ci-dessous le montre&#8239;:
+
+<SimulateurRotationEtoile />
+
+<details>
+<summary>Influence de la rotation du Soleil sur la largeur des raies spectrales.</summary>
+
+Cette animation concerne le Soleil, ou toute autre étoile, présentant quelques taches qui visualisent la rotation. Le spectre est dessiné, avec quatre raies de l’hydrogène. Au départ, la vitesse est celle du Soleil, 2 km/s à l’équateur, et les raies sont fines. Le profil de la raie Hα est agrandi à droite. Nous allons voir le lien entre leur largeur et la rotation de l’étoile.
+
+Toute étoile se déplace dans le ciel par son mouvement propre, et n’est donc pas fixe par rapport à nous, mais toutes ses parties sont animées de la même vitesse. Cette vitesse produit un décalage spectral d’ensemble fixe, puisqu’elle ne varie pas (au moins pendant le temps de l’observation). Le spectre est donc immobile par rapport à nous.
+
+L’étoile tournant sur elle-même, certaines de ses parties (à gauche dans l’animation) se rapprochent de nous, et la lumière qu’elles émettent est décalée vers le bleu (courtes longueurs d’onde). Les parties opposées s’éloignent, leur lumière étant décalée vers le rouge.
+
+Bien évidemment, la vitesse est maximum au bord du disque, puis décroît en s’approchant du centre de l’étoile où elle est nulle. Par conséquent, on reçoit de la lumière décalée au maximum du bord de l’étoile, puis de moins en moins en allant vers le centre. Lorsqu’on dépasse le centre, on observe un décalage symétrique, dans l’autre sens. Les raies sont plus marquées en leur centre, d’où provient le plus de lumière.
+
+Le résultat est une raie élargie, dont la largeur découle de la vitesse maximum, celle du bord. Si on est capable de mesurer ce décalage (la largeur de la raie), on peut en déduire la vitesse de rotation de l’étoile même sans en voir le disque, qui est bien trop petit, sauf pour le Soleil. Notons toutefois que ceci est en train de changer avec les grands télescopes en construction.
+
+Au total, la raie est très sombre au centre, et s’étale sur les ailes en diminuant d’intensité. Ce mécanisme produit donc un profil particulier de la raie, dont l’analyse permet de mettre en évidence une rotation, et de la mesurer.
+
+Cette mesure est-elle sûre&#8239;? Malheureusement non, car le décalage dépend de deux paramètres&#8239;: la vitesse de rotation réelle, et l’angle sous lequel on l’observe, c’est-à-dire l’inclinaison de l’axe de rotation par rapport à la direction de la Terre.
+
+Le second curseur vous permet de faire varier cette inclinaison. La vitesse que l’on mesure, projection de la vitesse réelle sur la ligne de visée (notée v sin i), est donc inférieure à la vitesse réelle. Comparez Altaïr et Véga&#8239;: elles tournent presque aussi vite l’une que l’autre, mais Véga, vue par le pôle, a des raies fines.
+
+Pour une étoile donnée, il est donc impossible d’obtenir une valeur fiable de la vitesse de rotation, par ignorance de son inclinaison. Mais une étude statistique, par classes spectrales, permet de déterminer une vitesse caractéristique pour chaque type d’étoile (remarquez que la vitesse projetée varie peu pour de faibles inclinaisons).
+
+</details>
+
+La vitesse mesurée par cette méthode est celle du bord de l’étoile, qui s’approche ou s’éloigne de nous. Elle s’exprime en km/s. Traduit-elle la vitesse de rotation de l’étoile (en nombre de tours par jour)&#8239;? Non, pas directement. Deux étoiles tournant à raison d’un tour en 10 jours par exemple, l’une ayant un diamètre double de l’autre, donneront des vitesses dans le même rapport, double pour la plus grosse.
+
+Ceci parce que la vitesse linéaire du bord dépend du rayon de l’étoile. Pour connaître la vitesse de rotation, il faut déterminer le rayon de l’étoile. Mais nous avons vu que le rayon dépend uniquement de la masse (en première approximation). Pour un type spectral donné, on le connait donc.
+
+Pour les étoiles entre les types M et G, la vitesse de rotation à l’équateur varie de 1 à 5 km/s. Mais on observe une discontinuité, nommée *discontinuité rotationnelle*, vers le type spectral F. Les vitesses sautent brutalement à 100 km/s&#8239;! Elles continuent d’augmenter, et atteignent 200 km/s pour le type spectral B.
+
+Il y a une explication physique, au moins dans les grandes lignes, à cette discontinuité&#8239;: elle se produit lorsque l’enveloppe convective disparaît. Celle-ci devient de plus en plus fine lorsqu’on monte dans les types spectraux, et devient inexistante pour le type F. Le transport d’énergie est à partir de là totalement radiatif.
+
+Or la couche convective joue un grand rôle dans l’entretien du champ magnétique de l’étoile. Lorsqu’elle disparaît, une modification de ce champ entraîne une variation de la vitesse de rotation.
+
+### Problème de la rotation
+
+<span id="Problrotat"></span>
+
+Les étoiles se formant par effondrement d’un nuage d’hydrogène en rotation initiale, on peut calculer à quelle vitesse elle *devraient* tourner. L’image classique d’une patineuse qui tourne sur elle-même, bras écartés, puis ramène les bras le long du corps est très explicite&#8239;: sa vitesse de rotation augmente beaucoup&#8239;! Les physiciens ont formalisé ce phénomène grâce à la notion de *moment angulaire de rotation* (moment n’a ici rien à voir avec le temps).
+
+Considérons une sphère **homogène** (la masse est régulièrement répartie à l’intérieur). Pour la faire tourner, il faut lui fournir de l’énergie. On mesure la résistance à cet entraînement par le *moment d’inertie*, qui vaut pour une sphère homogène&#8239;:
+
+I = 2/5 M R<sup>2</sup>
+
+Soit ω la vitesse angulaire de rotation. Le moment angulaire de rotation, qui mesure en quelque sorte la quantité de rotation, s’exprime par&#8239;:
+
+L = I ω = 2/5 M R<sup>2</sup> ω
+
+Or, dans une transformation sans échange d’énergie avec l’extérieur, le moment angulaire se conserve. Lorsque notre nuage d’hydrogène se contracte pour former une étoile, son moment angulaire aura donc la même valeur avant et après la contraction.
+
+Prenons par exemple, un nuage comptant 10<sup>10</sup> atomes d’hydrogène par cm<sup>3</sup>, et ayant une masse solaire. Supposons qu’il tourne en 1.000 ans sur lui-même. Il se contracte pour donner une étoile de la taille du Soleil, soit 7 10<sup>8</sup> m. Quelle sera sa vitesse de rotation après contraction&#8239;?
+
+On utilise la conservation du moment angulaire&#8239;:
+
+> L = I<sub>1</sub> ω<sub>1</sub> = I<sub>2</sub> ω<sub>2</sub>
+
+où I<sub>1</sub> et ω<sub>1</sub> représentent le moment angulaire et la vitesse angulaire avant contraction, et I<sub>2</sub> et ω<sub>2</sub> les mêmes quantités après contraction. La vitesse angulaire est&#8239;:
+
+> ω = 2 π / P
+
+où P est la période. Donc
+
+> ω<sub>1</sub> = 2 π / P<sub>1</sub> et ω<sub>2</sub> = 2 π / P<sub>2</sub>.
+>
+> et L = I<sub>1</sub> ω<sub>1</sub> = I<sub>1</sub> 2 π / P<sub>1</sub> = I<sub>2</sub> ω<sub>2</sub> = I<sub>2</sub> 2 π / P<sub>2</sub>
+
+Par suite, en supposant que l’étoile est une sphère homogène&#8239;:
+
+> I<sub>1</sub> / P<sub>1</sub> = I<sub>2</sub> / P<sub>2</sub>
+>
+> I<sub>1</sub> = 2/5 M R<sub>1</sub><sup>2</sup> et I<sub>2</sub> = 2/5 M R<sub>2</sub><sup>2</sup>
+
+d’où&#8239;:
+
+> I<sub>1</sub> / P<sub>1</sub> = 2/5 M R<sub>1</sub><sup>2</sup> / P<sub>1</sub> = I<sub>2</sub> / P<sub>2</sub> = 2/5 M R<sub>2</sub><sup>2</sup> / P<sub>2</sub>
+>
+> il vient&#8239;: P<sub>2</sub> = P<sub>1</sub> (R<sub>2</sub> / R<sub>1</sub>)<sup>2</sup>
+
+Il nous reste à calculer le rayon avant contraction, et nous en déduirons la période recherchée.
+
+Dans chaque cm<sup>3</sup>, il y a 10<sup>10</sup> atomes d’hydrogène, de masse 1,6734 10<sup>-24</sup> g chacun. Ce qui fait une masse volumique de&#8239;:
+
+> ρ = 10<sup>10</sup> 1,6734 10<sup>-24</sup> g cm<sup>-3</sup> = 1,6734 10<sup>-14</sup> g cm<sup>-3</sup>
+
+Le nuage est une sphère de rayon R<sub>1</sub>, qui a donc un volume V = 4/3 π R<sub>1</sub><sup>3</sup>, et une masse de M = ρ V = ρ 4/3 π R<sub>1</sub><sup>3</sup>.
+
+On a supposé que sa masse était une masse solaire, donc 2 10<sup>33</sup> g. On peut donc écrire&#8239;:
+
+> 2 10<sup>33</sup> = M = ρ 4/3 π R<sub>1</sub><sup>3</sup> = 1,6734 10<sup>-14</sup> 4/3 π R<sub>1</sub><sup>3</sup> = 7,009 10<sup>-14</sup> R<sub>1</sub><sup>3</sup>
+
+d’où&#8239;:
+
+> R<sub>1</sub><sup>3</sup> = 2 10<sup>33</sup> / 7,009 10<sup>-14</sup> = 0,29 10<sup>47</sup> cm<sup>3</sup>
+
+Il suffit d’extraire la racine cubique&#8239;:
+
+> R<sub>1</sub> = (0,28 10<sup>47</sup>)<sup>-3</sup> cm = (28 10<sup>45</sup>)<sup>-3</sup> cm = 3 10<sup>15</sup> cm = 3 10<sup>13</sup> m = 30 milliards de km.
+
+Six fois la distance de Pluton au Soleil.
+
+Nous avons maintenant&#8239;: P<sub>1</sub> = 1.000 ans, R<sub>1</sub> = 3 10<sup>13</sup> m, et le rayon actuel du Soleil est R<sub>2</sub> = 7 10<sup>8</sup> m. Donc&#8239;:
+
+> P<sub>2</sub> = P<sub>1</sub> (R<sub>2</sub> / R<sub>1</sub>)<sup>2</sup> = 1.000 ans ( 7 10<sup>8</sup> / 3 10<sup>13</sup>)<sup>2</sup> = 1.000 × 5,44 10<sup>-10</sup> années = 5,44 10<sup>-7</sup> années
+
+Multiplions cette valeur par 365, puis par 24, puis par 60 et encore par 60, pour l’écrire en secondes&#8239;: P<sub>2</sub> = 17 secondes&#8239;!
+
+<Encadre type="plus">
+Le Soleil devrait tourner sur lui-même en 17 secondes&#8239;!
+</Encadre>
+
+Même si les données choisies pour le calcul ne sont pas parfaitement exactes, l’erreur ne peut justifier un écart entre 17 secondes et un mois (rapport de 150.000), comme on l’observe. Remarquons de plus que nous avons omis le disque de matière qui reste autour de l’étoile naissante en supposant que la totalité du disque s’effondrait.
+
+Il est évident qu’un mécanisme a dû freiner la rotation du Soleil, et la théorie de sa formation devra en tenir compte. Les vitesses de rotation des autres étoiles sont du même ordre de grandeur, à un facteur 100 près, et doivent justifier elles aussi de ce mécanisme. On sait que le moment cinétique de rotation du Soleil a été transféré aux planètes, qui en possèdent aujourd’hui 98 %.
+
+On explique ce phénomène par l’existence d’un champ magnétique, dont les lignes partent du Soleil, et vont vers l’extérieur. Les planètes sont prises dans ce champ, et interagissent avec lui. Le champ leur communique de l’énergie, qu’il emprunte au Soleil. C’est ainsi que le Soleil ralentit et les planètes s’éloignent un peu.
+
+### Masse volumique
+
+<span id="Massevolum"></span>
+
+On ne peut pas parler simplement de la masse volumique d’une étoile. L’étoile n’a pas de limite précise, et se dilue progressivement dans l’espace à partir de ce qu’il est convenu d’appeler sa surface (la *photosphère*). En pénétrant dans son intérieur, on observerait une masse volumique régulièrement croissante vers le centre.
+
+On peut donc parler de plusieurs masses volumiques différentes&#8239;:
+
+- la masse volumique centrale, la plus forte, celle qui autorise les réactions thermonucléaires&#8239;;
+- la masse volumique moyenne, obtenue en divisant la masse totale de l’étoile par son volume total&#8239;;
+- la masse volumique en un point quelconque, à la distance r du centre.
+
+La dernière n’est utilisée que pour construire des modèles d’étoiles. Dans ce cas, il faut définir précisément la variation de la masse volumique en fonction de la distance au centre, pour savoir où exactement se produisent les réactions.
+
+Pour se faire une idée globale d’une étoile, la masse volumique moyenne semble la plus représentative, alors que pour déterminer sa production d’énergie, c’est la masse volumique centrale qui est décisive. Pour les étoiles de très faible masse, les deux sont proches&#8239;: la gravité étant faible, la matière se réparti relativement uniformément dans le globe de l’étoile. Mais pour les étoiles très massives, la très forte gravité produit au contraire une grande concentration de matière au centre, avec une masse volumique très élevée, alors que les couches externes de l’étoile sont soumises à une température si forte qu’elles se dilatent démesurément. La masse volumique centrale est extrêmement élevée, et la masse volumique moyenne très basse à cause du rayon immense du globe.
+
+Masse volumique **moyenne** de trois types d’étoiles&#8239;:
+
+- Soleil&#8239;: 1 g / cm<sup>3</sup>
+- naine blanche&#8239;: 10<sup>9</sup> g / cm<sup>3</sup>
+- étoile à neutrons&#8239;: 10<sup>14</sup> g/cm<sup>3</sup>
+- géante rouge&#8239;: de l’ordre de 10<sup>-6</sup> g/cm<sup>3</sup>
+
+Un seul cm<sup>3</sup> d’étoile à neutrons a la même masse qu’un cube de granite de 333 m de côté&#8239;!
+
+Ou bien un petit volcan de pouzzolane ayant la silhouette du Fuji Yama, de 500 m de haut&#8239;!
+
+### Diagramme HR
+
+<span id="DiagrHR"></span>
+
+Nommé d’après les deux astronomes qui l’ont proposé, indépendamment l’un de l’autre&#8239;: Ejnar Hertzsprung et Henry Norris Russel. Le diagramme HR montre la relation existant entre la température superficielle d’une étoile et sa luminosité totale. Ce diagramme, qui peut paraître semblable à beaucoup d’autres, est en fait l’outil fondamental de l’astrophysique.
+
+![](../../../assets/etoiles/diagHRSimple.jpg)
+
+Le diagramme HR est à deux dimensions, avec en abscisse (axe horizontal) une indication de la température de l’étoile. Trois valeurs équivalentes sont possibles&#8239;:
+
+- le type spectral&#8239;;
+- la température effective&#8239;;
+- l’indice de couleur.
+
+Un examen rapide du [tableau des types spectraux](#tabTypSpec) vous convaincra que ces trois éléments sont équivalents, le tableau permettant de passer simplement de l’un à l’autre.
+
+L’axe des ordonnées (vertical) est gradué selon la luminosité de l’étoile, mais on peut aussi y mettre la magnitude absolue, ce qui est équivalent. Vous trouverez dans la littérature des diagrammes HR construits avec diverses combinaisons de ces quantités.
+
+### Les populations stellaires
+
+<span id="populstell"></span>
+
+On classe les étoiles (de notre Galaxie) en trois types de populations&#8239;:
+
+- population I, comprenant des étoiles jeunes, dont la métallicité est forte (jusqu’à 2 %, valeur qui représente la métallicité du Soleil). Elles se trouvent essentiellement dans les bras spiraux de la Galaxie, noyées dans la matière interstellaire.
+- population II, constituée d’étoiles vieilles à métallicité beaucoup plus faible. Elles ne se trouvent pas dans les bras spiraux. Les géantes rouges et les naines blanches font partie de la population II. Les amas globulaires sont de population II exclusivement, ainsi que les galaxies elliptiques.
+- population III, étoiles vraiment très vieilles, formées juste après le Big Bang, à métallicité quasiment nulle. Difficiles à observer, on en connaît maintenant quelques unes.
+
+Pour un âge global donné, une population stellaire apparaît d’autant plus bleue que sa métallicité est plus élevée.
+
+La métallicité dans les atmosphères stellaires entraîne un effet de serre&#8239;! Celui-ci est d’autant plus important que l’étoile est plus froide. Il joue donc un rôle dans les étoiles de faible masse.
+
+La composition globale des étoiles est de presque 90 % d’hydrogène **en nombre d’atomes**, et 10 % d’hélium (tout le reste ne représente que 0,1 % des atomes présents dans les étoiles). Attention, on donne souvent la répartition sous la forme 74 % H pour 24 % He (2 % métaux). Cette forme est un pourcentage **en masse**. L’atome d’hélium étant 4 fois plus lourd que celui d’hydrogène, ces deux formulations sont équivalentes.
+
+## Equilibre
+
+<span id="Equilibr"></span>
+
+### Antagonisme
+
+<span id="Antagoni"></span>
+
+Vous pourrez trouver des explications synthétiques sur la [vie des étoiles](../vie-etoiles/),
+
+L’équilibre d’une étoile se réalise entre deux forces antagonistes&#8239;:
+
+- la gravité qui la comprime&#8239;;
+- une pression interne qui la dilate.
+
+On nomme cet équilibre *équilibre hydrostatique*.
+
+<Encadre type="plus">
+Une étoile est toujours soumise à sa propre gravité et tend à devenir aussi petite que possible. Pour des raisons diverses, cette tendance est contrariée pendant de longues périodes. Toutes les étapes de cette évolution peuvent être vues comme des pauses dans la contraction ou comme des manifestations de celle-ci.
+
+James Kaler<br />Les étoiles<br />Belin 1997
+</Encadre>
+
+La gravité est due à la présence de la matière, donc elle est permanente.
+
+<Encadre type="plus">
+La pression est due&#8239;:
+
+- soit à une **énergie** (transitoire)&#8239;;
+- soit à un **phénomène quantique** (permanente).
+</Encadre>
+
+La pression due à l’énergie n’est que transitoire&#8239;; lorsque la source d’énergie est épuisée, elle cesse. Par contre, la pression d’origine quantique est permanente, comme la gravité. Donc, tout équilibre induit par l’énergie est provisoire (pouvant atteindre des centaines de milliards d’années tout de même…), alors que l’équilibre quantique sera, s’il est atteint, définitif (en l’absence d’intervention extérieure).
+
+C’est **l’énergie** qui produit la pression dans toutes les étoiles que nous observons&#8239;; C’est son effet que nous allons considérer maintenant.
+
+L’énergie s’échappe de l’étoile, puisque nous en recevons. Les pertes se font par deux mécanismes&#8239;:
+
+- le rayonnement&#8239;;
+- les pertes neutriniques.
+
+Les pertes neutriniques sont négligeables, sauf dans certaines phases particulières où elles deviennent prépondérantes pendant un temps très bref. On considère, dans ce qui suit, que la perte est due au rayonnement.
+
+L’étoile perdant de l’énergie, elle doit en produire en permanence pour maintenir l’équilibre. Ceci ne peut donc durer qu’un temps fini.
+
+Cette énergie a deux origines possibles&#8239;:
+
+- gravitationnelle&#8239;;
+- nucléaire.
+
+L’énergie gravitationnelle est produite par la contraction de l’étoile. Or le diamètre ne peut diminuer indéfiniment, au moins à une vitesse significative. Donc la production d’énergie gravitationnelle est limitée dans le temps.
+
+L’énergie nucléaire provient de la transformation d’un élément chimique en un autre (hydrogène en hélium, ou bien hélium en carbone, ou bien …). Lorsque le premier est épuisé, la production d’énergie cesse.
+
+Les deux mécanismes de production d’énergie à la disposition d’une étoile (gravitationnelle et nucléaire) ayant une durée limitée, les étoiles évoluent nécessairement.
+
+Les réactions nucléaires requièrent des conditions de température et de pression élevées. Ce sont des réactions de fusion (fusion de deux atomes pour en produire un nouveau). Chaque élément chimique fusionne dans des conditions de température et de pression différentes, croissantes avec la masse de l’atome. L’hydrogène fusionne à la température la plus basse (seulement une dizaine de millions de degrés)&#8239;; à température et pression plus élevées fusionne l’hélium&#8239;; puis le carbone…
+
+Le schéma ci-dessous représente l’équilibre dans les étoiles, entre gravité et pression. La pression est due à une production d’énergie ou à un mécanisme quantique (flèches côté droit). L’énergie est d’origine gravitationnelle ou nucléaire, et dans ce dernier cas due à la fusion des divers éléments. Sur le côté gauche, sont indiquées les pertes d’énergie, par rayonnement ou par émission de neutrinos.
+
+![](../../../assets/etoiles/bilan.gif)
+
+Suivez le chemin&#8239;: rayonnement, pression, énergie, gravitationnelle&#8239;; vous venez de définir une étoile naissante, qui n’est pas encore en équilibre (l’énergie gravitationnelle est produite par la contraction de l’étoile, dont le diamètre diminue au cours du temps). C’est une étoile de type *T Tauri*.
+
+Suivez maintenant le chemin&#8239;: rayonnement, pression, énergie, nucléaire, H&#8239;; vous venez de définir une étoile typique comme le Soleil (de la Séquence Principale).
+
+La production d’énergie peut être en même temps d’origine nucléaire et gravitationnelle, mais l’étoile alors n’est pas en équilibre (puisqu’elle se contracte...). Ceci se produit pendant un temps bref, entre deux phases stables. Par exemple dans l’ascension vers la branche des géantes.
+
+Les phases d’équilibre sont longues, les phases de transition hors équilibre brèves.
+
+L’évolution d’une étoile se fait, sur ce graphique, de heut en bas&#8239;: lors de sa formation, la production d’énergie est gravitationnelle&#8239;; ensuite, elle est nucléaire (fusion de l’hydrogène, puis de l’hélium...)&#8239;; enfin, elle est quantique (naines blanches et étoiles à neutrons). Le cas des trous noirs est un équilibre très particulier, dont on ignore à peu près tout...
+
+Les pertes neutriniques sont peu importantes dans la vie normale d’une étoile, et ne se montrent efficaces que pendant de brefs instants particuliers. Les pertes peuvent se faire à la fois par rayonnement et par neutrinos. Là encore, l’étoile n’est pas stable, car la perte neutrinique se fait sans contre-partie, les neutrinos emportant leur énergie pratiquement sans interaction avec la matière de l’étoile… sauf dans le cas où la densité est extrêmement élevée, c’est-à-dire dans le cœur d’une supernova en cours d’effondrement. C’est aussi là que les neutrinos sont produits dans la plus grande abondance.
+
+L’énergie gravitationnelle n’intervient dans la vie de l’étoile que lorsque l’énergie d’origine nucléaire fait défaut&#8239;:
+
+- lors de la formation de l’étoile, encore trop froide pour les réactions de fusion. La contraction gravitationnelle chauffe le gaz progressivement. Une partie de l’énergie produite est rayonnée, l’autre maintient un pseudo-équilibre (pseudo puisque l’étoile se contracte)&#8239;;
+- lorsque le combustible nucléaire est épuisé, induisant une baisse des réactions et donc de l’énergie. L’équilibre n’est plus assuré, et la gravitation l’emporte à nouveau. L’étoile se contracte, donc se chauffe, et de nouvelles réactions peuvent éventuellement se produire.
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>équilibre</th><th>phase</th><th>réactions</th><th>T centrale</th><th>T surface</th><th>diamètre</th><th>densité centrale</th><th>longévité</th></tr>
+</thead>
+<tbody>
+<tr><td>hydrostatique</td><td>Séquence Principale</td><td>4 <sup>1</sup>H → <sub>4</sub>He</td><td>10<sup>6</sup> K</td><td>6.000 K</td><td>1,5 10<sup>6</sup> km</td><td>100 g / cm<sup>3</sup></td><td>&gt;10<sup>10</sup> ans pour 1 Mo</td></tr>
+<tr><td>hydrostatique</td><td>géante rouge</td><td>4 <sup>4</sup>He → <sup>12</sup>C<br /><sup>4</sup>He + <sup>12</sup>C → <sup>16</sup>O<br />Si → Fe</td></tr>
+</tbody>
+</table>
+</div>
+
+10<sup>8</sup> K2.000 K1,5 10<sup>8</sup> km quantiquenaine blanche/ *10.000 km*10<sup>9</sup> g / cm<sup>3</sup> refroidissement perpétuel quantiqueétoile à neutrons/ *10 km*10<sup>14</sup> g / cm<sup>3</sup> refroidissement perpétuel aucuntrou noir/ *3 km*&#8239;?
+
+Les diamètres mis en italique sont indicatifs, et correspondent à des objets d’une masse solaire à peu près.
+
+Une étoile de la Séquence Principale brûle son hydrogène jusqu’à 1/5<sup>e</sup> de la quantité initiale. En effet, la température suffisante pour cette fusion n’est atteinte que dans le cœur, l’enveloppe étant de ce point de vue, inerte.
+
+La densité **moyenne** des étoiles est extrêmement variable de l’une à l’autre&#8239;: celle des naines blanches vaut 50.000 fois la densité de l’eau, le Soleil 1,4 g/ cm<sup>3</sup>, Antarès a une densité moyenne plusieurs millions de fois plus faible que celle de l’eau.
+
+90 % des étoiles sont sur la Séquence Principale&#8239;; c’est parce que cette période de leur vie est la plus longue.
+
+### Chaîne proton-proton
+
+<span id="Chapropro"></span>
+
+> H + H → <sup>2</sup>H + e<sup>+</sup> + ν + γ
+>
+> <sup>2</sup>H + H → <sup>3</sup>He + γ
+>
+> <sup>3</sup>He + <sup>3</sup>He → <sup>4</sup>He + 2H + γ
+
+La première réaction est très très lente (10<sup>10</sup> ans&#8239;! )&#8239;; c’est pourquoi la durée de vie du Soleil est si grande (détails dans le chapitre [réactions nucléaires](../physique-nucleaire/#cycleCNO)).
+
+Lithium, Bérylium et Bore, fragiles, se désintègrent au fur et à mesure de leur production.
+
+### Cycle CNO
+
+<span id="CycleCNO"></span>
+
+Le cycle du carbone, ou cycle CNO (Carbone, Oxygène) ou cycle de Bethe, est décrit en détails dans la page consacrée à la [physique nucléaire](../physique-nucleaire/#cycleCNO). C’est un autre ensemble de réactions nucléaires qui fusionne l’hydrogène en hélium, mais qui se distingue des chaînes PP par certains aspects.
+
+### Dépendance à la température
+
+<span id="Dépentempé"></span>
+
+La chaîne PP1 (exposée ci-dessus) présente son maximum d’efficacité à la température la plus basse possible pour la fusion de l’hydrogène. Il existe deux variantes. La variante PP2 est plus efficace à une température légèrement plus élevée, et la variante PP3 encore un peu plus. Le cycle CNO trouve son efficacité maximale à une température nettement plus élevée.
+
+La température optimale n’est pas le seul élément à considérer. La dépendance du taux de réactions par rapport à la température est au moins aussi importante. Les réactions de la chaîne PP dépendent de la température. Si celle-ci augmente un peu, la production d’énergie augmente un peu également. Il s’ensuit une augmentation de pression, qui dilate légèrement l’étoile. La dilatation entraîne une baisse de la température, et par suite le taux de réactions diminue, et la température avec. Toute augmentation de température est donc annulée par un mécanisme antagoniste, et cette dépendance produit la grande stabilité des étoiles sur la Séquence Principale.
+
+Le cycle CNO dépend beaucoup plus fortement de la température. Or celle-ci diminue lorsqu’on s’éloigne du centre. Donc, le taux de réactions produites par le cycle CNO diminue beaucoup plus vite avec l’éloignement du centre, que celui de la chaîne PP. Ceci a deux conséquences&#8239;:
+
+- les étoiles PP ont un cœur beaucoup plus gros, et la température y diminue lentement avec la distance au centre&#8239;;
+- dans les étoiles CNO, la température diminue très vite avec l’éloignement du centre, et le transport radiatif ne suffit plus&#8239;: le cœur est convectif.
+
+Les étoiles PP sont les moins massives (température centrale plus basse), qui occupent le bas de la Séquence Principale. Donc, dans le bas de la Séquence Principale, les étoiles ont un cœur radiatif, et une enveloppe convective&#8239;; c’est l’inverse dans la Séquence Principale supérieure.
+
+### Rendement comparé
+
+<span id="Rendecompa"></span>
+
+A basse température, au-dessous de 10 millions de degrés, le cycle proton-proton présente un bon rendement, et le cycle CNO n’a pas la température suffisante pour produire beaucoup d’énergie. Lorsque la température augmente, les rendements s’inversent, et le cyclo CNO devient prépondérant. Le schéma ci-dessous montre l’efficacité des deux cycles, et la courbe résultant de leur combinaison&#8239;:
+
+![](../../../assets/etoiles/epsilonH.jpg)
+
+Par conséquent, puisque la température centrale dépend de la pression, qui dépend de la masse, les étoiles les moins massives fusionnent essentiellement par le cycle PP (courbe verte), les plus massives par le cycle CNO (courbe bleue). Pour le Soleil, la masse est juste en-dessous du coude, et le cycle PP est prépondérant. La courbe rouge est la résultante des deux, qui s’applique dans une étoile réelle où les deux cycles coexistent.
+
+Remarquez sur les courbes la sensibilité des deux mécanismes à la température&#8239;: la courbe ε<sub>PP</sub> est moins pentue que la courbe ε<sub>CNO</sub>. Ceci montre que pour une petite élévation de température, le taux de réactions CNO augmente beaucoup plus que le taux PP. Par conséquent, le surcroit d’énergie produite par une petite élévation de température est plus grand dans le cycle CNO, et la pression augmente plus vite. Cette augmentation entraîne immédiatement une augmentation du volume (dans un gaz parfait, cas général), et donc une baisse de température. C’est ce mécanisme qui régule le fonctionnement des étoiles, mais lorsque la sensibilité à la température est trop grande, il peut aussi produire des instabilités.
+
+### Séquence Principale
+
+<span id="SéquePrinc"></span>
+
+Gravité relativement faible ⇒ production d’énergie faible ⇒ grande longévité.
+
+Revenons au Soleil. Grâce à des mesures de l’assombrissement au bord, on sait que la température dans la photosphère diminue lorsque l’altitude croît, de 5.700 K à 1.200 K seulement (soit 5.973 °C ≈ 6.000 °C, à 1.473 °C ≈ 1.500 °C). Mais au-dessus, elle remonte, et la chromosphère est presque toute à 7.000 K (la chromosphère a une épaisseur de l’ordre de 3.000 km).
+
+A la limite entre la chromosphère et la couronne, sa température croît brutalement jusqu’à un million de degrés. La température moyenne de la couronne est de 2 millions de K&#8239;; Elle est très irrégulière, et monte jusqu’à 5 millions de K.
+
+La chromosphère et la couronne sont trop peu denses pour absorber le rayonnement. C’est pourquoi leur température peut être très élevée (elles ne se comportent absolument pas comme des corps noirs). Au lieu de présenter des raies d’absorption, elles donnent des raies d’émission&#8239;; en particulier pour la chromosphère, la raie Hα largement dominante lui donne sa couleur rouge caractéristique.
+
+Outre les raies de l’hydrogène et de l’hélium, on observe celles des métaux fortement ionisés (Fe XIV).
+
+La couronne étant très chaude, émet dans les très courtes longueurs d’onde. Elle est particulièrement visible en rayons X (bien sûr au-delà de l’atmosphère qui les absorbe). C’est ainsi que les satellites observant dans cette gamme ont montré une couronne agitée, et très inégale. Des boucles de matière et des trous, qui n’apparaissent pas dans le domaine visible, montrent que les champs magnétiques sont très intenses. Ce sont eux qui sont responsables du chauffage de la couronne à si haute température.
+
+Mira&#8239;: découverte en 1596 géante rouge variable de type spectral M, période de 330 jours&#8239;; sa taille varie de 50% et sa luminosité de 7 magnitudes, soit 600 fois.
+
+### Naines brunes
+
+<span id="Nainebrune"></span>
+
+Lorsqu’un nuage protostellaire en contraction est de masse insuffisante, inférieure à 0,08 M<sub>⊙</sub>, la gravitation restera trop faible pour élever la température centrale jusqu’aux 10 millions de degrés fatidiques (approximativement), permettant l’allumage des réactions nucléaires. Toutefois, si on observe attentivement la série de réactions nucléaires qui mènent à la synthèse de l’hélium, on distinguera la première, qui à partir de deux noyaux d’hydrogène donne un noyau de deutérium (fusion de deux protons, et désintégration béta de l’un d’eux en neutron). C’est elle qui réclame la température la plus élevée. Les réactions suivantes, qui utilisent le deutérium comme combustible, se produisent à température plus basse. Or il en existe dans l’Univers une petite proportion, qui a été produite dans ses premiers instants (par la réaction p + p). Cette petite quantité de deutérium va pouvoir fusionner dans une étoile de très faible masse, et produire un peu d’énergie.
+
+Ainsi, les objets stellaires les plus petits auront une faible source d’énergie nucléaire. Elles pourront briller faiblement, et ce sont des étoiles… Mais rien à voir avec les vraies étoiles de la Séquence Principale. Leur surface restera relativement froide, donc très peu lumineuse. Comme d’autre part elles ont un très faible diamètre, elles rayonnent très peu. Ce sont des astres très difficiles à détecter.
+
+Une première naine brune a été observée il y a quelques années, il s’agit de Gliese 229 B (Gliese 229 s’est avérée être une étoile double). Sa luminosité vaut à peu près 0,000006 fois la luminosité du Soleil. De plus, son spectre présente des raies moléculaires, en particulier du méthane. La molécule de méthane ne peut exister dans une atmosphère stellaire normale, à cause de la trop forte température. C’est une indication indirecte de la basse température de la naine brune.
+
+![](../../../assets/etoiles/gl229b.jpg)
+
+*photo HST*
+
+On a accordé récemment un grand intérêt aux naines brunes parce que, en grand nombre, elles pourraient représenter une partie de la masse manquante dans les galaxies. Aussi des programmes de recherches systématiques ont été mis sur pied. Si une naine brune sombre et proche passe devant une étoile, par effet de micro-lentille gravitationnelle, elle devrait amplifier la lumière de l’étoile pendant un bref moment. Et effectivement, on a observé une dizaine d’événements qui pourraient s’expliquer de cette manière, mais leur nombre est beaucoup plus faible que ce qu’on attendait en regard du problème posé. Apparemment, les naines brunes n’expliquent pas la masse manquante de notre Galaxie.
+
+Si on considère des naines brunes de masse de plus en plus faible, on trouvera une limite en dessous de laquelle même la combustion du deutérium n’est plus possible. Il ne s’agit donc plus d’une étoile, mais d’une planète. On peut donc envisager l’existence de planètes formées à la manière d’une étoile, à partir de la contraction d’un nuage d’hydrogène et non d’un disque d’accrétion entourant une jeune étoile. Un objet candidat de ce type a été découvert dans le Taureau, mais il pourrait s’agir d’une planète formée normalement et éjectée de son étoile par les perturbations dues aux autres planètes.
+
+Finalement, on peut voir une continuité des masses entre les plus petites planètes, et les plus grosses étoiles. Mais il existe bien une limite de nature, puisque les premières n’ont pas d’énergie nucléaire, au contraire des secondes.
+
+### Equilibre hydrostatique
+
+<span id="Equilhydro"></span>
+
+![](../../../assets/etoiles/soleil11.gif)
+
+Le problème qui se pose maintenant est de savoir pourquoi le Soleil ne change pas d’aspect&#8239;: il pourrait se contracter, ou se dilater, rayonner plus ou moins selon les époques. En fait, il est dans un équilibre remarquable, ce dont les modèles doivent tenir compte. Cet équilibre entre le poids d’une couche supérieure et la pression que lui oppose celle sur laquelle elle repose se nomme équilibre hydrostatique.<br /> Si l’équilibre existe, le poids est exactement compensé par la pression. C’est parce que le Soleil est en équilibre hydrostatique qu’il ne grossit pas, et ne maigrit pas. D’où vient la pression qui équilibre le poids&#8239;? dans le cas de la Terre, il s’agit tout simplement de la rigidité des roches, qui sont des solides. Mais pour le Soleil, constitué de gaz, il n’y a pas de rigidité, il faut donc un autre mécanisme.
+
+Considérons le Soleil comme une succession de couches que l’on rencontrerait en s’enfonçant à l’intérieur. Pour comprendre l’équilibre, faisons une expérience&#8239;: plaçons un livre à plat sur une table. Le livre s’appuie sur la table, sur laquelle il repose. Son poids le fait descendre vers le bas, mais la présence de la table l’en empêche. Le poids du livre écrase la table, qui réagit en exerçant une pression sur lui. Un équilibre s’établit, et le livre ne bouge plus.
+
+Si maintenant on pose un presse-papier sur le livre, son poids écrase ce dernier, qui oppose une pression au poids du presse-papier&#8239;; un nouvel équilibre s’établit.
+
+### Pression
+
+<span id="Pression"></span>
+
+Représentons-nous un gaz comme un ensemble d’atomes qui s’agitent en tous sens. S’ils s’agitent, c’est qu’ils possèdent de l’énergie&#8239;; il s’agit de l’énergie thermique (dues à la chaleur). Un atome qui tombe vers le centre du Soleil va très vite heurter un autre atome qui s’en échappe rapidement à cause de cette énergie. Sous le choc, sa chute s’arrête.
+
+Nous venons d’expliquer pourquoi les atomes ne tombent pas vers le centre du Soleil, mais en tenant compte de l’énergie qu’ils possèdent. Or le Soleil rayonne, ce qui est pour lui une perte d’énergie. Il faut donc une production d’énergie pour entretenir l’équilibre.
+
+Cette énergie est la lumière et la chaleur que le Soleil rayonne. Mais d’où provient-elle&#8239;?
+
+<span id="defEtoile"></span>Maintenant, nous pouvons donner une définition d’une étoile&#8239;:
+
+**c’est une sphère de gaz&#8239;:**
+
+> - **auto gravitante,**
+> - **en équilibre hydrostatique**
+
+L’équilibre est entretenu par un gradient de pression, lui-même entretenu par un gradient de température, produit par la chaleur engendrée par les réactions nucléaires centrales.
+
+Gradient signifie variation. Le gradient de pression est une baisse progressive de la pression lorsqu’on s’éloigne du centre.
+
+### Energie gravitationnelle
+
+<span id="Energgravi"></span>
+
+Si vous laissez tomber un objet pesant sur un parquet, il y laissera une marque&#8239;; ceci prouve qu’il possédait de l’énergie. Il l’a acquise dans sa chute, puisqu’il n’en avait pas lorsque vous le teniez dans la main. (attention, il ne possédait pas d’énergie cinétique, celle due au mouvement&#8239;; mais il possédait de l’énergie potentielle, qui en se transformant lui donne l’énergie cinétique) C’est donc la gravité de la Terre qui, en l’attirant à elle, lui a communiqué cette énergie. Tout atome d’hydrogène, en tombant vers le centre du Soleil, dégagera donc aussi de l’énergie&#8239;; on la nomme énergie gravitationnelle. Elle peut expliquer la brillance du Soleil au rythme que l’on observe, mais au prix d’une lente contraction du Soleil sur lui-même. Son diamètre devrait diminuer. Ce n’est pas le cas, et donc cette source ne convient pas pour expliquer son fonctionnement.
+
+Une étoile est une boule de gaz (hydrogène et hélium), qui tient rassemblée par sa propre gravité. La densité décroît du centre vers la périphérie, jusqu’à devenir nulle très loin (dans le milieu interstellaire). Une étoile n’a pas de surface solide comme une planète, elle n’a même pas de surface du tout&#8239;! il existe une étoile que l’on peut voir de près, le Soleil. Or l’expérience quotidienne nous montre que le Soleil est bien rond. Comment expliquer cette apparence bien nette, avec la dilution progressive, continue, du gaz que nous avons envisagée&#8239;? Nous verrons la réponse un peu plus loin, en étudiant sa structure.
+
+### Nature des étoiles
+
+<span id="Naturétoil"></span>
+
+Les étoiles sont de grandes masses de gaz. Les atomes qui se trouvent à la surface d’une étoile sont très fortement attirés vers le centre par la forte gravité de l’astre. Ils ont donc tendance à tomber. Si tous les atomes suivaient ce penchant, l’étoile se contracterait progressivement (en fait, très rapidement), jusqu’à une taille minuscule.
+
+Puisque ce n’est pas le cas, une force doit agir, qui a tendance à dilater l’étoile. Et sa stabilité provient d’un subtil équilibre entre ces deux forces. Les origines de cette force sont différentes selon l’âge de l’étoile.
+
+Les gaz qui les composent sont essentiellement l’hydrogène et l’hélium, les autres éléments n’étant présents qu’en très faibles proportions (c’est la spectroscopie qui nous l’indique).
+
+Il existe des étoiles de brillance, de couleur, de dimensions très différentes. Leurs distances à la Terre sont très diverses, bien que toutes celles qu’on distingue à l’œil nu soient en fait très proches de nous (astronomiquement parlant).
+
+### Intervalles de définition des étoiles
+
+<span id="Intdéféto"></span>
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td><strong>Masse</strong></td><td><strong>0,08 M<sub>⊙</sub> &lt; M<sub>&#42;</sub> &lt; 100 M<sub>⊙</sub></strong></td></tr>
+<tr><td><strong>Durée de vie</strong></td><td><strong>40.000 ans &lt; V<sub>&#42;</sub> &lt; 5.500 milliards d’années</strong></td></tr>
+<tr><td><strong>Luminosité</strong></td><td><strong>0,005 L<sub>⊙</sub> &lt; L<sub>&#42;</sub> &lt; 900.000 L<sub>⊙</sub></strong></td></tr>
+<tr><td><strong>Rayon</strong></td><td><strong>0,02 R<sub>⊙</sub> &lt; R<sub>&#42;</sub> &lt; 1.100 R<sub>⊙</sub></strong></td></tr>
+<tr><td><strong>Température superficielle</strong></td><td><strong>2.000 K &lt; T<sub>eff</sub> &lt; 150.000 K</strong></td></tr>
+<tr><td><strong>Température centrale</strong></td><td></td></tr>
+<tr><td><strong>Masse volumique moyenne</strong></td><td></td></tr>
+<tr><td><strong>Masse volumique centrale</strong></td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+- la limite inférieure de la masse correspond à une température centrale juste suffisante pour permettre la fusion de l’hydrogène. Elle est définie par les propriétés physiques de l’hydrogène, et par la gravitation. Au-dessous de cette limite, la fusion du deutérium (hydrogène lourd) est possible. Mais cet isotope est rare, et la production d’énergie restera très faible. Les objets dont la masse est comprise entre 0,01 et 0,08 M<sub>⊙</sub> sont des naines brunes&#8239;: on qualifie ainsi des étoiles qui possèdent une source d’énergie propre par le deutérium, mais qui sont incapables de fusionner l’hydrogène. Au dessous de 0,01 M<sub>⊙</sub>, ce sont des planètes (aucune production d’énergie nucléaire).
+- la limite supérieure est beaucoup moins bien définie, car elle dépend de nombreux paramètres. En fait, rien n’interdit la formation d’étoiles beaucoup plus massives que 60 M<sub>⊙</sub>, mais le débordement d’énergie nécessaire pour éviter leur écrasement gravitationnel est tel, qu’elles sont instables&#8239;: les couches extérieures sont violemment expulsées. Un bel exemple nous est donné par η Carinæ, qui atteint 150 M<sub>⊙</sub>.
+
+### Fin de la Séquence Principale
+
+<span id="FinSéqPri"></span>
+
+Comme son nom l’indique, la Séquence Principale est la phase de plus grande stabilité d’une étoile. C’est la fusion de l’hydrogène seule qui peut lui procurer cette stabilité, aussi la Séquence Principale est-elle la phase pendant laquelle l’étoile fusionne l’hydrogène en son cœur.
+
+Elle finit lorsque les réactions de fusion s’arrêtent au centre, qui se contracte, mais les réactions se propagent vers l’extérieur, et continuent dans une couche autour du centre. Cette couche va peu à peu s’éloigner du centre, à mesure que l’hydrogène est transformé en hélium.
+
+La fin de la Séquence Principale est le début de l’ascension vers la branche des géantes. A mesure que les réactions s’éloignent du centre, le cœur se comprime, sa température augmente donc, il chauffe davantage les couches qui le surmontent. Celle-ci se dilatent donc, et l’enveloppe de l’étoile grossit. Sa surface augmente, et il s’ensuit une baisse de la température superficielle, qui se traduit par un rougissement.
+
+De plus, les atomes qui se trouvent à la périphérie de l’enveloppe se trouvent de plus en plus loin du centre.
+
+Pendant l’ascension vers la branche des géantes, l’étoile n’est pas vraiment en équilibre. Elle se déplace rapidement sur le diagramme HR vers le haut et la droite. La fin de cette ascension dépend de la masse de l’étoile.
+
+### Amas d’étoiles
+
+<span id="Amasétoil"></span>
+
+On peut voir dans le ciel des regroupements serrés d’étoiles. Les Pléiades en sont un bel exemple, visible dans le ciel du soir au début de l’hiver. Elles ressemblent à une constellation en miniature. Non loin des Pléiades se trouvent les Hyades dans le Taureau. Ces deux groupements sont appellés *amas*.
+
+On peut voir des amas d’aspect différent&#8239;: c’est le cas de M13 dans Hercule. Il se présente sous une forme sphérique, avec un centre très brillant qui forme une tache lumineuse. A la périphérie, on distingue des étoiles, qui se raréfient en s’éloignant du centre. Ces amas d’aspect différent ont pris le nom d’amas globulaires, en rapport avec leur aspect.
+
+Ces deux types d’amas trahissent des natures profondément différentes, que nous verrons en détail dans un [chapitre particulier](../amas/).
+
+## Perte de masse
+
+<span id="Pertemasse"></span>
+
+### Vent stellaire
+
+<span id="Ventstell"></span>
+
+Le Soleil perd en permanence des atomes, qu’il éjecte à grande vitesse dans l’espace. Ce sont essentiellement des noyaux d’hydrogène, avec un peu d’hélium. Pourtant, il est dans sa phase tranquille de la Séquence Principale. Au stade T Tauri, l’étoile produit énormément d’énergie gravitationnelle, elle est très brillante et émet un fort vent stellaire. Celui-ci est mesuré par effet Doppler, la vitesse d’éjection élargissant les raies d’absorption.
+
+Dans la phase qui suit la Séquence Principale, qui voit l’ascension vers la branche des géantes, l’enveloppe grossit considérablement, et les atomes qui se trouvent à sa périphérie sont de moins en moins liés par la gravitation, qui diminue avec la distance. De ce fait, ils s’échappent beaucoup plus facilement, ce qui produit un renforcement considérable de vent stellaire. Dans les étoiles de grande masse, il atteint les 10<sup>-4</sup> M<sub>⊙</sub> par an, contre 10<sup>-13</sup> M<sub>⊙</sub> actuellement pour le Soleil.
+
+Dans le cas des étoiles de grande masse, le vent stellaire enlève plus de la moitié de la masse originale de l’étoile, avant qu’elle n’explose en supernova.
+
+Le vent stellaire est une perte de masse continue. C’est une émission de particules.
+
+L’intensité du vent stellaire dépend de la métallicité
+
+L’évolution des étoiles dépend fortement de la perte de masse dans plusieurs phase de leur vie. L’évolution des étoiles massives dans une galaxie de faible métallicité (vieille) peut être radicalement différente de l’évolution des étoiles dans notre Galaxie.
+
+### Taux de perte de masse
+
+<span id="Taupermas"></span>
+
+$$\dot M = \frac{dM}{dt}$$
+
+$\dot M$ (masse perdue par unité de temps).
+
+$\dot M \geq 0$ est exprimée en masses solaires par an.
+
+Une étoile pour laquelle $\dot M$ = 10<sup>-6</sup> M<sub>⊙</sub> /an perd une masse égale à celle de la Terre en 3 ans.
+
+### Vitesse terminale
+
+<span id="Vitestermi"></span>
+
+C’est la vitesse du vent stellaire à grande distance de l’étoile (où la gravité est faible).
+
+V<sub>t</sub> = 10 km s<sup>-1</sup> pour les supergéantes froides, 3.000 km s<sup>-1</sup> pour les étoiles chaudes lumineuses.
+
+C’est une vitesse d’ensemble&#8239;; ce n’est pas la vitesse d’agitation thermique des atomes dans le vent.
+
+- une étoile de $\dot M$ élevée n’évoluera pas comme une étoile de $\dot M$ faible&#8239;;
+- des théories différentes donnent des valeurs différentes pour $\dot M$ et V<sub>t</sub>. Ces valeurs permettent donc de départager les théories.
+
+Le taux de perte de masse est la masse qui traverse une sphère de rayon r centrée sur l’étoile, pendant une unité de temps. La densité à la distance r est ρ(r), la vitesse V(r).
+
+$$\dot M = 4 \pi r^2 \rho(r)\, V(r)$$
+
+C’est la même quantité $\dot M$ qui traverse toute sphère de rayon r centrée sur l’étoile.
+
+## Formation des raies spectrales dans le vent stellaire
+
+<span id="Forraispe"></span>
+
+### Processus Line-scattering
+
+<span id="ProLinsca"></span>
+
+Un photon est absorbé, puis réémis en un temps très bref. Il est de même couleur, au décalage Doppler dû à l’agitation thermique près. Si le niveau concerné est proche du fondamental, le temps de désexcitation est très souvent 10<sup>-10</sup> à 10<sup>-9</sup> s.
+
+Si le niveau de base est le fondamental, on dit qu’il s’agit d’une raie de résonnance. C’est l’origine de la plupart des profils P Cygni.
+
+### Recombinaison
+
+<span id="Recombin"></span>
+
+Un ion rencontre un électron, qui s’attache à lui. Souvent au niveau fondamental, parfois dans un niveau excité. Il s’ensuit une cascade vers le niveau fondamental, avec émission de photons.
+
+Ce mécanisme est responsable des raies d’émission Hα et des raies d’émission IR dans les vents stellaires des étoiles chaudes.
+
+### Excitation par chocs
+
+<span id="Excparcho"></span>
+
+Un choc peut fournir à un atome l’énergie d’excitation. Ensuite, il se désexcitera en émettant des raies.
+
+### Absorption pure
+
+<span id="Absorpure"></span>
+
+Photo excitation d’un atome déjà excité. La transition résultant de la première excitation est perdue. Très peu important dans les vents stellaires, car les atomes sont presque tous au niveau fondamental.
+
+### Maser
+
+<span id="Maser"></span>
+
+MASER est un acronyme pour Microwave Amplification of Stimulated Emission of Radiation. C’est un mécanisme assez semblable à l’effet LASER (Light Amplification of Stimulated Emission of Radiation), mais dans un domaine de longueurs d’ondes différent (micro ondes).
+
+Un atome excité à un niveau peut produire un photon ν, s’il reçoit un photon de même fréquence ν. Il se désexcite en émettant un photon ν dans la même direction&#8239;! On a alors deux photons identiques qui se déplacent dans la même direction. Chacun de ces photons peut à sont tour provoquer l’émission d’un autre, d’où l’effet d’amplification.
+
+Si la proportion d’atomes excités est grande, ce phénomène est important. Il ne doit pas y avoir de gradient de vitesse, car l’effet Doppler inhibe ce mécanisme.
+
+Le mécanisme Maser produit des raies fortes et étroites (pas de décalage Doppler) dans les vents des étoiles froides.
+
+## Maquette d’étoiles
+
+<span id="Maqueétoil"></span>
+
+Envisageons de dessiner à la même échelle sur une feuille de papier une étoile à neutrons, une naine blanche, le Soleil (Séquence Principale) et une géante rouge. Combien de feuilles A4 nous faut-il&#8239;?
+
+Le rayon typique d’une étoile à neutrons est de 10 kilomètres. Celui d’une naine blanche est du même ordre que celui de la Terre, c’est-à-dire de 10.000 km&#8239;; le rayon du Soleil est de 740.000 km, et enfin celui d’une géante rouge atteint 200 millions de km.
+
+Si nous représentons l’étoile à neutrons par un cercle de 1 mm de diamètre (tête d’épingle en verre), les diamètres des autres types seront (1 mm correspondant à 10 km)&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>type</td><td>diamètre réel</td><td>diamètre maquette</td></tr>
+<tr><td>Etoile à neutrons</td><td>10 km</td><td>1 mm</td></tr>
+<tr><td>Naine blanche</td><td>10.000 km</td><td>1 mètre</td></tr>
+<tr><td>Soleil</td><td>1,5 millions de km</td><td>150 m</td></tr>
+<tr><td>Géante rouge</td><td>200 millions de km</td><td>20 km</td></tr>
+<tr><td>Hyper Géante</td><td>1,5 milliards de km</td><td>150 km</td></tr>
+</tbody>
+</table>
+</div>
+
+Et pourtant, leurs masses ne diffèrent que d’un facteur 100 approximativement.
+
+## Etoiles doubles et étoiles variables
+
+<span id="Etodouéto"></span>
+
+Les étoiles doubles sont des étoiles qui nous semblent très proches l’une de l’autre, ou qui le sont réellement. On les étudiera [par ailleurs](../etoiles-doubles/).
+
+Certaines étoiles présentent des variations d’intensité lumineuse. On les nomme étoiles variables. De très nombreux mécanismes sont responsables de ces variations, et un [chapitre](../variables/) entier leur est consacré. La compréhension des étoiles variables est fondamentale pour l’astrophysique.

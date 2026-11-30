@@ -1,0 +1,92 @@
+---
+/**
+ * Désintégration radioactive d’un échantillon : chaque atome (point rouge) a, à chaque instant, la même probabilité
+ * de se désintégrer (il passe au jaune). La courbe du nombre d’atomes restants suit N₀ · 2^(−t/T).
+ * Remplace l’animation « Radioactivité » du site d’origine.
+ */
+const COTE = 20; // échantillon de 20 × 20 atomes
+const atomes = Array.from({ length: COTE * COTE }, (_, i) => [20 + (i % COTE) * 13, 40 + Math.floor(i / COTE) * 13]);
+---
+<div class="sim desint" data-desint data-pagefind-ignore>
+  <svg viewBox="0 0 600 320" role="img" aria-label="À gauche, un échantillon de 400 atomes radioactifs qui se désintègrent un à un ; à droite, la courbe du nombre d’atomes restants au cours du temps, comparée à la loi exponentielle.">
+    <text x="20" y="22" class="etiq doux">Échantillon</text>
+    <rect x="20" y="300" width="250" height="8" class="jauge-fond" /><rect data-jauge x="20" y="300" width="250" height="8" class="jauge" />
+    <g data-atomes>{atomes.map(([x, y]) => <circle cx={x + 6} cy={y} r="4.5" class="atome" />)}</g>
+    <g class="axes">
+      <line x1="320" y1="290" x2="590" y2="290" /><line x1="320" y1="40" x2="320" y2="290" />
+      {[0, 1, 2, 3, 4, 5, 6].map((k) => <><line x1={320 + k * 45} y1="290" x2={320 + k * 45} y2="295" /><text x={320 + k * 45} y="308" class="etiq doux" text-anchor="middle">{k === 0 ? '0' : `${k} T`}</text></>)}
+      {[0.25, 0.5, 1].map((f) => <><line x1="316" y1={290 - f * 250} x2="590" y2={290 - f * 250} class="grille" /><text x="312" y={294 - f * 250} class="etiq doux" text-anchor="end">{f === 1 ? 'N₀' : f === 0.5 ? '½' : '¼'}</text></>)}
+    </g>
+    <path data-theorie class="theorie" />
+    <path data-mesure class="mesure" />
+    <text x="330" y="22" class="etiq doux">Atomes restants</text>
+  </svg>
+  <div class="controls">
+    <label>Période T <input data-periode type="range" min="50" max="500" step="10" value="150" /><output data-periode-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-nouveau>Nouvel échantillon</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-t>–</b><span>temps écoulé</span></div>
+    <div><b data-res-n>–</b><span>atomes restants</span></div>
+    <div><b data-res-th>–</b><span>loi N₀ · 2^(−t/T)</span></div>
+  </div>
+  <p class="legende">Le temps est compté en unités arbitraires. En pointillés : la loi exponentielle ; en trait plein : l’échantillon, qui s’en écarte d’autant plus qu’il reste peu d’atomes.</p>
+</div>
+
+<style>
+  .desint .atome{fill:var(--halpha)}
+  .desint .atome.fini{fill:var(--sodium);opacity:.55}
+  .desint .axes line{stroke:var(--doux)}
+  .desint .axes .grille{stroke:var(--trait);stroke-dasharray:3 4}
+  .desint .theorie{fill:none;stroke:var(--doux);stroke-width:1.5;stroke-dasharray:5 4}
+  .desint .mesure{fill:none;stroke:var(--halpha);stroke-width:2}
+  .desint .jauge-fond{fill:var(--trait)}
+  .desint .jauge{fill:var(--halpha)}
+  .desint .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .desint .etiq.doux{fill:var(--doux)}
+</style>
+
+<script>
+  import { restants, probaDesintegration } from '../../lib/etoiles';
+  import { animer, fmt } from '../../lib/animation';
+
+  document.querySelectorAll<HTMLElement>('[data-desint]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const cercles = [...root.querySelectorAll<SVGCircleElement>('[data-atomes] circle')];
+    const N0 = cercles.length, inT = q<HTMLInputElement>('[data-periode]');
+    let T = +inT.value, t = 0, vivants: boolean[] = [], points: [number, number][] = [];
+    const X = (tt: number) => 320 + (tt / T) * 45, Y = (n: number) => 290 - (n / N0) * 250;
+
+    function nouveau() {
+      T = +inT.value; t = 0; vivants = cercles.map(() => true); points = [[0, N0]];
+      cercles.forEach((c) => c.classList.remove('fini'));
+      let d = '';
+      for (let i = 0; i <= 120; i++) { const tt = (6 * T * i) / 120; d += `${i ? 'L' : 'M'}${X(tt).toFixed(1)} ${Y(restants(N0, tt, T)).toFixed(1)}`; }
+      q('[data-theorie]').setAttribute('d', d);
+      dessine();
+    }
+    function dessine() {
+      const n = vivants.filter(Boolean).length;
+      q('[data-mesure]').setAttribute('d', points.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join(''));
+      q('[data-jauge]').setAttribute('width', String((250 * n) / N0));
+      q('[data-res-t]').textContent = `${fmt(t, 0)} (${fmt(t / T, 2)} T)`;
+      q('[data-res-n]').textContent = `${n} sur ${N0}`;
+      q('[data-res-th]').textContent = fmt(restants(N0, t, T), 1);
+      q('[data-periode-out]').textContent = `${fmt(+inT.value, 0)} unités`;
+    }
+    const { relancer } = animer(root, q('[data-lecture]'), (dt) => {
+      if (t >= 6 * T) return;
+      const pas = Math.min(dt * 60, 6 * T - t), p = probaDesintegration(pas, T);
+      t += pas;
+      vivants.forEach((v, i) => { if (v && Math.random() < p) { vivants[i] = false; cercles[i].classList.add('fini'); } });
+      points.push([t, vivants.filter(Boolean).length]);
+      dessine();
+    });
+    inT.addEventListener('input', () => { nouveau(); relancer(); });
+    q('[data-nouveau]').addEventListener('click', () => { nouveau(); relancer(); });
+    nouveau();
+  });
+</script>

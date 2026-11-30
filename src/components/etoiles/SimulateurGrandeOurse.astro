@@ -1,0 +1,91 @@
+---
+/**
+ * Déformation de la Grande Ourse par le mouvement propre de ses étoiles, de −100 000 à +100 000 ans
+ * (Megrez prise pour point fixe). Remplace l’animation « Grande Ourse » du site d’origine.
+ */
+import { grandeOurse, traitsGrandeOurse, positionGrandeOurse } from '../../lib/etoiles';
+const p = (i: number) => positionGrandeOurse(i, -1e5);
+---
+<div class="sim uma" data-uma data-pagefind-ignore>
+  <svg viewBox="-400 -165 800 300" role="img" aria-label="Les sept étoiles de la Grande Ourse et leurs déplacements apparents, de 100 000 ans dans le passé à 100 000 ans dans le futur.">
+    <g data-trajets class="trajets">{grandeOurse.map((e) => <line x1={e.passe[0]} y1={e.passe[1]} x2={e.futur[0]} y2={e.futur[1]} />)}</g>
+    <g data-traits class="traits">{traitsGrandeOurse.map(() => <line />)}</g>
+    <g data-etoiles>{grandeOurse.map((e, i) => <g><circle cx={p(i)[0]} cy={p(i)[1]} r="6" class="etoile" /><text x={p(i)[0]} y={p(i)[1] - 12} text-anchor="middle" class="etiq nom">{e.nom}</text></g>)}</g>
+    <text data-date x="-385" y="120" class="etiq date"></text>
+  </svg>
+  <div class="controls">
+    <label>Date <input data-t type="range" min="-100000" max="100000" step="100" value="-100000" /><output data-t-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-preset="-100000">−100 000 ans</button>
+      <button type="button" data-preset="0">Aujourd’hui</button>
+      <button type="button" data-preset="100000">+100 000 ans</button>
+      <button type="button" data-opt="traits" aria-pressed="true">Tracer la figure</button>
+      <button type="button" data-opt="trajets" aria-pressed="false">Trajets</button>
+      <button type="button" data-opt="noms" aria-pressed="true">Noms</button>
+    </div>
+  </div>
+  <p class="legende">Megrez sert de repère fixe. Les déplacements sont supposés uniformes ; la date est arrondie au siècle.</p>
+</div>
+
+<style>
+  .uma .etoile{fill:var(--sodium)}
+  .uma .traits line{stroke:var(--oiii);stroke-width:1.5;opacity:.8}
+  .uma .trajets line{stroke:var(--doux);stroke-width:1;stroke-dasharray:4 4}
+  .uma .etiq{font-family:var(--mono);font-size:14px;fill:var(--doux)}
+  .uma .date{font-size:17px;fill:var(--texte)}
+  .uma .cache{display:none}
+</style>
+
+<script>
+  import { positionGrandeOurse, traitsGrandeOurse } from '../../lib/etoiles';
+  import { animer, fmt } from '../../lib/animation';
+
+  document.querySelectorAll<HTMLElement>('[data-uma]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inT = q<HTMLInputElement>('[data-t]');
+    const etoiles = [...root.querySelectorAll<SVGGElement>('[data-etoiles] > g')];
+    const traits = [...root.querySelectorAll<SVGLineElement>('[data-traits] line')];
+    let t = +inT.value, pause = 0;
+
+    const date = (x: number) => {
+      const s = Math.round(x / 100) * 100;
+      return s === 0 ? 'Aujourd’hui' : s < 0 ? `Il y a ${fmt(-s, 0)} ans` : `Dans ${fmt(s, 0)} ans`;
+    };
+    function dessine() {
+      const pos = etoiles.map((_, i) => positionGrandeOurse(i, t));
+      etoiles.forEach((g, i) => {
+        const [x, y] = pos[i], c = g.querySelector('circle')!, n = g.querySelector('text')!;
+        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
+        n.setAttribute('x', x.toFixed(1)); n.setAttribute('y', (y - 12).toFixed(1));
+      });
+      traits.forEach((l, k) => {
+        const [a, b] = traitsGrandeOurse[k];
+        l.setAttribute('x1', pos[a][0].toFixed(1)); l.setAttribute('y1', pos[a][1].toFixed(1));
+        l.setAttribute('x2', pos[b][0].toFixed(1)); l.setAttribute('y2', pos[b][1].toFixed(1));
+      });
+      q('[data-date]').textContent = date(t);
+      q('[data-t-out]').textContent = date(t);
+      inT.value = String(t);
+    }
+    // lecture : 20 000 ans par seconde, avec une pause sur le dessin actuel et en fin de période
+    animer(root, q('[data-lecture]'), (dt) => {
+      if (pause > 0) { pause -= dt; return; }
+      const avant = t;
+      t += dt * 20000;
+      if (avant < 0 && t >= 0) { t = 0; pause = 2; }
+      if (t >= 1e5) { t = 1e5; pause = 2.5; dessine(); t = -1e5; return; }
+      dessine();
+    });
+    inT.addEventListener('input', () => { t = +inT.value; pause = 0; dessine(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { t = +b.dataset.preset!; pause = 1.5; dessine(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
+      const actif = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(actif));
+      const cible = b.dataset.opt === 'noms' ? root.querySelectorAll('[data-etoiles] text') : root.querySelectorAll(`[data-${b.dataset.opt}]`);
+      cible.forEach((el) => el.classList.toggle('cache', !actif));
+    }));
+    q('[data-trajets]').classList.add('cache');
+    dessine();
+  });
+</script>

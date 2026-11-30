@@ -1,0 +1,62 @@
+---
+/**
+ * Constellation contenant un point du ciel donné par ses coordonnées équatoriales J2000, d’après les limites
+ * officielles de l’UAI (définies en coordonnées B1875 : on applique la précession). Remplace l’applet Java
+ * « OuEstCe » du site d’origine, qui n’utilisait que des limites approchées et donnait plusieurs candidates.
+ */
+const exemples = [
+  ['Véga', '18 36 56', '+38 47 01'], ['Sirius', '06 45 09', '-16 42 58'], ['Bételgeuse', '05 55 10', '+07 24 25'],
+  ['Polaire', '02 31 49', '+89 15 51'], ['Nébuleuse d’Orion M42', '05 35 17', '-05 23 28'], ['Galaxie d’Andromède M31', '00 42 44', '+41 16 09'],
+] as const;
+---
+<div class="sim constel" data-constel data-pagefind-ignore>
+  <div class="controls">
+    <label>Ascension droite α (h min s) <input data-alpha type="text" value="18 36 56" inputmode="decimal" autocomplete="off" spellcheck="false" /></label>
+    <label>Déclinaison δ (° ′ ″) <input data-delta type="text" value="+38 47 01" inputmode="decimal" autocomplete="off" spellcheck="false" /></label>
+    <div class="boutons">
+      {exemples.map(([n, a, d]) => <button type="button" data-a={a} data-d={d}>{n}</button>)}
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-nom>–</b><span>constellation</span></div>
+    <div><b data-res-latin>–</b><span>nom latin et abréviation</span></div>
+    <div><b data-res-1875>–</b><span>coordonnées en B1875</span></div>
+  </div>
+  <p class="legende">Coordonnées J2000, en sexagésimal (« 18 36 56 ») ou en décimal (« 18,616 »). Les limites des constellations, fixées par l’UAI en 1930, suivent les méridiens et les parallèles de l’équinoxe de 1875 : la précession les a depuis inclinées par rapport aux coordonnées actuelles.</p>
+</div>
+
+<style>
+  .constel input[type=text]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+  .constel input[aria-invalid=true]{border-color:var(--halpha)}
+</style>
+
+<script>
+  import { constellation, lireAngle } from '../../lib/etoiles';
+
+  const sexa = (x: number, signe: boolean) => {
+    const s = x < 0 ? '−' : signe ? '+' : '', v = Math.abs(x), d = Math.floor(v), m = Math.floor((v - d) * 60), sec = Math.round(((v - d) * 60 - m) * 60);
+    return `${s}${d} ${String(m).padStart(2, '0')} ${String(Math.min(59, sec)).padStart(2, '0')}`;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-constel]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inA = q<HTMLInputElement>('[data-alpha]'), inD = q<HTMLInputElement>('[data-delta]');
+    function calcule() {
+      const a = lireAngle(inA.value), d = lireAngle(inD.value);
+      const okA = a >= 0 && a < 24, okD = d >= -90 && d <= 90;
+      inA.setAttribute('aria-invalid', String(!okA)); inD.setAttribute('aria-invalid', String(!okD));
+      if (!okA || !okD) {
+        q('[data-res-nom]').textContent = !okA ? 'α doit être entre 0 et 24 h' : 'δ doit être entre −90° et +90°';
+        q('[data-res-latin]').textContent = '–'; q('[data-res-1875]').textContent = '–';
+        return;
+      }
+      const c = constellation(a, d);
+      q('[data-res-nom]').textContent = c.francais;
+      q('[data-res-latin]').textContent = `${c.latin} (${c.abrev})`;
+      q('[data-res-1875]').textContent = `α ${sexa(c.alpha1875, false)}, δ ${sexa(c.delta1875, true)}`;
+    }
+    inA.addEventListener('input', calcule); inD.addEventListener('input', calcule);
+    root.querySelectorAll<HTMLButtonElement>('[data-a]').forEach((b) => b.addEventListener('click', () => { inA.value = b.dataset.a!; inD.value = b.dataset.d!; calcule(); }));
+    calcule();
+  });
+</script>

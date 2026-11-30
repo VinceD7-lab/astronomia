@@ -1,0 +1,112 @@
+---
+/**
+ * Durée de vie d’une étoile sur la Séquence Principale en fonction de sa masse : V = 10 · M^−2,5 milliards d’années.
+ * Deux volets (faibles et grandes masses), comme l’animation « masse – durée de vie » du site d’origine.
+ */
+---
+<div class="sim cmv" data-cmv data-pagefind-ignore>
+  <svg viewBox="0 0 600 330" role="img" aria-label="Courbe de la durée de vie d’une étoile de la Séquence Principale en fonction de sa masse, avec le point correspondant à la masse choisie.">
+    <g data-axes class="axes"></g>
+    <path data-courbe class="courbe" />
+    <line data-guide-x class="guide" /><line data-guide-y class="guide" />
+    <circle data-point r="6" class="point" />
+    <text x="88" y="20" class="etiq doux">durée de vie</text>
+    <text x="580" y="326" class="etiq doux" text-anchor="end">masse (M⊙)</text>
+  </svg>
+  <div class="controls">
+    <label>Masse <input data-m type="range" min="0" max="1000" step="1" value="500" /><output data-m-out></output></label>
+    <div class="boutons">
+      <button type="button" data-volet="faible" aria-pressed="false">Étoiles peu massives (0,08 à 0,5 M⊙)</button>
+      <button type="button" data-volet="forte" aria-pressed="true">Étoiles massives (0,5 à 5 M⊙)</button>
+      <button type="button" data-log aria-pressed="false">Échelle logarithmique</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-m>–</b><span>masse</span></div>
+    <div><b data-res-v>–</b><span>durée de vie</span></div>
+    <div><b data-res-age>–</b><span>rapport à l’âge de l’Univers</span></div>
+  </div>
+</div>
+
+<style is:global>
+  .cmv .axes line{stroke:var(--doux)}
+  .cmv .axes .grille{stroke:var(--trait);stroke-dasharray:3 4}
+  .cmv .courbe{fill:none;stroke:var(--oiii);stroke-width:2.2}
+  .cmv .guide{stroke:var(--sodium);stroke-dasharray:4 4}
+  .cmv .point{fill:var(--sodium)}
+  .cmv .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .cmv .etiq.doux{fill:var(--doux)}
+</style>
+
+<script>
+  import { dureeVie } from '../../lib/etoiles';
+  import { fmt } from '../../lib/animation';
+
+  const AGE_UNIVERS = 13.8;
+  const NS = 'http://www.w3.org/2000/svg';
+  const volets = { faible: [0.08, 0.5], forte: [0.5, 5] } as const;
+  const duree = (g: number) => (g >= 1 ? `${fmt(g, g >= 100 ? 0 : 1)} milliards d’années` : `${fmt(g * 1000, 0)} millions d’années`);
+
+  document.querySelectorAll<HTMLElement>('[data-cmv]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inM = q<HTMLInputElement>('[data-m]'), axes = q<SVGGElement>('[data-axes]');
+    let volet: keyof typeof volets = 'forte', log = false;
+    const X0 = 88, X1 = 580, Y0 = 290, Y1 = 30;
+
+    const masse = () => { const [a, b] = volets[volet]; return a + ((b - a) * +inM.value) / 1000; };
+    const echelle = () => {
+      const [a, b] = volets[volet], vMax = dureeVie(a), vMin = dureeVie(b);
+      const X = (M: number) => X0 + ((M - a) / (b - a)) * (X1 - X0);
+      const Y = log
+        ? (v: number) => Y0 - ((Math.log10(v) - Math.log10(vMin)) / (Math.log10(vMax) - Math.log10(vMin))) * (Y0 - Y1)
+        : (v: number) => Y0 - (v / vMax) * (Y0 - Y1);
+      return { a, b, vMax, vMin, X, Y };
+    };
+    const el = (nom: string, attrs: Record<string, string | number>, texte?: string) => {
+      const n = document.createElementNS(NS, nom);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (texte) n.textContent = texte;
+      axes.append(n);
+    };
+
+    function cadre() {
+      const { a, b, vMax, vMin, X, Y } = echelle();
+      axes.replaceChildren();
+      el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0 }); el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1 });
+      const pasM = volet === 'faible' ? 0.05 : 0.5;
+      for (let M = Math.ceil(a / pasM) * pasM; M <= b + 1e-9; M += pasM) {
+        el('line', { x1: X(M), y1: Y0, x2: X(M), y2: Y0 + 5 });
+        el('text', { x: X(M), y: Y0 + 18, 'text-anchor': 'middle', class: 'etiq doux' }, fmt(M, volet === 'faible' ? 2 : 1));
+      }
+      const graduations = log
+        ? [0.01, 0.1, 1, 10, 100, 1000, 10000].filter((v) => v >= vMin * 0.999 && v <= vMax * 1.001)
+        : Array.from({ length: 5 }, (_, i) => (vMax * (i + 1)) / 5);
+      for (const v of graduations) {
+        el('line', { x1: X0 - 4, y1: Y(v), x2: X1, y2: Y(v), class: 'grille' });
+        el('text', { x: X0 - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'etiq doux' }, v >= 1 ? `${fmt(v, 0)} Ga` : `${fmt(v * 1000, 0)} Ma`);
+      }
+      let d = '';
+      for (let i = 0; i <= 200; i++) { const M = a + ((b - a) * i) / 200; d += `${i ? 'L' : 'M'}${X(M).toFixed(1)} ${Y(dureeVie(M)).toFixed(1)}`; }
+      q('[data-courbe]').setAttribute('d', d);
+      root.querySelectorAll<HTMLButtonElement>('[data-volet]').forEach((bt) => bt.setAttribute('aria-pressed', String(bt.dataset.volet === volet)));
+      q('[data-log]').setAttribute('aria-pressed', String(log));
+      point();
+    }
+    function point() {
+      const { X, Y } = echelle(), M = masse(), v = dureeVie(M), x = X(M), y = Y(v);
+      const att = (s: string, o: Record<string, number>) => { for (const [k, w] of Object.entries(o)) q(s).setAttribute(k, w.toFixed(1)); };
+      att('[data-point]', { cx: x, cy: y }); att('[data-guide-x]', { x1: x, y1: Y0, x2: x, y2: y }); att('[data-guide-y]', { x1: X0, y1: y, x2: x, y2: y });
+      q('[data-m-out]').textContent = `${fmt(M, 2)} M⊙`;
+      q('[data-res-m]').textContent = `${fmt(M, 2)} M⊙`;
+      q('[data-res-v]').textContent = duree(v);
+      const r = v / AGE_UNIVERS;
+      q('[data-res-age]').textContent = r >= 1 ? `${fmt(r, r >= 10 ? 0 : 1)} fois` : `${fmt(r * 100, r < 0.1 ? 1 : 0)} %`;
+    }
+    inM.addEventListener('input', point);
+    root.querySelectorAll<HTMLButtonElement>('[data-volet]').forEach((bt) => bt.addEventListener('click', () => { volet = bt.dataset.volet as keyof typeof volets; cadre(); }));
+    q('[data-log]').addEventListener('click', () => { log = !log; cadre(); });
+    // départ : le Soleil (1 M⊙) dans le volet des étoiles massives
+    inM.value = String(Math.round(((1 - 0.5) / 4.5) * 1000));
+    cadre();
+  });
+</script>

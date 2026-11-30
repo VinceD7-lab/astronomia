@@ -53,6 +53,14 @@ export const locales: Record<string, string> = {
   '2eme_partie/jourSolaire_java/jourSol.html': '/partie-2/jour-solaire/#RetJourSol',
   '1ere_partie/cosmoAntique_java/epicycles_java/ptolemee.html': '/partie-1/cosmogonie-antique/#almageste',
   '1ere_partie/cosmoAntique_java/equant_java/equant.html': '/partie-1/cosmogonie-antique/#equants',
+  '3eme_partie/nucl.php': '/partie-3/physique-nucleaire/',
+  '3eme_partie/etoiles.php': '/partie-3/etoiles/',
+  '3eme_partie/vieEtoiles.php': '/partie-3/vie-etoiles/',
+  '3eme_partie/etoilesDoubles.php': '/partie-3/etoiles-doubles/',
+  '3eme_partie/variables.php': '/partie-3/variables/',
+  '3eme_partie/amas.php': '/partie-3/amas/',
+  '3eme_partie/amas_java/diagHR.html': '/partie-3/amas/#animAge',
+  '3eme_partie/etoilesDoubles_java/coupleCM.html': '/partie-3/etoiles-doubles/#cm',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */

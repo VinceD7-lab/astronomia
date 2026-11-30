@@ -1,0 +1,120 @@
+---
+/**
+ * Rayon et luminosité d’une étoile de la Séquence Principale en fonction de sa masse (unités solaires) :
+ * R = M^0,57 (M ≤ 1,1) ou M^0,80 ; L = M^3,2 (M ≤ 1) ou M^3,88. Deux volets, comme l’animation du site d’origine.
+ */
+---
+<div class="sim cmrl" data-cmrl data-pagefind-ignore>
+  <svg viewBox="0 0 600 330" role="img" aria-label="Courbes du rayon et de la luminosité d’une étoile de la Séquence Principale en fonction de sa masse.">
+    <g data-axes class="axes"></g>
+    <path data-courbe-r class="courbe r" /><path data-courbe-l class="courbe l" />
+    <line data-guide class="guide" />
+    <circle data-point-r r="6" class="point r" /><circle data-point-l r="6" class="point l" />
+    <text x="62" y="18" class="etiq r">rayon (R⊙)</text>
+    <text x="538" y="18" class="etiq l" text-anchor="end">luminosité (L⊙)</text>
+    <text x="538" y="326" class="etiq doux" text-anchor="end">masse (M⊙)</text>
+  </svg>
+  <div class="controls">
+    <label>Masse <input data-m type="range" min="0" max="1000" step="1" value="500" /><output data-m-out></output></label>
+    <div class="boutons">
+      <button type="button" data-volet="faible" aria-pressed="true">Étoiles peu massives (0,08 à 1,5 M⊙)</button>
+      <button type="button" data-volet="forte" aria-pressed="false">Étoiles massives (1,5 à 10 M⊙)</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-m>–</b><span>masse</span></div>
+    <div><b data-res-r>–</b><span>rayon</span></div>
+    <div><b data-res-l>–</b><span>luminosité</span></div>
+    <div><b data-res-t>–</b><span>température de surface</span></div>
+  </div>
+  <p class="legende">Courbe turquoise : rayon (échelle de gauche) ; courbe rouge : luminosité (échelle de droite). La température est déduite du rayon et de la luminosité (L = 4πR²σT⁴).</p>
+</div>
+
+<style is:global>
+  .cmrl .axes line{stroke:var(--doux)}
+  .cmrl .axes .grille{stroke:var(--trait);stroke-dasharray:3 4}
+  .cmrl .courbe{fill:none;stroke-width:2.2}
+  .cmrl .courbe.r{stroke:var(--oiii)}
+  .cmrl .courbe.l{stroke:var(--halpha)}
+  .cmrl .point.r{fill:var(--oiii)}
+  .cmrl .point.l{fill:var(--halpha)}
+  .cmrl .guide{stroke:var(--sodium);stroke-dasharray:4 4}
+  .cmrl .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .cmrl .etiq.doux{fill:var(--doux)}
+  .cmrl .etiq.r{fill:var(--oiii)}
+  .cmrl .etiq.l{fill:var(--halpha)}
+</style>
+
+<script>
+  import { rayon, luminosite, temperature } from '../../lib/etoiles';
+  import { fmt } from '../../lib/animation';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const volets = { faible: [0.08, 1.5], forte: [1.5, 10] } as const;
+  const nombre = (x: number) => (x >= 1000 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 0.01 ? fmt(x, 3) : x.toLocaleString('fr-FR', { maximumSignificantDigits: 2 }));
+
+  document.querySelectorAll<HTMLElement>('[data-cmrl]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inM = q<HTMLInputElement>('[data-m]'), axes = q<SVGGElement>('[data-axes]');
+    let volet: keyof typeof volets = 'faible';
+    const X0 = 62, X1 = 538, Y0 = 290, Y1 = 34;
+
+    const echelle = () => {
+      const [a, b] = volets[volet], rMax = rayon(b), lMax = luminosite(b);
+      return {
+        a, b, rMax, lMax,
+        X: (M: number) => X0 + ((M - a) / (b - a)) * (X1 - X0),
+        YR: (r: number) => Y0 - (r / rMax) * (Y0 - Y1),
+        YL: (l: number) => Y0 - (l / lMax) * (Y0 - Y1),
+      };
+    };
+    const masse = () => { const [a, b] = volets[volet]; return a + ((b - a) * +inM.value) / 1000; };
+    const el = (nom: string, attrs: Record<string, string | number>, texte?: string) => {
+      const n = document.createElementNS(NS, nom);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (texte) n.textContent = texte;
+      axes.append(n);
+    };
+
+    function cadre() {
+      const { a, b, rMax, lMax, X, YR, YL } = echelle();
+      axes.replaceChildren();
+      el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0 }); el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1 }); el('line', { x1: X1, y1: Y0, x2: X1, y2: Y1 });
+      const pasM = volet === 'faible' ? 0.25 : 1;
+      for (let M = Math.ceil(a / pasM) * pasM; M <= b + 1e-9; M += pasM) {
+        el('line', { x1: X(M), y1: Y0, x2: X(M), y2: Y0 + 5 });
+        el('text', { x: X(M), y: Y0 + 18, 'text-anchor': 'middle', class: 'etiq doux' }, fmt(M, volet === 'faible' ? 2 : 0));
+      }
+      for (let i = 1; i <= 4; i++) {
+        const f = i / 4;
+        el('line', { x1: X0, y1: Y0 - f * (Y0 - Y1), x2: X1, y2: Y0 - f * (Y0 - Y1), class: 'grille' });
+        el('text', { x: X0 - 6, y: Y0 - f * (Y0 - Y1) + 4, 'text-anchor': 'end', class: 'etiq r' }, nombre(f * rMax));
+        el('text', { x: X1 + 6, y: Y0 - f * (Y0 - Y1) + 4, class: 'etiq l' }, nombre(f * lMax));
+      }
+      let dR = '', dL = '';
+      for (let i = 0; i <= 200; i++) {
+        const M = a + ((b - a) * i) / 200, x = X(M).toFixed(1);
+        dR += `${i ? 'L' : 'M'}${x} ${YR(rayon(M)).toFixed(1)}`; dL += `${i ? 'L' : 'M'}${x} ${YL(luminosite(M)).toFixed(1)}`;
+      }
+      q('[data-courbe-r]').setAttribute('d', dR); q('[data-courbe-l]').setAttribute('d', dL);
+      root.querySelectorAll<HTMLButtonElement>('[data-volet]').forEach((bt) => bt.setAttribute('aria-pressed', String(bt.dataset.volet === volet)));
+      point();
+    }
+    function point() {
+      const { X, YR, YL } = echelle(), M = masse(), x = X(M), r = rayon(M), l = luminosite(M);
+      const att = (s: string, o: Record<string, number>) => { for (const [k, w] of Object.entries(o)) q(s).setAttribute(k, w.toFixed(1)); };
+      att('[data-point-r]', { cx: x, cy: YR(r) }); att('[data-point-l]', { cx: x, cy: YL(l) });
+      att('[data-guide]', { x1: x, y1: Y0, x2: x, y2: Math.min(YR(r), YL(l)) });
+      q('[data-m-out]').textContent = `${fmt(M, 2)} M⊙`;
+      q('[data-res-m]').textContent = `${fmt(M, 2)} M⊙`;
+      q('[data-res-r]').textContent = `${nombre(r)} R⊙`;
+      q('[data-res-l]').textContent = `${nombre(l)} L⊙`;
+      q('[data-res-t]').textContent = `${fmt(Math.round(temperature(M) / 10) * 10, 0)} K`;
+    }
+    inM.addEventListener('input', point);
+    root.querySelectorAll<HTMLButtonElement>('[data-volet]').forEach((bt) => bt.addEventListener('click', () => { volet = bt.dataset.volet as keyof typeof volets; cadre(); }));
+    // départ : le Soleil (1 M⊙)
+    inM.value = String(Math.round(((1 - 0.08) / 1.42) * 1000));
+    cadre();
+  });
+</script>

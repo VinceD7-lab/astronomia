@@ -37,14 +37,30 @@ export const locales: Record<string, string> = {
   '1ere_partie/astroMillimetrique.php': '/partie-1/telescopes-millimetriques/',
   '1ere_partie/sphereArmillaire/sphereArmillaire.php': '/partie-1/sphere-armillaire/',
   '1ere_partie/lumiere_java/interferences.html': '/partie-1/lumiere/#animationOndes',
+  '2eme_partie/systSol.php': '/partie-2/systeme-solaire/',
+  '2eme_partie/petitsCorps/asteroides.php': '/partie-2/asteroides/',
+  '2eme_partie/petitsCorps/Kuiper.php': '/partie-2/kuiper/',
+  '2eme_partie/petitsCorps/nuageDeOort.php': '/partie-2/nuage-de-oort/',
+  '2eme_partie/planetes/atmospheres.php': '/partie-2/atmospheres/',
+  '2eme_partie/jourSolaire.php': '/partie-2/jour-solaire/',
+  '2eme_partie/systSol_java/retrogradation_java/retrogradation.html': '/partie-2/systeme-solaire/#animRetro',
+  '2eme_partie/jourSolaire_java/jourSol.html': '/partie-2/jour-solaire/#RetJourSol',
   '1ere_partie/cosmoAntique_java/epicycles_java/ptolemee.html': '/partie-1/cosmogonie-antique/#almageste',
   '1ere_partie/cosmoAntique_java/equant_java/equant.html': '/partie-1/cosmogonie-antique/#equants',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */
+/**
+ * Adresses qui restent sur le site d’origine même si leur page est migrée : chapitres distincts
+ * dans le sommaire, mais qui pointent vers une ancre d’une page migrée (« Les planètes »).
+ */
+export const nonMigres = new Set<string>(['2eme_partie/systSol.php#planetes']);
+
 export function lien(chemin: string): { href: string; local: boolean } {
   const [sansAncre, ancre] = chemin.split('#');
-  const cible = locales[chemin] ?? (locales[sansAncre] ? locales[sansAncre] + (ancre ? '#' + ancre : '') : undefined);
+  const cible = nonMigres.has(chemin)
+    ? undefined
+    : locales[chemin] ?? (locales[sansAncre] ? locales[sansAncre] + (ancre ? '#' + ancre : '') : undefined);
   return cible ? { href: url(cible), local: true } : { href: ORIGINE + chemin, local: false };
 }
 

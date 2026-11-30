@@ -1,0 +1,36 @@
+---
+/**
+ * Jour sidéral et jour solaire : après un tour sur elle-même par rapport aux étoiles, la Terre, qui a avancé
+ * sur son orbite, doit tourner encore d’un petit angle pour retrouver le Soleil en face.
+ * Redessiné d’après la description du texte (l’image d’origine manque sur l’ancien site).
+ */
+import Figure from '../chapitre/Figure.astro';
+import { trait, texte, point, courbe, pointsEllipse, arcAngle, type P2 } from '../../lib/schema';
+
+const S: P2 = [250, 200], R = 150, ang = (24 * Math.PI) / 180;     // angle exagéré (≈ 1° en réalité)
+const T1: P2 = [S[0] + R, S[1]];
+const T2: P2 = [S[0] + R * Math.cos(ang), S[1] - R * Math.sin(ang)];
+const rT = 13, L = 46;
+
+let s = courbe(pointsEllipse(S, R, R, -0.5, 1.2, 60), { couleur: 'var(--doux)', tirets: '6 5' });
+s += trait([S[0] + R * Math.cos(0.9), S[1] - R * Math.sin(0.9)], [S[0] + R * Math.cos(1.05), S[1] - R * Math.sin(1.05)], { couleur: 'var(--doux)', fleche: 'fin' });
+// étoile très lointaine, à gauche : les directions vers elle sont parallèles
+s += texte([24, 60], '★ vers une étoile très lointaine', { taille: 15, couleur: 'var(--doux)' });
+s += trait(T1, [40, T1[1]], { couleur: 'var(--doux)', tirets: '2 4', epaisseur: 1 });
+s += trait(T2, [40, T2[1]], { couleur: 'var(--doux)', tirets: '2 4', epaisseur: 1 });
+// rayons Soleil → positions de la Terre et angle balayé
+s += trait(S, T1, { couleur: 'var(--trait)', epaisseur: 1 }) + trait(S, T2, { couleur: 'var(--trait)', epaisseur: 1 });
+s += arcAngle(S, 52, 0, ang, { couleur: 'var(--sodium)' }) + texte([S[0] + 62, S[1] - 12], 'α', { italique: true, taille: 18, couleur: 'var(--sodium)' });
+// Terre en position 1 : midi vrai, l’observateur (trait) vise à la fois le Soleil et l’étoile
+s += point(T1, rT, 'var(--oiii)') + trait([T1[0] - rT, T1[1]], [T1[0] - rT - L, T1[1]], { epaisseur: 2.4, fleche: 'fin' });
+s += texte(T1, '1', { dx: 16, dy: 22, taille: 16 });
+// Terre en position 2 : un tour sidéral plus tard, le trait vise de nouveau l’étoile, mais pas le Soleil
+s += point(T2, rT, 'var(--oiii)') + trait([T2[0] - rT, T2[1]], [T2[0] - rT - L, T2[1]], { epaisseur: 2.4, fleche: 'fin' });
+const nS = Math.hypot(S[0] - T2[0], S[1] - T2[1]);
+s += trait(T2, [T2[0] + (120 * (S[0] - T2[0])) / nS, T2[1] + (120 * (S[1] - T2[1])) / nS], { couleur: 'var(--sodium)', tirets: '5 4', epaisseur: 1.2 });
+s += arcAngle(T2, 40, Math.PI, Math.PI + ang, { couleur: 'var(--halpha)', epaisseur: 1.6 }) + texte([T2[0] - 56, T2[1] + 18], 'α', { italique: true, taille: 18, couleur: 'var(--halpha)' });
+s += texte(T2, '2', { dx: 16, dy: -12, taille: 16 });
+s += point(S, 16, 'var(--sodium)') + texte(S, 'Soleil', { dy: 36, ancre: 'middle', taille: 15 });
+s += texte([458, 310], 'angle exagéré', { ancre: 'end', taille: 13, couleur: 'var(--doux)' });
+---
+<Figure titre="La Terre en deux positions de son orbite, à un jour sidéral d’intervalle : en 1, le Soleil et l’étoile sont dans la même direction ; en 2, l’observateur vise de nouveau l’étoile, mais il doit encore tourner de l’angle α pour retrouver le Soleil." largeur={470} hauteur={330} svg={s}><slot /></Figure>

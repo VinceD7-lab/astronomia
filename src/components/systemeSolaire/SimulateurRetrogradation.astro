@@ -1,0 +1,111 @@
+---
+/**
+ * Rétrogradation apparente d’une planète vue de la Terre. À gauche, le Soleil, la Terre et la planète
+ * sur des orbites circulaires, reliées par la ligne de visée ; à droite, la Terre au centre et la trajectoire
+ * de la planète vue depuis la Terre. Remplace l’applet Java « rétrogradation » du site d’origine.
+ */
+interface Props { a?: number }
+const { a = 1.5237 } = Astro.props;
+const clip = 'retro-' + Math.random().toString(36).slice(2, 8);
+---
+<div class="sim retro" data-retro data-pagefind-ignore data-a={a}>
+  <svg viewBox="0 0 600 330" role="img" aria-label="À gauche, la Terre et une planète tournent autour du Soleil, reliées par la ligne de visée ; à droite, la trajectoire de la planète vue depuis la Terre, avec ses boucles de rétrogradation.">
+    <text x="12" y="20" class="etiq doux">Vu du dessus du système solaire</text>
+    <text x="312" y="20" class="etiq doux">Vu depuis la Terre</text>
+    <line x1="300" y1="10" x2="300" y2="320" class="sep" />
+    <circle data-orb-t class="orbite" /><circle data-orb-p class="orbite" />
+    <defs><clipPath id={clip}><rect x="0" y="0" width="298" height="330" /></clipPath></defs>
+    <line data-visee class="visee" clip-path={`url(#${clip})`} />
+    <circle cx="150" cy="170" r="7" class="soleil" />
+    <circle data-terre r="5" class="terre" /><circle data-planete r="5" class="planete" />
+    <path data-trace-d class="trace" d="" /><path data-trace-r class="trace retro-seg" d="" />
+    <line data-visee2 class="visee" />
+    <circle data-soleil2 r="5" class="soleil" />
+    <circle cx="450" cy="170" r="5" class="terre" />
+    <circle data-planete2 r="5" class="planete" />
+    <text x="442" y="188" class="etiq doux" text-anchor="end">Terre</text>
+  </svg>
+  <div class="controls">
+    <label>Vitesse <input data-v type="range" min="0.2" max="3" step="0.1" value="1" /><output data-v-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-preset="0.7233">Vénus</button>
+      <button type="button" data-preset="1.5237">Mars</button>
+      <button type="button" data-preset="5.203">Jupiter</button>
+      <button type="button" data-preset="9.537">Saturne</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-t>–</b><span>jours écoulés</span></div>
+    <div><b data-res-mvt>–</b><span>mouvement sur le ciel</span></div>
+    <div><b data-res-syn>–</b><span>période synodique</span></div>
+    <div><b data-res-duree>–</b><span>durée de la rétrogradation</span></div>
+  </div>
+  <p class="legende">Orbites circulaires parcourues d’un mouvement uniforme. Les parties de la trajectoire en rouge sont parcourues en rétrogradation : la ligne de visée tourne alors à l’envers.</p>
+</div>
+
+<style>
+  .retro .sep{stroke:var(--trait)}
+  .retro .orbite{fill:none;stroke:var(--doux);stroke-dasharray:4 4}
+  .retro .visee{stroke:var(--texte);stroke-width:1.2}
+  .retro .soleil{fill:var(--sodium)}
+  .retro .terre{fill:var(--oiii)}
+  .retro .planete{fill:var(--halpha)}
+  .retro .trace{fill:none;stroke:var(--sodium);stroke-width:1.6;opacity:.8}
+  .retro .trace.retro-seg{stroke:var(--halpha);opacity:1;stroke-width:2.4}
+  .retro .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .retro .etiq.doux{fill:var(--doux)}
+</style>
+
+<script>
+  import { vueDeLaTerre, anneeKepler, periodeSynodique, retrograde, dureeRetrogradation } from '../../lib/systemeSolaire';
+  import { animer, fmt } from '../../lib/animation';
+
+  document.querySelectorAll<HTMLElement>('[data-retro]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const att = (s: string, o: Record<string, number | string>) => { const el = q<SVGElement>(s); for (const [k, v] of Object.entries(o)) el.setAttribute(k, String(v)); };
+    const inV = q<HTMLInputElement>('[data-v]');
+    let a = +root.dataset.a!, t = -120, t0 = -120, S1 = 1, S2 = 1, syn = 1;
+
+    function regler() {
+      syn = periodeSynodique(anneeKepler(a));
+      S1 = 125 / Math.max(1, a);                      // échelle de la vue héliocentrique
+      S2 = 140 / (1 + a);                              // échelle de la vue géocentrique
+      att('[data-orb-t]', { cx: 150, cy: 170, r: S1 }); att('[data-orb-p]', { cx: 150, cy: 170, r: S1 * a });
+      q('[data-res-syn]').textContent = `${fmt(syn, 0)} jours`;
+      q('[data-res-duree]').textContent = `${fmt(dureeRetrogradation(a, 0.25), 0)} jours`;
+      root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.preset! === a)));
+      dessine();
+    }
+
+    function dessine() {
+      const { terre: E, planete: P, rel } = vueDeLaTerre(a, t);
+      const X = (x: number) => 150 + S1 * x, Y = (y: number) => 170 - S1 * y;
+      att('[data-terre]', { cx: X(E.x), cy: Y(E.y) }); att('[data-planete]', { cx: X(P.x), cy: Y(P.y) });
+      // ligne de visée Terre → planète, prolongée jusqu’au bord de la vue
+      const n = Math.hypot(rel.x, rel.y), L = (1 + a) * 1.15;
+      att('[data-visee]', { x1: X(E.x), y1: Y(E.y), x2: X(E.x + (rel.x / n) * L), y2: Y(E.y + (rel.y / n) * L) });
+      // vue géocentrique : trajectoire sur une période synodique, rétrogradations en rouge
+      const X2 = (x: number) => 450 + S2 * x, Y2 = (y: number) => 170 - S2 * y;
+      let dD = '', dR = '', px = 0, py = 0;
+      const N = 360;
+      for (let i = 0; i <= N; i++) {
+        const ti = t - syn + (syn * i) / N, r = vueDeLaTerre(a, ti).rel, x = X2(r.x), y = Y2(r.y);
+        if (i) { const seg = `M${px.toFixed(1)} ${py.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`; if (retrograde(a, ti, 0.5)) dR += seg; else dD += seg; }
+        px = x; py = y;
+      }
+      att('[data-trace-d]', { d: dD }); att('[data-trace-r]', { d: dR });
+      att('[data-planete2]', { cx: X2(rel.x), cy: Y2(rel.y) });
+      att('[data-visee2]', { x1: 450, y1: 170, x2: X2(rel.x), y2: Y2(rel.y) });
+      att('[data-soleil2]', { cx: X2(-E.x), cy: Y2(-E.y) });
+      q('[data-res-t]').textContent = fmt(t - t0, 0);
+      q('[data-res-mvt]').textContent = retrograde(a, t) ? 'rétrograde' : 'direct';
+      q('[data-v-out]').textContent = `× ${fmt(+inV.value, 1)}`;
+    }
+
+    animer(root, q('[data-lecture]'), (dt) => { t += dt * 60 * +inV.value; dessine(); });
+    inV.addEventListener('input', dessine);
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { a = +b.dataset.preset!; t = t0 = -periodeSynodique(anneeKepler(a)) / 4; regler(); }));
+    regler();
+  });
+</script>

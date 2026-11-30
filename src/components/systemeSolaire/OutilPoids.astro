@@ -1,0 +1,47 @@
+---
+/**
+ * Calculette du poids sur un astre : poids sur Terre × rapport de pesanteur = poids sur l’astre.
+ * Rapports de pesanteur repris du site d’origine. Remplace sa calculette en JavaScript.
+ */
+const astres = [
+  ['Mercure', 0.38], ['Vénus', 0.91], ['Terre', 1.0], ['Lune', 0.163], ['Mars', 0.38],
+  ['Jupiter', 2.36], ['Saturne', 0.91], ['Uranus', 0.89], ['Neptune', 1.12], ['Pluton', 0.08],
+] as const;
+---
+<div class="sim poids" data-poids data-pagefind-ignore>
+  <div class="controls">
+    <label>Poids sur Terre (kg) <input data-terre type="number" min="0" step="any" value="60" inputmode="decimal" /></label>
+    <label>Astre <select data-astre>{astres.map(([n, r]) => <option value={r} selected={n === 'Lune'}>{n}</option>)}</select></label>
+    <label>Rapport astre / Terre <input data-rapport type="number" min="0" step="any" value="0.163" inputmode="decimal" /></label>
+    <label>Poids sur l’astre (kg) <input data-astre-poids type="number" min="0" step="any" inputmode="decimal" /></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res>–</b><span>résultat</span></div>
+  </div>
+</div>
+
+<style>
+  .poids select,.poids input[type=number]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+</style>
+
+<script>
+  import { fmt } from '../../lib/animation';
+
+  document.querySelectorAll<HTMLElement>('[data-poids]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const terre = q<HTMLInputElement>('[data-terre]'), astre = q<HTMLSelectElement>('[data-astre]');
+    const rapport = q<HTMLInputElement>('[data-rapport]'), poids = q<HTMLInputElement>('[data-astre-poids]');
+    const nom = () => astre.selectedOptions[0]?.textContent ?? 'l’astre';
+    const resultat = () => {
+      q('[data-res]').textContent = `${fmt(+terre.value || 0, 1)} kg sur Terre → ${fmt(+poids.value || 0, 1)} kg sur ${nom()}`;
+    };
+    // chaque saisie recalcule les autres valeurs : poids sur l’astre = poids sur Terre × rapport
+    const depuisTerre = () => { poids.value = String(Math.round((+terre.value || 0) * (+rapport.value || 0) * 100) / 100); resultat(); };
+    const depuisAstre = () => { const r = +rapport.value || 0; if (r) terre.value = String(Math.round(((+poids.value || 0) / r) * 100) / 100); resultat(); };
+    terre.addEventListener('input', depuisTerre);
+    rapport.addEventListener('input', depuisTerre);
+    poids.addEventListener('input', depuisAstre);
+    astre.addEventListener('change', () => { rapport.value = astre.value; depuisTerre(); });
+    depuisTerre();
+  });
+</script>

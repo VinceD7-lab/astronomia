@@ -1,0 +1,124 @@
+---
+/**
+ * Jour solaire : la combinaison de la rotation d’une planète et de sa révolution autour du Soleil.
+ * À gauche, l’orbite (Soleil au foyer) et un trait qui indique le zénith d’un observateur ;
+ * à droite, le ciel de cet observateur, à l’équateur, regardant vers le sud.
+ * Remplace l’applet Java « jour solaire » du site d’origine.
+ */
+const planetes = [
+  { nom: 'Mercure', js: 58.6462, T: 87.969, e: 0.2056 },
+  { nom: 'Vénus', js: -243.02, T: 224.701, e: 0.0068 },
+  { nom: 'Terre', js: 0.99727, T: 365.256, e: 0.0167 },
+  { nom: 'Mars', js: 1.02596, T: 686.98, e: 0.0934 },
+  { nom: 'Jupiter', js: 0.41354, T: 4332.59, e: 0.0489 },
+];
+---
+<div class="sim joursol" data-joursol data-pagefind-ignore data-planetes={JSON.stringify(planetes)}>
+  <svg viewBox="0 0 600 320" role="img" aria-label="À gauche, une planète tourne autour du Soleil et sur elle-même ; à droite, le Soleil se lève, culmine et se couche dans le ciel d’un observateur situé à l’équateur.">
+    <text x="12" y="20" class="etiq doux">Vu du pôle nord de l’orbite</text>
+    <text x="312" y="20" class="etiq doux">Ciel de l’observateur, vers le sud</text>
+    <line x1="300" y1="10" x2="300" y2="310" class="sep" />
+    <path data-orbite class="orbite" d="" />
+    <circle data-soleil r="8" class="soleil" />
+    <circle data-planete r="9" class="planete" />
+    <line data-zenith class="zenith" />
+    <line data-etoile class="vers-etoile" />
+    <path d="M330 260 A120 120 0 0 1 570 260" class="ciel" />
+    <rect x="310" y="260" width="280" height="50" class="sol" />
+    <line x1="310" y1="260" x2="590" y2="260" class="horizon" />
+    <text x="322" y="282" class="etiq doux">est</text><text x="578" y="282" class="etiq doux" text-anchor="end">ouest</text>
+    <text x="450" y="128" class="etiq doux" text-anchor="middle">zénith</text>
+    <circle data-soleil-ciel r="10" class="soleil" />
+  </svg>
+  <div class="controls">
+    <label>Planète <select data-planete-choix>{planetes.map((p, i) => <option value={i} selected={i === 0}>{p.nom}</option>)}<option value="libre">réglages libres</option></select></label>
+    <label>Jour sidéral (j) <input data-js type="number" step="any" /></label>
+    <label>Année (j) <input data-T type="number" step="any" min="1" /></label>
+    <label>Excentricité <input data-e type="range" min="0" max="0.6" step="0.01" /><output data-e-out></output></label>
+    <div class="boutons"><button type="button" data-lecture aria-pressed="false">▶ Lecture</button></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-S>–</b><span>jour solaire moyen</span></div>
+    <div><b data-res-sens>–</b><span>le Soleil se lève</span></div>
+    <div><b data-res-t>–</b><span>temps écoulé</span></div>
+    <div><b data-res-d>–</b><span>diamètre apparent du Soleil</span></div>
+  </div>
+  <p class="legende">Jour sidéral négatif : rotation rétrograde (cas de Vénus). Le jour solaire moyen vient de 1/S = 1/T − 1/j<sub>s</sub> ; un jour solaire négatif signifie que le Soleil se déplace dans le sens rétrograde, donc se lève à l’est. L’axe de la planète est supposé perpendiculaire à son orbite (pas de saisons).</p>
+</div>
+
+<style>
+  .joursol .sep{stroke:var(--trait)}
+  .joursol .orbite{fill:none;stroke:var(--doux);stroke-dasharray:4 4}
+  .joursol .soleil{fill:var(--sodium)}
+  .joursol .planete{fill:var(--oiii)}
+  .joursol .zenith{stroke:var(--texte);stroke-width:2.4;stroke-linecap:round}
+  .joursol .vers-etoile{stroke:var(--doux);stroke-dasharray:2 3}
+  .joursol .ciel{fill:color-mix(in srgb,var(--oiii) 10%,transparent);stroke:var(--trait)}
+  .joursol .sol{fill:var(--voute-2)}
+  .joursol .horizon{stroke:var(--doux);stroke-width:1.5}
+  .joursol .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .joursol .etiq.doux{fill:var(--doux)}
+  .joursol select{font-family:var(--mono);font-size:.9rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.35rem .5rem}
+  .joursol input[type=number]{font-family:var(--mono);font-size:.9rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.35rem .5rem;width:100%}
+</style>
+
+<script>
+  import { jourSolaire } from '../../lib/systemeSolaire';
+  import { etatKepler } from '../../lib/mecanique';
+  import { animer, fmt } from '../../lib/animation';
+  const TOUR = 2 * Math.PI;
+
+  document.querySelectorAll<HTMLElement>('[data-joursol]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const att = (s: string, o: Record<string, number | string>) => { const el = q<SVGElement>(s); for (const [k, v] of Object.entries(o)) el.setAttribute(k, String(v)); };
+    const planetes = JSON.parse(root.dataset.planetes!);
+    const choix = q<HTMLSelectElement>('[data-planete-choix]'), inJs = q<HTMLInputElement>('[data-js]'), inT = q<HTMLInputElement>('[data-T]'), inE = q<HTMLInputElement>('[data-e]');
+    let t = 0;                                           // jours terrestres depuis le passage au périhélie
+
+    const params = () => ({ js: +inJs.value || 1, T: Math.max(1, +inT.value || 1), e: +inE.value });
+
+    function appliquer(i: number) {
+      const p = planetes[i]; inJs.value = String(p.js); inT.value = String(p.T); inE.value = String(p.e); t = 0; dessine();
+    }
+
+    function dessine() {
+      const { js, T, e } = params();
+      const C = { x: 150, y: 168 }, S = 120 / (1 + e), b = Math.sqrt(1 - e * e);
+      // orbite (Soleil au foyer, périhélie à droite)
+      let d = '';
+      for (let i = 0; i <= 90; i++) { const u = (TOUR * i) / 90; d += `${i ? 'L' : 'M'}${(C.x + S * (Math.cos(u) - e)).toFixed(1)} ${(C.y - S * b * Math.sin(u)).toFixed(1)}`; }
+      att('[data-orbite]', { d }); att('[data-soleil]', { cx: C.x, cy: C.y });
+      const k = etatKepler(((TOUR * t) / T) % TOUR, e);
+      const P = { x: C.x + S * k.x, y: C.y - S * k.y };
+      att('[data-planete]', { cx: P.x, cy: P.y });
+      // zénith de l’observateur : tourne avec la planète par rapport aux étoiles (sens direct si js > 0)
+      const z = Math.PI + (TOUR * t) / js;                       // au départ, l’observateur regarde vers le Soleil (midi)
+      att('[data-zenith]', { x1: P.x, y1: P.y, x2: P.x + 18 * Math.cos(z), y2: P.y - 18 * Math.sin(z) });
+      att('[data-etoile]', { x1: P.x, y1: P.y, x2: P.x - 40, y2: P.y });   // direction d’une étoile fixe (à gauche, très loin)
+      // angle entre le zénith et la direction du Soleil : position du Soleil dans le ciel
+      const dirSol = Math.atan2(P.y - C.y, C.x - P.x);            // direction planète → Soleil (repère mathématique)
+      let al = dirSol - z; al = Math.atan2(Math.sin(al), Math.cos(al));
+      const R = 120, cx = 450, cy = 260;
+      const sx = cx - R * Math.sin(al), sy = cy - R * Math.cos(al);
+      const ech = 1 / k.r;                                         // diamètre apparent ∝ 1 / distance
+      att('[data-soleil-ciel]', { cx: sx, cy: sy, r: 9 * ech });
+      q<SVGElement>('[data-soleil-ciel]').style.opacity = Math.cos(al) > -0.05 ? '1' : '0';
+      const Sj = jourSolaire(T, js);
+      q('[data-res-S]').textContent = Number.isFinite(Sj) ? `${fmt(Sj, Math.abs(Sj) < 10 ? 3 : 1)} j` : 'infini (rotation synchrone)';
+      q('[data-res-sens]').textContent = !Number.isFinite(Sj) ? 'jamais' : Sj < 0 ? 'à l’est' : 'à l’ouest';
+      q('[data-res-t]').textContent = `${fmt(t, t < 10 ? 2 : 0)} j`;
+      q('[data-res-d]').textContent = `× ${fmt(ech, 2)} (moyen = 1)`;
+      q('[data-e-out]').textContent = fmt(e, 2);
+    }
+
+    animer(root, q('[data-lecture]'), (dt) => {
+      const { js, T } = params(), Sj = jourSolaire(T, js);
+      const duree = Number.isFinite(Sj) ? Math.abs(Sj) : T;
+      t += (dt * duree) / 8;                                     // un jour solaire en 8 secondes
+      dessine();
+    });
+    choix.addEventListener('change', () => { if (choix.value !== 'libre') appliquer(+choix.value); });
+    for (const el of [inJs, inT, inE]) el.addEventListener('input', () => { choix.value = 'libre'; dessine(); });
+    appliquer(0);
+  });
+</script>

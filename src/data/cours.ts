@@ -61,6 +61,15 @@ export const locales: Record<string, string> = {
   '3eme_partie/amas.php': '/partie-3/amas/',
   '3eme_partie/amas_java/diagHR.html': '/partie-3/amas/#animAge',
   '3eme_partie/etoilesDoubles_java/coupleCM.html': '/partie-3/etoiles-doubles/#cm',
+  '4eme_partie/evolution.php': '/partie-4/evolution/',
+  '4eme_partie/TTauri.php': '/partie-4/t-tauri/',
+  '4eme_partie/geanteRouge.php': '/partie-4/geantes-rouges/',
+  '4eme_partie/nainesBlanches.php': '/partie-4/naines-blanches/',
+  '4eme_partie/EtoilesANeutrons.php': '/partie-4/etoiles-a-neutrons/',
+  '4eme_partie/pulsars.php': '/partie-4/pulsars/',
+  '4eme_partie/trouNoir.php': '/partie-4/trous-noirs/',
+  '4eme_partie/sursautsGamma.php': '/partie-4/sursauts-gamma/',
+  '4eme_partie/nainesBlanches_java/masseRayon.html': '/partie-4/naines-blanches/#Chandra',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */

@@ -1,0 +1,85 @@
+---
+/**
+ * Calculette du rayon de Schwarzschild 2GM/c² et de la masse volumique moyenne d’un trou noir,
+ * la masse étant saisie en masses solaires ou en kilogrammes. Remplace la calculette JavaScript du site d’origine.
+ */
+const nom = 'tn-' + Math.random().toString(36).slice(2, 8);
+const exemples = [['1', 'msol', 'Soleil'], ['5,972e24', 'kg', 'Terre'], ['4,3e6', 'msol', 'Sgr A*'], ['6,5e9', 'msol', 'M87*']] as const;
+---
+<div class="sim outiltn" data-outiltn data-pagefind-ignore>
+  <div class="controls">
+    <label>Masse <input data-masse type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false" /></label>
+    <fieldset class="unite">
+      <legend>Unité</legend>
+      <label><input type="radio" name={nom} value="msol" checked /> masses solaires</label>
+      <label><input type="radio" name={nom} value="kg" /> kilogrammes</label>
+    </fieldset>
+    <div class="boutons">
+      {exemples.map(([v, u, n]) => <button type="button" data-ex-v={v} data-ex-u={u}>{n}</button>)}
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-rs>–</b><span>rayon de Schwarzschild</span></div>
+    <div><b data-res-rho>–</b><span>masse volumique moyenne</span></div>
+    <div><b data-res-comp>–</b><span>comparaison</span></div>
+  </div>
+  <p class="legende">On accepte la virgule et la notation scientifique : 2,8e6, 2,8 10^6 ou 2,8 × 10^6.</p>
+</div>
+
+<style is:global>
+  .outiltn .unite{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.85rem}
+  .outiltn .unite legend{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem;color:var(--doux)}
+  .outiltn .unite label{display:flex;gap:.35rem;align-items:center;cursor:pointer}
+  .outiltn input[type=radio]{accent-color:var(--oiii)}
+  .outiltn input[type=text]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+  .outiltn input[aria-invalid=true]{border-color:var(--halpha)}
+  .outiltn sup{font-size:.7em}
+</style>
+
+<script>
+  import { rayonSchwarzschild, masseVolumiqueTN, scientifique, lireNombre, M_SOLEIL, R_TERRE_KM, R_SOLEIL_KM } from '../../lib/evolution';
+  import { fmt } from '../../lib/animation';
+
+  const sci = (x: number) => { const { mantisse, exposant } = scientifique(x); return exposant === 0 ? mantisse : `${mantisse} × 10<sup>${exposant}</sup>`; };
+  const UA_KM = 149_597_870.7;
+
+  function longueur(m: number) {
+    if (m < 1e-6) return `${sci(m * 1000)} mm`;
+    if (m < 1e-2) return `${fmt(m * 1000, 2)} mm`;
+    if (m < 1) return `${fmt(m * 100, 2)} cm`;
+    if (m < 1000) return `${fmt(m, 2)} m`;
+    const km = m / 1000;
+    if (km < 1e6) return `${fmt(km, km < 10 ? 2 : 0)} km`;
+    return `${sci(km)} km`;
+  }
+  function comparaison(m: number, rho: number) {
+    const km = m / 1000;
+    if (km > 0.5 * UA_KM) return `${fmt(km / UA_KM, km < 10 * UA_KM ? 2 : 0)} UA de rayon`;
+    if (km > R_SOLEIL_KM) return `${fmt(km / R_SOLEIL_KM, km < 10 * R_SOLEIL_KM ? 1 : 0)} fois le rayon du Soleil`;
+    if (km > R_TERRE_KM) return `${fmt(km / R_TERRE_KM, km < 10 * R_TERRE_KM ? 1 : 0)} fois le rayon de la Terre`;
+    if (rho < 1) return `${fmt(1 / rho, 0)} fois moins dense que l’eau`;
+    return `${sci(rho / 1e6)} tonnes par cm³`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-outiltn]').forEach((root) => {
+    const entree = root.querySelector<HTMLInputElement>('[data-masse]')!;
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+    const q = (s: string) => root.querySelector(s)!;
+    function calcule() {
+      const x = lireNombre(entree.value), kg = radios.find((r) => r.checked)!.value === 'kg';
+      const ok = x > 0 && Number.isFinite(x);
+      entree.setAttribute('aria-invalid', String(!ok && entree.value.trim() !== ''));
+      if (!ok) { for (const s of ['[data-res-rs]', '[data-res-rho]', '[data-res-comp]']) q(s).textContent = '–'; return; }
+      const masse = kg ? x : x * M_SOLEIL, rs = rayonSchwarzschild(masse), rho = masseVolumiqueTN(masse);
+      q('[data-res-rs]').innerHTML = longueur(rs);
+      q('[data-res-rho]').innerHTML = `${sci(rho)} g/cm³`;
+      q('[data-res-comp]').innerHTML = comparaison(rs, rho);
+    }
+    entree.addEventListener('input', calcule);
+    radios.forEach((r) => r.addEventListener('change', calcule));
+    root.querySelectorAll<HTMLButtonElement>('[data-ex-v]').forEach((b) => b.addEventListener('click', () => {
+      entree.value = b.dataset.exV!; radios.forEach((r) => (r.checked = r.value === b.dataset.exU)); calcule();
+    }));
+    calcule();
+  });
+</script>

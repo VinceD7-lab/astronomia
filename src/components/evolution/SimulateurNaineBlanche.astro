@@ -1,0 +1,94 @@
+---
+/**
+ * Relation masse–rayon : quand la masse augmente, une étoile de la Séquence Principale grossit, une naine blanche
+ * rapetisse (relation de Chandrasekhar), jusqu’à s’effondrer à 1,44 masse solaire. Les deux astres sont dessinés
+ * à des échelles différentes (un facteur 50), indiquées sous chacun. Remplace l’applet Java « masseRayon » du site d’origine.
+ */
+import { R_TERRE_KM, R_SOLEIL_KM } from '../../lib/evolution';
+// échelles : 1 R⊙ = 60 px pour l’étoile ; 0,01 R⊙ = 30 px pour la naine blanche (50 fois plus grand)
+const PX_SP = 60, PX_NB = 3000;
+const rTerre = (R_TERRE_KM / R_SOLEIL_KM) * PX_NB;
+---
+<div class="sim nblanche" data-nblanche data-pagefind-ignore>
+  <svg viewBox="0 0 600 270" role="img" aria-label="À gauche une étoile de la Séquence Principale, à droite une naine blanche de même masse, chacune avec sa barre d’échelle ; quand la masse augmente, l’étoile grossit et la naine blanche rapetisse.">
+    <defs>
+      <radialGradient id="nb-sp"><stop offset="0" stop-color="#fff2c4" /><stop offset=".7" stop-color="#ffc85a" /><stop offset="1" stop-color="#e08a2a" /></radialGradient>
+      <radialGradient id="nb-nb"><stop offset="0" stop-color="#ffffff" /><stop offset=".75" stop-color="#dde8ff" /><stop offset="1" stop-color="#9fb6ff" /></radialGradient>
+    </defs>
+    <text x="150" y="20" text-anchor="middle" class="etiq">Séquence Principale</text>
+    <text x="450" y="20" text-anchor="middle" class="etiq">Naine blanche</text>
+    <line x1="300" y1="30" x2="300" y2="250" class="separe" />
+    <circle cx="150" cy="125" data-sp fill="url(#nb-sp)" />
+    <circle cx="450" cy="125" r={rTerre.toFixed(1)} class="terre" />
+    <text x="450" y={(125 - rTerre - 5).toFixed(1)} text-anchor="middle" class="etiq doux petit">Terre</text>
+    <circle cx="450" cy="125" data-nb fill="url(#nb-nb)" />
+    <text x="450" y="130" text-anchor="middle" class="etiq alerte" data-effondre visibility="hidden">effondrement !</text>
+    <g class="echelle">
+      <line x1={150 - PX_SP / 2} x2={150 + PX_SP / 2} y1="232" y2="232" />
+      <line x1={150 - PX_SP / 2} x2={150 - PX_SP / 2} y1="227" y2="237" /><line x1={150 + PX_SP / 2} x2={150 + PX_SP / 2} y1="227" y2="237" />
+      <text x="150" y="254" text-anchor="middle" class="etiq doux">1 rayon solaire</text>
+      <line x1={450 - PX_NB * 0.005} x2={450 + PX_NB * 0.005} y1="232" y2="232" />
+      <line x1={450 - PX_NB * 0.005} x2={450 - PX_NB * 0.005} y1="227" y2="237" /><line x1={450 + PX_NB * 0.005} x2={450 + PX_NB * 0.005} y1="227" y2="237" />
+      <text x="450" y="254" text-anchor="middle" class="etiq doux">0,01 rayon solaire (≈ 7 000 km)</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <label>Masse <input data-m type="range" min="0.2" max="1.44" step="0.01" value="0.6" /><output data-m-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-preset="0.6">0,6 M⊙ (cas typique)</button>
+      <button type="button" data-preset="1.02">Sirius B</button>
+      <button type="button" data-preset="1.44">Limite de Chandrasekhar</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-sp>–</b><span>rayon de l’étoile</span></div>
+    <div><b data-res-nb>–</b><span>rayon de la naine blanche</span></div>
+    <div><b data-res-rapport>–</b><span>rapport des rayons</span></div>
+    <div><b data-res-rho>–</b><span>masse volumique de la naine blanche</span></div>
+  </div>
+  <p class="legende">La naine blanche est dessinée 50 fois plus grande que l’étoile : à la même échelle, elle ne serait qu’un point. Le cercle pointillé donne la taille de la Terre.</p>
+</div>
+
+<style is:global>
+  .nblanche .etiq{font-family:var(--mono);font-size:13px;fill:var(--texte)}
+  .nblanche .etiq.doux{fill:var(--doux)}
+  .nblanche .etiq.petit{font-size:11px}
+  .nblanche .etiq.alerte{fill:var(--halpha);font-weight:600}
+  .nblanche .separe{stroke:var(--trait);stroke-dasharray:4 5}
+  .nblanche .terre{fill:none;stroke:var(--oiii);stroke-width:1.2;stroke-dasharray:4 3}
+  .nblanche .echelle line{stroke:var(--doux);stroke-width:1.5}
+</style>
+
+<script>
+  import { rayon } from '../../lib/etoiles';
+  import { rayonNaineBlanche, masseVolumique, scientifique, M_CHANDRASEKHAR, R_SOLEIL_KM } from '../../lib/evolution';
+  import { animer, fmt } from '../../lib/animation';
+
+  const PX_SP = 60, PX_NB = 3000;
+
+  document.querySelectorAll<HTMLElement>('[data-nblanche]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inM = q<HTMLInputElement>('[data-m]'), bouton = q<HTMLButtonElement>('[data-lecture]');
+    let phase = Math.asin((0.6 - 0.82) / 0.62);
+
+    function dessine() {
+      const M = +inM.value, rsp = rayon(M), rnb = rayonNaineBlanche(M), limite = M >= M_CHANDRASEKHAR;
+      q('[data-sp]').setAttribute('r', (rsp * PX_SP).toFixed(1));
+      q('[data-nb]').setAttribute('r', (rnb * PX_NB).toFixed(1));
+      q('[data-effondre]').setAttribute('visibility', limite ? 'visible' : 'hidden');
+      q('[data-m-out]').textContent = `${fmt(M, 2)} M⊙`;
+      q('[data-res-sp]').textContent = `${fmt(rsp, 2)} R⊙`;
+      q('[data-res-nb]').textContent = limite ? '0 : effondrement' : `${fmt(rnb, 4)} R⊙ = ${fmt(Math.round(rnb * R_SOLEIL_KM / 10) * 10, 0)} km`;
+      q('[data-res-rapport]').textContent = limite ? '–' : `${fmt(rsp / rnb, 0)}`;
+      if (limite) q('[data-res-rho]').textContent = '–';
+      else { const { mantisse, exposant } = scientifique(masseVolumique(M, rnb), 2); q('[data-res-rho]').innerHTML = `${mantisse} × 10<sup>${exposant}</sup> g/cm³`; }
+    }
+    // en lecture, la masse va et vient entre 0,2 et 1,42 M⊙
+    animer(root, bouton, (dt) => { phase += dt * 0.5; inM.value = (0.82 + 0.6 * Math.sin(phase)).toFixed(2); dessine(); });
+    const pause = () => { if (bouton.getAttribute('aria-pressed') === 'true') bouton.click(); };
+    inM.addEventListener('input', () => { pause(); dessine(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { pause(); inM.value = b.dataset.preset!; dessine(); }));
+    dessine();
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+/**
+ * Rayon de Schwarzschild et masse volumique moyenne de trous noirs de 1 à 10¹¹ masses solaires.
+ * Calculé à la construction de la page (le site d’origine le remplissait en JavaScript).
+ */
+import { rayonSchwarzschild, masseVolumiqueTN, scientifique, M_SOLEIL } from '../../lib/evolution';
+
+const lignes = Array.from({ length: 12 }, (_, k) => {
+  const m = 10 ** k * M_SOLEIL, rs = rayonSchwarzschild(m) / 1000, rho = masseVolumiqueTN(m);
+  return { k, rs: scientifique(rs), rho: scientifique(rho) };
+});
+---
+<div class="tableau tn-table">
+  <table>
+    <thead><tr><th>Masse (M<sub>⊙</sub>)</th><th>Rayon de Schwarzschild (km)</th><th>Masse volumique (g/cm³)</th></tr></thead>
+    <tbody>
+      {lignes.map(({ k, rs, rho }) => (
+        <tr>
+          <td>{k === 0 ? '1' : <>10<sup>{k}</sup></>}</td>
+          <td>{rs.mantisse}&#8239;×&#8239;10<sup>{rs.exposant}</sup></td>
+          <td>{rho.mantisse}&#8239;×&#8239;10<sup>{rho.exposant}</sup></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tn-table td{font-family:var(--mono);text-align:right;white-space:nowrap}
+  .tn-table td:first-child{text-align:center}
+</style>

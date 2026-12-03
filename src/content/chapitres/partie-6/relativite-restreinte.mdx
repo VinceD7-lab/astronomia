@@ -1,0 +1,924 @@
+---
+title: Relativité restreinte
+partie: 6
+chemin: 6eme_partie/RelativiteRestreinte.php
+maj: "18/08/2017"
+resume: "La relativité restreinte d’Einstein : invariance de la vitesse de la lumière, dilatation du temps, transformation de Lorentz-Poincaré, espace-temps, cônes de lumière et E = mc²."
+epigraphe: "Les objets de notre perception impliquent invariablement temps et lieu ensemble. Personne n’a jamais observé de lieu, sauf en un instant donné, ni de temps, sauf en un endroit précis."
+---
+import Encadre from '../../../components/chapitre/Encadre.astro';
+
+## Origine historique
+
+<span id="Origihisto"></span>
+
+La théorie de la Relativité Restreinte à été publiée en 1905 par Albert Einstein, et la légende veut qu’il l’ait imaginée entièrement seul. Ce n’est pourtant pas le cas, et des travaux bien antérieurs l’ont précédée. Tout d’abord, les travaux de Henri Poincaré et Hendrik Lorentz sur la transformation des coordonnées, qui ont déjà amené la notion d’espace-temps. Ensuite, l’œuvre d’Henri Poincaré, qui a publié dès 1902 une version de la Relativité bien avancée. Le travail de Poincaré était une œuvre de mathématicien, et Einstein lui a ajouté l’interprétation physique indispensable. Il ne faut pas oublier qu’Einstein était un théoricien et qu’il a exercé son intuition sur la façon dont la Nature *doit* fonctionner. Une fois son opinion faite, il cherchait le moyen de la transposer dans une théorie, et en général, celle-ci lui donnait raison.
+
+### Justification
+
+<span id="Justific"></span>
+
+Pourquoi a-t-on remis en question la [Relativité Galiléenne](../relativite-galileenne/), alors que toutes les expériences de Mécanique étaient si bien expliquées&#8239;?
+
+Rappellons que la Mécanique Céleste s’est développée au cours du XVII<sup>e</sup> siècle, et que ses performances sont exceptionnelles&#8239;! Elles ont permis de prédire les éclipses avec une précision de quelques secondes (la théorie de la Lune sera améliorée par Brown en 1930). Alors, pourquoi changer une équipe qui gagne&#8239;?
+
+Le problème n’est pas venu de la Mécanique, mais de l’Electricité. Plus précisément, de la théorie de l’Electromagnétisme achevée par Maxwell.
+
+Le texte qui suit *n’est pas* un cours de Relativité Restreinte. Son but est de montrer comment la Relativité résoud les problèmes posés par les théories antérieures, et comment elle s’est développée.
+
+### Principe de Relativité
+
+<span id="PrincRelat"></span>
+
+La Relativité Galiléenne prend en compte les référentiels galiléens, et impose que les lois de la Mécanique soient invariantes par la transformation de Galilée (lorsque les vitesses sont petites devant celle de la lumière, mais ceci n’est pas indiqué, et n’apparaîtra que plus tard comme un défaut de la théorie).
+
+La Relativité Restreinte conserve les référentiels galiléens, mais généralise en levant la restriction sur les vitesses, et en imposant l’invariance des lois de l’électromagnétisme. Elle impose donc l’invariance de toutes les lois de la Physique dans la transformation de Lorentz-Poincaré (qui remplace la transformation de Galilée).
+
+<Encadre type="plus">
+Remarquez le principe de construction des deux théories&#8239;: elles établissent par l’observation un principe d’invariance, puis l’appliquent pour construire des lois mathématiques qui respectent ce principe.<br /> Le principe d’invariance établit que les lois sont les mêmes pour des observateurs en mouvement l’un par rapport à l’autre&#8239;: à vitesse constante faible pour la Relativité Galiléenne, à vitesse constante quelconque pour la Relativité Restreinte.<br />Les lois doivent être les mêmes pour un physicien sur le quai de la gare, et son collègue dans le train.<br />Les lois de la Relativité Restreinte sont littéralement construites à partir des lois de la Relativité Galiléenne, modifiées de façons à être invariantes par la transformation de Lorentz.
+</Encadre>
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td><strong>Remarque</strong>&#8239;:</td><td>La Relativité Restreinte se limite aux référentiels galiléens.</td></tr>
+<tr><td></td><td>La Relativité Générale englobera tous les référentiels.</td></tr>
+</tbody>
+</table>
+</div>
+
+## La lumière
+
+<span id="lumière"></span>
+
+La lumière étant une onde électromagnétique, voyons ce qu’elle nous réserve. La lumière est une onde, c’est une affaire entendue. Après avoir longtemps hésité entre une théorie corpusculaire (déjà les grecs…) et une théorie ondulatoire, les physiciens se sont laissés convaincre par les expériences de diffraction et d’interférences, que seules les ondes pouvaient expliquer. Donc, la lumière est une onde. Une onde se propage dans un milieu matériel&#8239;! (pensez au son, qui est une variation de pression&#8239;; heureusement il ne se propage pas dans le vide, sans quoi le Soleil nous ferait un drôle de vacarme).
+
+Mais la lumière qui nous parvient du Soleil se propage dans le vide. Comment la lumière peut-elle se propager sans milieu matériel&#8239;?
+
+### L’éther
+
+<span id="éther"></span>
+
+Pour contourner cette difficulté, les physiciens ont imaginé l’existence d’un milieu qui baignerait tout l’espace, vide ou non, et dans lequel la lumière se propagerait&#8239;; c’est un milieu *ad-hoc* qu’ils ont nommé *éther*. Tous les phénomènes que l’on considère en physique sont des **phénomènes locaux**&#8239;! Leur distance spatiale et temporelle est petite. Par contre, la notion d’éther est une **notion globale**.
+
+Le problème était alors de le mettre en évidence, et d’en définir les propriétés exactes (par rapport à la matière en particulier).
+
+L’éther, s’il existait, constituerait un référentiel absolu, par rapport auquel on pourrait déterminer tous les mouvements. Le repos par rapport à l’éther serait envisageable, contrairement à ce qu’on a dit au sujet de la Relativité Galiléenne. Mais l’éther n’étant pas directement accessible (on ne peut y poser un repère), il n’y a pas de contradiction dans la théorie.
+
+### Vitesse de la lumière
+
+<span id="Viteslumiè"></span>
+
+La lumière pose un problème tout à fait particulier. La Mécanique Classique admettait les interactions à distance instantanées (la gravitation en particulier est une force ne dépendant pas du temps pour sa transmission, mais attention, gravitation et lumière ne sont pas la même chose). Par conséquent, dans la physique classique, la lumière se propage instantanément. Or ceci est faux. La vitesse de la lumière est très grande, mais finie. La première démonstration en a été donnée par Römer, qui a expliqué une erreur périodique entre les positions calculées et mesurées des satellites de Jupiter (sur les phénomènes remarquables que sont leurs éclipses). La période de cette erreur était égale à la révolution synodique de la planète, donc elle était liée aux mouvements combinés de Jupiter et de la Terre. Römer a montré qu’il fallait tenir compte du temps que met la lumière pour nous parvenir, selon que Jupiter est en opposition ou en conjonction, la distance changeant de 300 millions de km entre ces deux points. Si la vitesse de la lumière est finie, l’erreur s’explique par la différence de temps pour parcourir un trajet plus ou moins long. Römer avait trouvé une vitesse de l’ordre de 200.000 km s<sup>-1</sup>, ce qui est déjà très bien étant données les difficultés de la méthode. Remarquez que cette première mesure a utilisé une distance de plusieurs centaines de millions de kilomètres pour mettre cet effet en évidence.
+
+Par la suite, Foucault a réalisé un montage permettant de mesurer la vitesse de la lumière sur une distance faible (quelques kilomètres). Puis des méthodes électriques ont été utilisées, avec une bien meilleure précision (la vitesse de la lumière intervient dans les équations de l’électromagnétisme, puisque la lumière *est* un phénomène électromagnétique).
+
+Ces expériences mesuraient la vitesse de la lumière dans le vide (Römer) puis dans l’air (Foucault)&#8239;; les mesures électromagnétiques donnent la vitesse dans le vide, celle qui intervient dans les équations de l’électromagnétisme.
+
+Ensuite, de nombreuses expériences, dont celles, célèbres, de Fizeau et de Michelson-Morley, ont prouvé que la vitesse de la lumière est la même pour tous les observateurs galiléens, que ceux-ci soient au repos ou en mouvement. Les physiciens se sont ensuite tournés vers les phénomènes fins, liés aux conditions de la mesure.
+
+### Expérience de Fizeau
+
+<span id="ExpérFizea"></span>
+
+L’expérience a consisté à mesurer la différence de vitesse de la lumière, lorsque l’éther dans lequel elle se déplace est entraîné par un milieu matériel (on ne pensait pas que l’eau elle-même entraînerait la lumière).
+
+Fizeau a envisagé de faire passer le rayon lumineux dans un courant d’eau, mais pour mettre en évidence une différence forcément très faible (sinon elle aurait été mise en évidence bien avant), il fallait produire des interférences, phénomène extrêmement sensible. Pour cela, Fizeau faisait passer le rayon lumineux deux fois dans un courant d’eau, grâce à une lame semi-réfléchissante&#8239;:
+
+![](../../../assets/relativite-restreinte/Fizeau.gif)
+
+L’expérience a donné un résultat, sous la forme d’une formule empirique, **qui n’est pas en accord avec l’addition des vitesses de la Mécanique Classique**. Par contre, il sera parfaitement expliqué par la Relativité Restreinte, car il constitue une approximation au premier ordre de la formule relativiste d’addition des vitesses. Pour l’instant, c’est donc un accroc dans la théorie en usage, mais ce sera aussi une justification de la Relativité.
+
+### Expérience de Michelson-Morley
+
+<span id="ExpMicMor"></span>
+
+L’expérience de Michelson et Morley est la plus célèbre des expériences de cette catégorie, et celle qui a emporté l’assentiment des physiciens.
+
+Si la lumière se propage dans l’éther, étant donné que la Terre traverse celui-ci à 30 km s<sup>-1</sup>, la vitesse de la lumière doit être plus grande dans la direction du mouvement que dans la direction perpendiculaire. L’expérience consiste à lancer un rayon lumineux vers une lame semi-réfléchissante. Un partie du rayon, figurée en rouge, se réfléchit sur la lame, puis sur le miroir, revient vers la lame et la traverse pour atteindre l’observateur (bien sûr, une partie du rayon se réfléchit sur la lame au retour et revient vers la source&#8239;; cette partie est perdue). Une autre partie de la lumière émise (représentée en bleu) traverse la lame, se réfléchit sur le second miroir, puis se réfléchit sur la lame au retour (une autre partie traverse…). L’observateur reçoit donc deux rayons différents, émis par une même source, mais ayant parcouru des chemins différents, à une vitesse différente si l’on en croit la physique classique (addition des vitesses). Lors de l’aller-retour dans la direction du mouvement (de la Terre), la perte dans un sens ne compense pas le gain dans l’autre, et le résultat classique est un déphasage du rayon bleu par rapport au rayon rouge.
+
+Ce déphasage doit être observé, il est nettement au-dessus des erreurs de mesure.
+
+![](../../../assets/relativite-restreinte/michelson.gif)
+
+Et l’on n’a rien vu&#8239;! L’expérience refaite maintes fois a été têtue, elle a toujours donné le même résultat, négatif… Il n’y a pas d’entraînement de la lumière par l’éther. Et comme l’éther a été imaginé pour porter la lumière, il n’a plus de raisons d’être&#8239;! *Exit* l’éther …
+
+Cette expérience a montré donc qu’il n’existe pas de référentiel absolu (l’éther). Elle a aussi montré que la vitesse de la lumière est indépendante de la vitesse de déplacement de la Terre&#8239;: c + 30 km s<sup>-1</sup> = c&#8239;! Cette équation, mathémtiquement fausse mais significative, met en défaut l’addition classique.
+
+### L’électromagnétisme
+
+<span id="électrom"></span>
+
+L’électromagnétisme est défini par un jeu de quatre équations (équations de Maxwell) qui permettent de décrire tous les phénomènes concernant l’électricité et le magnétisme. Or un petit calcul à partir de ces équations indique la formation d’ondes électromagnétiques, dont la vitesse de propagation est donnée par&#8239;:
+
+$$
+c = \frac{1}{\sqrt{\varepsilon_0\,\mu_0}}
+$$
+
+Les deux termes ε<sub>0</sub> et μ<sub>0</sub> sont les deux constantes fondamentales de l’électricité et du magnétisme. Par conséquent, la vitesse des ondes électromagnétiques qui en découle est aussi une constante. Le calcul montre qu’elle est égale à la vitesse de la lumière. Il a été prouvé par ailleurs que la lumière est bien cette onde électromagnétique-là. Donc la vitesse de la lumière, déduite de l’électromagnétisme, est bien une constante.
+
+Sans considérer les ondes, le simple examen de la quatrième de ces équations, l’équation de Maxwell-Ampère, suffit pour prouver que la vitesse de la lumière est finie. En effet, elle s’écrit&#8239;:
+
+$$
+\overrightarrow{\mathrm{rot}}\,\vec{B} = \mu_0\,\vec{\jmath} + \frac{1}{c^2}\,\frac{\partial \vec{E}}{\partial t}
+$$
+
+Si c est infini, le terme dE / dt a son coefficient nul. Il disparaît donc, ce que contredit l’expérience. Et dans ce cas, les équations de Maxwell seraient invariantes dans la transformation de Galilée.
+
+Tout ceci fait un ensemble de problèmes qui affectent la théorie, et qui appellent à définir une sur-théorie, englobant celle-ci et résolvant ces problèmes. Ce sera la Relativité Restreinte.
+
+### Observateurs galiléens
+
+<span id="Obsergalil"></span>
+
+Ce qui a été dit à propos de la Relativité Galiléenne n’a pas à être remis en cause&#8239;: l’équivalence des référentiels galiléens est conservée.
+
+### Synthèse
+
+<span id="Synthèse"></span>
+
+Pour synthétiser cette introduction, nous pouvons noter que&#8239;:
+
+<Encadre type="plus">
+- il n’existe pas de référentiel absolu&#8239;;
+- les observateurs galiléens sont équivalents entre eux&#8239;;
+- la vitesse de la lumière est la même dans tous les référentiels.
+</Encadre>
+
+### But de la Relativité Restreinte
+
+<span id="ButRelRes"></span>
+
+Regardons le résultat essentiel de la Relativité Galiléenne à la lumière (c’est le cas de le dire) de l’invariance de c. Reprenons pour cela le simple problème du train, mais en remplaçant le voyageur par un rayon lumineux issu d’une lampe fixée au wagon, et dirigée vers l’avant. Lorsque cette lampe est allumée, à quelle vitesse l’observateur situé sur le quai voit-il se déplacer le rayon lumineux&#8239;?
+
+La réponse est simple. On applique la loi d’addition des vitesses v<sub>q</sub> = v<sub>Lt</sub> + V<sub>t</sub>, où v<sub>Lt</sub> est la vitesse de la lumière dans le référentiel du train, V<sub>t</sub> est la vitesse du train par rapport au quai, et v<sub>q</sub> la vitesse du rayon lumineux par rapport au quai. Dans l’exposé du problème nous avions V<sub>t</sub> = 100 km h<sup>-1</sup>&#8239;; v<sub>Lt</sub> = c, donc&#8239;:
+
+v<sub>q</sub> = c + 100 km h<sup>-1</sup>
+
+Inutile de faire le calcul, il est évident que le résultat est strictement supérieur à c. La conséquence de l’addition des vitesses est que le rayon lumineux se déplace à une vitesse supérieure à c par rapport au quai.
+
+Nous venons de voir que ce résultat est en contradiction flagrante avec l’expérience. Et c’est toujours l’expérience qui a raison contre la théorie&#8239;! Par conséquent, la loi galiléenne d’addition des vitesses est fausse.
+
+La Mécanique Classique ne peut donc s’étendre hors de son domaine des petites vitesses, puisque la vitesse de la lumière est la même dans tous les référentiels (ce qui implique que l’addition des vitesses n’est pas réelle). Voilà les idées de base à partir desquelles la Relativité a été bâtie. Remarquez qu’elles sont particulièrement solides.
+
+<Encadre type="plus">
+Le but de la Relativité Restreinte est de décrire les lois de la physique,<br />déterminées par des observateurs galiléens,<br />même à grande vitesse.
+</Encadre>
+
+De nombreux physiciens ont cherché à résoudre le problème. Abandonner l’addition des vitesses signifie la remplacer par une autre formule qui donnerait les mêmes résultats à petite vitesse, mais qui limiterait toujours à la vitesse de la lumière. La recherche de cette formule est un problème mathématique, qui a de nombreuses solutions. Il a été résolu par Poincaré et Lorentz, mais prenons les choses par le début.
+
+## Relativité du temps
+
+<span id="Relattemps"></span>
+
+### Notation
+
+<span id="Notation"></span>
+
+Dans ce qui suit, on notera les coordonnées dans le référentiel mobile avec des primes&#8239;: x′, y′, z′, t′, alors que les coordonnées dans le référentiel fixe n’en auront pas. Cette convention permet de distinguer immédiatement dans quel référentiel une variable se place.
+
+### Automobile de Poincaré
+
+<span id="AutomPoinc"></span>
+
+Si nous partons, comme Poincaré et Einstein, de l’invariance de la vitesse de la lumière dans tous les référentiels, on peut comprendre que le temps ne puisse être absolu&#8239;!
+
+Prenons une source lumineuse et un miroir, ce dernier bien en face de la lampe. Plaçons-les verticalement dans une voiture à l’arrêt (figure 1.1).
+
+![](../../../assets/relativite-restreinte/voiture1.gif)
+
+*Figure 1.1&#8239;: Le rayon dans le référentiel de la voiture*
+
+Un rayon lumineux issu de la lampe va se réfléchir sur le miroir, et revenir à la lampe. Si d est la distance entre la lampe et le miroir, le rayon lumineux (en rouge) a parcouru la distance 2 d, à la vitesse c évidemment, donc dans le temps t = 2 d / c.
+
+Vu du bord de la route (figure 1.2), associé au référentiel R′, dans lequel la voiture est en mouvement à la vitesse V, le signal lumineux est émis lorsque la voiture est en x′<sub>1</sub>, et reçu par la lampe, après réflexion sur le miroir, lorsque la voiture est en x′<sub>2</sub>.
+
+![](../../../assets/relativite-restreinte/voiture2.gif)
+
+*Figure 1.2&#8239;: Le rayon vu du bord de la route*
+
+Lorsque le signal atteint le miroir, la voiture est au milieu de ce parcours. Le trajet du signal (en rouge), vu de la route, est donc plus long que vu de la voiture. Or il est parcouru à la même vitesse c, puisque la lumière se déplace à cette vitesse-là dans tous les référentiels. Donc, puisque le trajet est plus long, et parcouru à la même vitesse, le temps de parcours **doit** être plus long. Le temps mesuré depuis le bord de la route est par conséquent supérieur au temps propre, mesuré dans la voiture.
+
+<Encadre type="plus">
+La mesure du temps dépend donc de la vitesse du référentiel en mouvement. Le temps n’est plus absolu comme le supposait la Mécanique Classique (la Relativité Galiléenne).
+
+Chaque observateur possède son *temps propre*, celui du référentiel dans lequel il est au repos.
+</Encadre>
+
+Précisons le lien&#8239;: on a constaté expérimentalement que la vitesse de la lumière était la même dans tous les référentiels galiléens. Ceci **implique** que le temps mesuré par différents observateurs est différent.
+
+### Dilatation du temps
+
+<span id="Dilattemps"></span>
+
+Schématisons les deux référentiels de la voiture&#8239;:
+
+![](../../../assets/relativite-restreinte/triangleVoiture.gif)
+
+Le dessin de gauche montre le référentiel de la voiture. Il représente le seul rayon qui va de la source au miroir (moitié du trajet total). Le dessin de droite illustre la même situation vue de la route. Le rayon lumineux est diagonal, son trajet est de longueur h, la voiture s’est déplacée de la longueur l, et le miroir est toujours éloigné de d de la source.
+
+Dans le tableau ci-dessous, Δ représente une différence. **Δt est la différence entre deux temps, donc une durée.**
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>R′ référentiel de la voiture</th><th>R référentiel de la route</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Δt′</strong> = temps pour parcourir <strong>d</strong> de la source au miroir,<br />à la vitesse c</td><td><strong>Δt</strong> temps pour parcourir <strong>h</strong> de la source au miroir,<br />à la vitesse c</td></tr>
+<tr><td>Δt′ = t′<sub>2</sub> - t′<sub>1</sub> = heure de réception - heure d’émission dans R′</td><td>Δt = t<sub>2</sub> - t<sub>1</sub> = heure de réception - heure d’émission dans R</td></tr>
+<tr><td>d = c Δt′</td><td>h = c Δt</td></tr>
+<tr><td></td><td>l&#8239;: distance parcoure par la voiture pendant le temps Δt,<br />à la vitesse v</td></tr>
+<tr><td></td><td>l = v Δt</td></tr>
+<tr><td></td><td>triangle SPM est rectangle, Pythagore&#8239;: h<sup>2</sup> = l<sup>2</sup> + d<sup>2</sup></td></tr>
+</tbody>
+</table>
+</div>
+
+Reportons dans la dernière égalité les valeurs de h, l et d trouvées plus haut&#8239;: (c Δt)<sup>2</sup> = (v Δt)<sup>2</sup> + (c Δt′)<sup>2</sup> c’est une relation entre Δt et Δt′.
+
+c<sup>2</sup> Δt<sup>2</sup> = v<sup>2</sup> Δt<sup>2</sup> + c<sup>2</sup> Δt′<sup>2</sup>⇒c<sup>2</sup> Δt<sup>2</sup> - v<sup>2</sup> Δt<sup>2</sup> = c<sup>2</sup> Δt′<sup>2</sup>
+
+⇒(c<sup>2</sup> - v<sup>2</sup>) Δt<sup>2</sup> = c<sup>2</sup> Δt′<sup>2</sup>⇒Δt<sup>2</sup> = c<sup>2</sup> Δt′<sup>2</sup> / (c<sup>2</sup> - v<sup>2</sup>)
+
+et enfin, divisant par c<sup>2</sup> à droite&#8239;: Δt<sup>2</sup> = Δt′<sup>2</sup> / (1 - v<sup>2</sup> / c<sup>2</sup>)
+
+$$
+\Delta t = \frac{\Delta t'}{\sqrt{1 - \dfrac{v^2}{c^2}}}
+$$
+
+Cette mesure de la dilatation du temps, que nous venons d’obtenir facilement sur un exemple, est un cas particulier de la transformation générale que nous verrons plus loin. Mais cette dernière se détermine sur d’autres principes. On pose&#8239;:
+
+$$
+\gamma(V) = \frac{1}{\sqrt{1 - \dfrac{v^2}{c^2}}}
+$$
+
+et donc&#8239;:
+
+<Encadre type="plus">
+Δt = γ(v) Δt′
+</Encadre>
+
+**Remarque 1**
+
+> Vous pouvez constater que la mesure du temps dépend du trajet parcouru par la voiture, donc de la position de la voiture&#8239;! Par conséquent, espace et temps sont mélangés… Le temps t′ mesuré depuis le bord de la route, dépend à la fois du temps t mesuré dans la voiture, et de la distance d entre la source et le miroir&#8239;: t′ = F(d,t).
+
+**Remarque 2**
+
+> Ce phénomène a été considérablement amplifié sur le schéma. En effet, si la distance d vaut 1,5 m, la lumière mettra pour parcourir les 3 m de l’aller-retour, un temps propre t = 3 m / 300.000 km s<sup>-1</sup> = 10<sup>-8</sup> s, soit 10 milliardièmes de seconde. Pendant ce temps, la voiture, roulant à 100 km h<sup>-1</sup>, aura parcouru l’énorme distance de… 0,28 millièmes de millimètre&#8239;! Autant dire que les 3 dessins de la voiture, à droite, devraient être superposés sans possibilité de les distinguer. C’est pourquoi, avec de petites vitesses, il est absolument impossible de ressentir les effets de la Relativité. Ceci explique qu’on ne l’ait pas découverte plus tôt.
+>
+> Rêvons un instant que la voiture puisse se déplacer à la vitesse de la lumière (attention aux radars…). Pendant que le rayon lumineux atteint le miroir, la voiture aura parcouru 1,5 m (la même distance, puisqu’elle va à la même vitesse). Il en est de même pour le rayon réfléchi. Au total la voiture aura avancé de 3 m pendant l’aller-retour du rayon. Donc, l’angle des rayons rouges est au maximum droit contre le miroir&#8239;; dans tous les cas réels (V &lt; c), il est aigu. Sur le dessin, pour la lisibilité, il a été représenté obtus…
+
+**Remarque 3**
+
+> A partir de cette expérience, on peut obtenir très facilement la relation entre les deux référentiels (transformation de Lorentz-Poincaré).
+
+<Encadre type="plus">
+La relativité du temps est un phénomène de perspective&#8239;:
+
+le temps dépend du point de vue sous lequel on le mesure.
+</Encadre>
+
+### Autre explication
+
+<span id="Autreexpli"></span>
+
+Une fusée s’éloigne à une vitesse proche de la vitesse de la lumière. A chaque seconde de son horloge, elle envoi un signal vers la Terre. Pour mesurer le temps qui s’écoule dans la fusée depuis la Terre, on utilise ces signaux. Mais il est évident qu’entre deux signaux successifs, la fusée à parcouru une distance non négligeable, et que le signal aura d’autant plus de trajet à parcourir pour parvenir sur Terre. Mais pour tenter un calcul direct, il faudrait bien prendre garde à ne pas mélanger les référentiels, ce qui n’est pas si simple… Conservons donc cette image comme une indication qualitative, et non quantitative.
+
+Evidemment, si la Terre envoi des signaux vers la fusée, le même allongement de la distance est réalisé, et donc le mouvement est vu ralenti pareillement. Cet allongement du temps observé est symétrique.
+
+### Horloges
+
+<span id="Horloges"></span>
+
+Reprenons la voiture dans son référentiel, et imaginons que, lorsque le rayon revient à l’émetteur, il déclenche ainsi un second éclair. L’arrivée du second en déclenchera un troisième, et ainsi de suite. Les événements « arrivée d’un éclair » peuvent être considérés comme des tops d’horloge&#8239;: notre système lumineux *est* une horloge. Dans la voiture, nous pouvons parfaitement l’utiliser pour mesurer le temps.
+
+Sur le bord de la route, nous pouvons installer une horloge identique&#8239;: les deux horloges fonctionnent pareillement, chacune dans son référentiel. Etant identiques, elles ont le même temps propre. Mais vu du bord de la route, le trajet aller-retour effectué par le rayon lumineux de l’horloge embarquée fait un chemin plus long que celui fait dans l’horloge à terre. Par conséquent, le temps mesuré, du bord de la route, sur l’horloge embarquée, est plus long que celui mesuré sur l’horloge fixe. C’est-à-dire que les passagers de la voiture (et la voiture elle-même) vieillissent moins vite&#8239;!
+
+## L’espace-temps
+
+<span id="espactemps"></span>
+
+Puisque la mesure du temps est relative à la position de l’observateur, elle dépend, nous l’avons vu, à la fois des coordonnées d’espace et de temps de l’autre référentiel. Ces quatre coordonnées sont donc indissociables, et constituent *l’espace-temps*. Ce dernier est un espace mathématique, qui possède des propriétés très semblables à notre espace habituel à 3 dimensions, mais il en a 4. On peut y définir une longueur, un volume… Ce sont simplement des fonctions mathématiques ayant les mêmes propriétés que leurs correspondantes dans l’espace à trois dimensions.
+
+### Défaut de la Relativité Galiléenne
+
+<span id="DéfRelGal"></span>
+
+Nous avons vu plus haut que l’addition des vitesses de la Relativité Galiléenne ne s’applique pas lorque les vitesses (une d’entre elles au moins) sont proches de la vitesse de la lumière. Comment résoudre ce problème, qui s’est posé au début du XX<sup>e</sup> siècle&#8239;? Soit la notion de vitesse de la lumière indépendante du référentiel était fausse, soit c’était la loi d’addition des vitesses. Toutes les expériences qui ont été faites ayant conclu à l’invariance de la vitesse de la lumière, il ne restait plus qu’à admettre que la formule d’addition des vitesses ne pouvait s’appliquer lorsque les vitesses sont proches de celle de la lumière. Bien sûr, la physique classique ne pouvait être remise en cause dans le domaine de vitesses (très petites devant la vitesse de la lumière) où elle avait été définie. Il fallait donc trouver une nouvelle loi de composition des vitesses, qui corresponde avec la loi d’addition classique pour les vitesses faibles, mais qui ne dépasse jamais la vitesse de la lumière.
+
+Puisque l’addition des vitesses découle de la transformation de Galilée, celle-ci n’est plus valable. Il faut lui substituer une forme plus complexe. C’est par là que la recherche a été faite.
+
+**Terminologie**&#8239;: On parle de *phénomène relativiste* lorsque les vitesses mises en jeu sont comparables avec celles de la lumière&#8239;; dans le cas contraire, il est dit *non relativiste*. Le domaine non relativiste est donc celui de la Mécanique Classique. L’écart entre les résultats classiques et relativistes y est insignifiant.
+
+<Encadre type="plus">
+**Remarque importante** La discussion précédente est fondée sur l’invariance de la vitesse de la lumière, qui est un phénomène électromagnétique. Basée là-dessus, la Relativité Restreinte a abouti à une formalisation de l’espace-temps qui étend cette vitesse limite à toutes les interactions (gravitationnelle, faible, forte). Comment les propriétés de la lumière peuvent-elles s’étendre aux autres interactions&#8239;? En fait, **la Relativité Restreinte décrit une propriété de l’espace-temps, non de la lumière**.
+
+Ce postulat d’invariance de la vitesse de la lumière n’est donc pas nécessaire pour construire la Relativité Restreinte, et la transformation de Lorentz-Poincaré peut se démontrer en dehors de lui. Au contraire, l’invariance de la vitesse de la lumière apparaîtra comme une conséquence de cette transformation, conséquence qui s’applique à toutes les interactions, éliminant ainsi le problème.
+</Encadre>
+
+Jean-Marc Lévy-Leblond a donné une démonstration qui produit la transformation de Lorentz-Poincaré en utilisant l’homogénéité et l’isotropie de l’espace-temps, ainsi que l’équivalence des référentiels galiléens. Cette démonstration met en évidence une vitesse limite, sans en donner la valeur. Cette vitesse limite peut être assimilée à la vitesse de la lumière, mais pourrait aussi lui être supérieure. En fait, une particule ne peut atteindre cette vitesse limite que si sa masse est rigoureusement nulle. Ceci sera expliqué plus loin. La masse du photon est réputée nulle&#8239;; si ceci est exact (et non approché) alors la vitesse limite est bien c. Mais toute la théorie resterait valable, même s’il y avait une différence minime entre la vitesse limite et c. Et Louis de Broglie a toujours soutenu que le photon possède une masse, extrêmement petite, mais non nulle. Si c’était le cas, sa vitesse c serait très légèrement inférieure à la vitesse limite.
+
+La vitesse limite devenant ainsi une propriété de l’espace-temps, il est naturel que tout ce qui se passe dans l’espace-temps en soit affecté, et par conséquent que toutes les interactions subissent la même limitation.
+
+### Transformation de Lorentz-Poincaré
+
+<span id="TraLorPoi"></span>
+
+La transformation obtenue est la suivante&#8239;:
+
+$$
+x' = \gamma(V)\,(x - V t) \qquad t' = \gamma(V)\left(t - \frac{V x}{c^2}\right) \qquad \text{avec : } \gamma(V) = \frac{1}{\sqrt{1 - \dfrac{V^2}{c^2}}}
+$$
+
+On reconnait le facteur γ qu’on avait trouvé dans le cas particulier de l’automobile de Poincaré.
+
+**Remarque 1**&#8239;: si c → ∞, v<sup>2</sup> / c<sup>2</sup> → 0, et donc γ(V) = 1, et V x / c<sup>2</sup> → 0. D’où x′ → x - V t, et t′ → t (transformation de Galilée). La transformation de Galilée est donc compatible avec celle de Lorentz-Poincaré, lorsque la vitesse limite est infinie (ce qui revient à dire qu’il n’y a pas de vitesse limite, ce qui est le paradigme de la Mécanique Classique). La vitesse de la lumière c étant très élevée (300.000 km s<sup>-1</sup>), il est impossible de distinguer entre les deux transformations, tant qu’on ne fait que des expériences à faible vitesse.
+
+**Remarque 2**&#8239;: la transformation de Lorentz-Poincaré donnée ci-dessus est simplifiée (on la dit parfois *spéciale*), en ce sens que l’on n’a considéré qu’un seul axe d’espace pour le référentiel, cet axe étant parallèle à la vitesse du référentiel. La transformation de Lorentz-Poincaré complète comprend les axes y et z, qui sont inchangés par le mouvement. Donc y′ = y et z′ = z. Enfin, si on considère le référentiel dans une orientation quelconque par rapport à la vitesse, il suffira de faire une rotation pour obtenir les formules à appliquer. L’effet relativiste s’applique ***dans la direction de la vitesse**, il est nul dans les directions perpendiculaires*. Si le référentiel n’est pas aligné avec la vitesse, l’effet se réparti éventuellement sur les trois axes, par projection.
+
+**Remarque 3**&#8239;: La construction actuelle de cette transformation s’appuie sur l’homogénéité de l’espace-temps, et sur l’équivalence des observateurs galiléens. Cette dernière implique, mathématiquement, que les transformations constituent un groupe (ensemble muni d’une loi de composition interne associative, possédant un élément neutre et un opposé). Toute transformation doit posséder une inverse (le point de vue de l’autre référentiel), et il doit exister une transformation identique *(i.e.* qui ne change rien), c’est la transformation à vitesse nulle. Ces deux propriétés mathématiques permettent de déterminer une transformation qui contient une constante dont la dimension est une vitesse. Appellons Χ cette vitesse&#8239;; la transformation trouvée est la transformation de Lorentz-Poincaré dans laquelle c est remplacé par Χ. Cette constante, déterminée par les propriétés de l’espace-temps, totalement en dehors de la vitesse de la lumière, apparaît en jouer le rôle. On peut les assimiler, si le photon a bien une masse strictement nulle. Sinon, la vitesse de la lumière serait très légèrement inférieure à cette constante. Le fait que ce soit une constante de structure de l’espace-temps explique clairement que toutes les interactions en soient affectées. C’est bien plus satisfaisant que de croire que les autres interactions se plient aux propriétés de la lumière (pourquoi pas la réciproque&#8239;?).
+
+**Importance de l’effet**&#8239;: Prenons par exemple une fusée se déplaçant à 8 km s<sup>-1</sup> (vitesse de satellisation autour de la Terre). Entre le référentiel R lié à la Terre, et le référentiel R′ lié à la fusée, la transformation de Lorentz-Poincaré donne&#8239;:
+
+$$
+\gamma(8) = \frac{1}{\sqrt{1 - \dfrac{8^2}{300\,000^2}}} = \frac{1}{\sqrt{1 - 0{,}000\,026\,66^2}} = 1{,}000\,000\,000\,355\,555
+$$
+
+γ(V) = 1 à 3 10<sup>-10</sup> près, soit 3 dix-milliardièmes&#8239;! Ceci est totalement non significatif. Même pour la vitesse d’une fusée, il n’est pas possible de distinguer entre les deux formules. Pour une vitesse de 30.000 km s<sup>-1</sup>, soit c / 10, l’écart n’est encore que de 5 millièmes… Pour envoyer une fusée sur Mars, la Mécanique Classique est totalement justifiée. *A posteriori*, on justifie également la Mécanique Céleste basée sur la loi de Newton. Cependant, cette loi de Newton sera prise en défaut lorsqu’on considérera des corps très denses, étoile à neutrons ou trou noir. Mais ceci est une autre histoire, qui concerne la Relativité Générale.
+
+**Linéarité**&#8239;: Les transformations de Lorentz-Poincaré sont linéaires par rapport aux longueurs et au temps. En effet, les coefficients γ(V), V et c sont indépendants de x et t, ce sont des constantes. Et donc, la transformation est de la forme&#8239;:
+
+$$
+x' = \alpha x + \beta t, \qquad t' = \delta t + \epsilon x
+$$
+
+Ceci a une conséquence importante&#8239;: la mesure d’une longueur est de la même forme que celle d’une position. En effet, une longueur est la différence de deux positions&#8239;: l = x<sub>2</sub> - x<sub>1</sub> = Δ x. En écrivant la transformation de Lorentz-Poincaré pour chacun des deux points x<sub>1</sub> et x<sub>2</sub>, et en retranchant, on trouve&#8239;:
+
+$$
+\begin{gathered} \Delta x' = x'_2 - x'_1 = \gamma(V)(x_2 - V t_2) - \gamma(V)(x_1 - V t_1) = \gamma(V)\left[(x_2 - x_1) - V (t_2 - t_1)\right] \\ \Delta x' = \gamma(V)\,(\Delta x - V \Delta t) \end{gathered}
+$$
+
+C’est-à-dire que, grâce à la linéarité, on peut remplacer dans la transformation de Lorentz-Poincaré, une position par une longueur, et un instant par une durée.
+
+### Vie du muon
+
+<span id="Viemuon"></span>
+
+Le muon est un électron lourd (il a la même charge électrique, mais une masse 207 fois plus élevée). Etant plus lourd, le muon est instable, et se désintègre spontanément en un électron et deux neutrinos (conservation de la charge électrique et de la charge leptonique). Sa durée de vie, dans son référentiel, c’est-à-dire au repos, est de Δt′ = 2,2 µs. Les muons se déplacent à une vitesse très proche de celle de la lumière, V = 0,995 c. Donc, la distance qu’ils peuvent parcourir avant de se désintégrer, dans leur référentiel, est de Δx′ = c Δt′ = 300.000 km s<sup>-1</sup> × 2,2 µs = 0,66 km = 660 m. Or les muons sont produits en abondance dans la haute atmosphère, par le rayonnement cosmique. Ces muons se déplacent vers le sol, et ne devraient parcourir que quelques 660 m en moyenne. Par conséquent, ils devraient être pratiquement inobservables au sol. Ce que contredit l’expérience&#8239;!
+
+Mais si on raisonne maintenant dans **notre** référentiel, lié au sol, on doit considérer le passage du référentiel lié à la particule, à celui lié au sol. L’un se déplace par rapport à l’autre à la vitesse V = 0,995 c, et le muon est immobile dans son référentiel. Le temps est multiplié par&#8239;:
+
+$$
+\gamma(V) = \frac{1}{\sqrt{1 - \dfrac{V^2}{c^2}}} \Rightarrow \gamma(0{,}995\,c) = \frac{1}{\sqrt{1 - \dfrac{(0{,}995\,c)^2}{c^2}}} \approx 10
+$$
+
+donc Δt = 10 Δt′, et puisque la vitesse est la même dans les deux référentiels, Δx = 10 Δx′ = 10 × 660 m = 6,6 km. Ceci en moyenne. C’est une valeur qui explique tout à fait la présence de muons d’origine cosmique à basse altitude. La transformation de Lorentz-Poincaré, clé de voûte de la Relativité Restreinte, permet donc de comprendre ce phénomène. Mais en retour, cette observation valide la théorie.
+
+## Où l’on retrouve le Théorème de Pythagore
+
+<span id="onretThé"></span>
+
+Tout le monde connait ce fameux théorème, qui donne la longueur de l’hypoténuse d’un triangle rectangle&#8239;:
+
+![](../../../assets/relativite-restreinte/triangle.gif)
+
+Le théorème de Pythagore permet de calculer l’hypoténuse h, à l’aide des côtés de l’angle droit x et y&#8239;: h<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>.
+
+Dans un référentiel à deux dimensions, on peut ainsi mesurer un segment quelconque AC&#8239;:
+
+![](../../../assets/relativite-restreinte/segment.gif)
+
+Les côtés sont maintenant notés dx = x<sub>1</sub> - x<sub>0</sub>, et dy = y<sub>1</sub> - y<sub>0</sub>. Par conséquent, l’application du théorème donne&#8239;: dh<sup>2</sup> = dx<sup>2</sup> + dy<sup>2</sup>.
+
+Pourquoi avoir nommé les côtés avec un *d*&#8239;? **La notation utilisant *d* signifie *différentielle*, et représente une longueur infiniment petite (c’est la différence de deux positions infiniment voisines)**. Ceci parce que, sur une très petite longueur, on peut confondre un arc de courbe avec un petit segment de droite. Une courbe est ainsi décomposée en une succession de minuscules segments, c’est-à-dire par une ligne brisée qui lui ressemble énormément (et qui lui ressemble d’autant plus que le découpage est plus fin). Tout le calcul différentiel est basé sur ce principe, et la Relativité est une grande consommatrice de ce genre de calcul, parce qu’elle ne fixe pas les données dans l’absolu, mais relativement les unes aux autres.
+
+Enfin, ce théorème se généralise immédiatement à trois dimensions (notre espace physique)&#8239;: dh<sup>2</sup> = dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup>.
+
+dh est la diagonale du parallélépipède de côtés dx, dy et dz, analogue de l’hypothénuse du triangle de Pythagore.
+
+Considérons maintenant un photon, qui se déplace évidemment à la vitesse de la lumière. Comme on considère un déplacement infinitésimal, il se passe dans un temps lui aussi infinitésimal, que l’on note donc dt. Pendant ce temps dt, le photon parcours la distance dh = c dt. Donc&#8239;: dh<sup>2</sup> = dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup> = c<sup>2</sup> dt<sup>2</sup>.
+
+Faisant passer la somme centrale à droite du signe = on obtient une quantité nulle&#8239;: c<sup>2</sup> dt<sup>2</sup> - dx<sup>2</sup> - dy<sup>2</sup> - dz<sup>2</sup> = 0.
+
+Cette équation est fondamentale, car elle représente le comportement d’un photon dans l’espace-temps (puisqu’elle le décrit en fonction des coordonnées d’espace et de temps). Peut-on la généraliser pour une particule non relativiste (à faible vitesse)&#8239;? Pendant le temps dt, la lumière parcourt toujours la longueur c dt, et la particule ne parcours qu’une longueur bien moindre, dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup>. Par conséquent, c<sup>2</sup> dt<sup>2</sup> &gt; dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup> ⇒ c<sup>2</sup> dt<sup>2</sup> - dx<sup>2</sup> - dy<sup>2</sup> - dz<sup>2</sup> &gt; 0.
+
+On vient donc de trouver un terme qui représente le cheminement d’une particule, relativiste ou non, dans l’espace-temps. Si la particule se déplace à la vitesse de la lumière (particule de masse nulle), ce terme est nul&#8239;; sinon, il est positif. On le note ds<sup>2</sup>, et on l’appelle *intervalle d’univers*. Il est donc défini par&#8239;: ds<sup>2</sup> = c<sup>2</sup> dt<sup>2</sup> - dx<sup>2</sup> - dy<sup>2</sup> - dz<sup>2</sup>.
+
+Remarquez que les signes des termes de temps et d’espace sont opposés. Certains auteurs définissent le ds<sup>2</sup> en prenant la convention de signe opposée (le terme c<sup>2</sup> dt<sup>2</sup> négatif, les autres positifs, mais les termes dépendant de l’espace sont toujours de signe opposé au terme dépendant du temps).
+
+Remarquez aussi que le premier terme c<sup>2</sup> dt<sup>2</sup> est le carré du produit c dt d’une vitesse par un temps. Une vitesse étant le rapport d’une distance sur un temps, c dt est une longueur. Donc le ds<sup>2</sup> s’exprime en unités de longueur au carré.
+
+Cette expression définit la *Métrique de Minkowski*&#8239;:
+
+<Encadre type="plus">
+**ds<sup>2</sup> = c<sup>2</sup> dt<sup>2</sup> - dx<sup>2</sup> - dy<sup>2</sup> - dz<sup>2</sup>**
+</Encadre>
+
+Aucun signal ne peut se déplacer plus vite que la lumière. Donc, le ds<sup>2</sup> d’une particule ne peut être que positif ou nul.
+
+**Remarque**&#8239;: la dénomination *métrique* est ici employée à tort. Une véritable métrique est une forme quadratique définie positive, ce qui n’est pas le cas ici (à cause des signes -). On devrait parler de *pseudo-métrique*, ou de *forme Lorentzienne*.
+
+### Invariant relativiste
+
+<span id="Invarrelat"></span>
+
+Le ds<sup>2</sup> que nous venons de définir est un *invariant relativiste*, c’est-à-dire qu’il ne change pas de valeur si on passe d’un référentiel galiléen à un autre. Il est facile de le démontrer&#8239;: on calcule c<sup>2</sup> t′<sup>2</sup> - x′<sup>2</sup>, et on y remplace t′ et x′ par les valeurs données par la transformation de Lorentz-Poincaré. On montre ainsi que&#8239;: c<sup>2</sup> t′<sup>2</sup> - x′<sup>2</sup> = c<sup>2</sup> t<sup>2</sup> - x<sup>2</sup>.
+
+Cette invariance fait apparaître le ds<sup>2</sup> comme le carré d’une longueur&#8239;: lorsqu’on change de point de vue dans l’espace ordinaire à trois dimensions, la longueur d’une règle nous apparaît différente, mais pourtant elle ne l’est pas. Si on regarde la règle de face, on voit x = l, y = 0. Si on la tourne de 90°, on voit alors x = 0 et y = l. Mais la longueur
+
+$$
+\sqrt{x^2 + y^2}
+$$
+
+ne change pas&#8239;!
+
+Dans l’espace-temps, cette notion de longueur est plutôt celle de distance entre événements&#8239;: la transformation de Lorentz-Poincaré change à la fois la mesure d’espace et la mesure de temps, mais la longueur qu’on en déduit, la distance entre les événements, ne varie pas. La transformation de Lorentz-Poincaré permet de faire de la géométrie dans l’espace-temps.
+
+Remarquez aussi que la définition du ds<sup>2</sup> est semblable au théorème de Pythagore. Celui-ci nous donne la longueur de l’hypoténuse, et c’est bien une longueur que nous avons définie ici, puisqu’elle est invariante.
+
+Enfin, lorsqu’on fait tourner une règle dans notre espace à trois dimensions, elle ne change pas de longueur, mais nous la voyons en apparence de longueurs différentes. Dans l’espace-temps, on démontre aussi que la transformation de Lorentz-Poincaré est une rotation&#8239;!
+
+### Représentation
+
+<span id="Représen"></span>
+
+Pour bien comprendre la Relativité, il importe d’avoir une représentation intelligible de l’espace-temps. Il n’est pas question de nous tordre les méninges (qui le sont bien assez) pour arriver à conceptualiser un espace à 4 dimensions de manière simple, parce que notre expérience quotidienne se déroule dans un espace qui n’en a que trois. Alors, pour visualiser ce dont on parle, on aplatit le monde&#8239;! Cette méthode n’est d’ailleurs pas choquante, puisque c’est exactement ce que nous faisons lorsque nous prenons une photo&#8239;: on capture une image du monde à trois dimensions sur une pellicule qui n’en a que deux, et lorsqu’on regarde la photo, on imagine la troisième dismension. Et lorsqu’on regarde le ciel, c’est bien une image à deux dimensions de l’espace que nous avons&#8239;!
+
+Qu’est-ce-qu’un film&#8239;? Une succession d’images fixes qui, projetées très rapidement l’une après l’autre, nous donne l’illusion de la continuité et du mouvement. Nous allons faire un film (figure 1.3) pour représenter l’espace-temps, réduit à deux dimensions.
+
+![](../../../assets/relativite-restreinte/filmA.gif)
+
+*Figure 1.3&#8239;: Un petit film*
+
+Prenez la pellicule de votre film préféré.<br /><br />Découpez les images, et empilez-les, l’image la plus ancienne dessous, la plus récente dessus.
+
+Dans ces conditions, l’axe vertical représente le temps, chacune des images étant séparée de la précédente par un vingt-cinquième de seconde.<br /><br />Vous aurez une claire illustration de cette représentation&#8239;!<br /><br />Dans l’espace-temps, bien sûr, il y a continuité, alors qu’ici on a des trous entre deux images.<br /> <br />Il faudrait ajouter une infinité d’images entre les 1 et 2, et ceci est la limitation de cette analogie (à moins que le temps ne soit discret…).
+
+![](../../../assets/relativite-restreinte/filmB.gif)
+
+Effacez les images sur la pellicule, pour ne garder que les plans successifs, dans lesquels la scène se jouera. Voilà notre représentation de l’espace-temps. Tout phénomène physique peut donc s’y représenter par une sorte de film. Dans la réalité, l’espace physique étant de dimension 3, il faut par la pensée remplacer chaque plan par un volume. Mais c’est la seule difficulté, tout le reste étant inchangé.
+
+### Cônes de lumière
+
+<span id="Côneslumiè"></span>
+
+Pour expliquer les cônes de lumière graphiquement, nous allons prendre la représentation de l’espace-temps étudiée au paragraphe [Représentation](#Représen). L’espace sera représenté par un plan horizontal quelconque, et le temps par l’axe vertical. Ainsi, tout plan horizontal représente l’espace, au temps correspondant à la coordonnée verticale.
+
+![](../../../assets/relativite-restreinte/filmRonds.gif)
+
+*Figure 1.4&#8239;: des ronds dans l’eau*
+
+Filmons une pierre tombant dans la piscine (figure 1.4). Elle produit une onde qui se propage depuis le point de chute. Le film échantillonne les images toutes les 25 ms. C’est pourquoi il y a des trous entre deux images. Dans notre perception, c’est la persistance rétinienne qui les comble.
+
+En empilant les images, on obtient le dessin ci-contre
+
+L’axe vertical représente le temps, qui croît de bas en haut.
+
+Dans l’espace-temps, bien sûr, il y a continuité&#8239;: on ne peut ici représenter que quelques images avec des trous entre elles.
+
+Imaginez que vous filmez avec une caméra ultra-rapide. Au lieu de prendre pour sujet la pierre dans la piscine, filmez une ampoule qui émet un éclair. Sur la première image, seule l’ampoule brille. Sur la seconde, elle s’est déjà éteinte, mais l’onde émise se trouve maintenant sur un petit cercle dont le rayon est r = c dt, dt étant le temps qui sépare les deux images. Sur la troisième, le cercle s’est agrandi de la même quantité c dt (puisque le temps qui sépare deux images est le même).
+
+![](../../../assets/relativite-restreinte/cone1.gif)
+
+D’une image à l’autre, en montant, les cercles s’agrandissent donc régulièrement (vitesse de l’onde constante), et constituent un cône. Il ne nous reste qu’à expliciter un peu le dessin.
+
+Considérons un point quelconque du temps présent, où se tient l’observateur O (ici et aujourd’hui). Dessinons l’axe du temps vertical passant par ce point (tout axe parallèle serait équivalent, celui-ci est simplement le plus pratique). Les cercles de couleur représentent une partie de l’espace à un instant donné&#8239;: c’est l’ensemble des points dont la distance spatiale (habituelle) est inférieure à une certaine limite R(t), le rayon du cercle (on note R(t) parce que ce rayon dépend du temps).
+
+![](../../../assets/relativite-restreinte/cones2.gif)
+
+Supposons qu’une lampe soit allumée par l’observateur à t = 0 (ici et maintenant). Elle illumine l’espace dans toutes les directions. Les photons s’éloignent de l’observateur O horizontalement, puisqu’ils voyagent dans l’espace (restreint à deux dimensions). Mais le temps avance, donc les positions successives des rayons montent le long de l’axe du temps. Le cercle bleu représente donc la partie de l’espace qui sera baignée de lumière à t = 1, son rayon étant R(1) = c&#8239;; le vert à t = 2, de rayon R(2) = 2 c…
+
+De même, au-dessous de l’observateur, on peut envisager de faire tourner le film à l’envers&#8239;: descendre le long de l’axe du temps en-dessous de O consiste à remonter dans le passé. Puisque le temps va toujours vers le haut, on ne peut pas envoyer un signal vers le bas, mais on peut en recevoir&#8239;: le cercle jaune contient tous les points de l’espace qui sont visibles par l’observateur, s’ils ont émis un signal depuis t = -1, puisqu’ils sont à une distance au plus égale à celle que peut parcourir la lumière pendant ce temps. Le cercle rouge enfin contient les points visibles qui ont émis le signal depuis t = -2.
+
+La lumière se comporte exactement comme les ronds dans l’eau. C’est une onde qui se propage à une vitesse particulière. Si nous n’en sommes pas conscients, c’est que la vitesse de la lumière est vraiment trop grande pour nos sens. Pour inonder une pièce de 3 m lorsqu’on tourne l’interrupteur, il lui faut seulement 10<sup>-13</sup> s, soit un dix millième de milliardième de seconde…
+
+Qu’en est-il des points à l’extérieur du cône&#8239;? Pour un temps t donné (par exemple t = 1), les points qui ont eu le temps d’envoyer un signal depuis t = 0 sont dans le cercle de rayon ct. Ceux qui sont à l’extérieur de ce cercle (P par exemple) n’ont pas pu transmettre un signal depuis t = 0 (ils ont pu en envoyer, mais ceux-ci ne sont pas encore parvenus). Ils sont en-dehors de l’horizon… Mais si on attend t = 2, alors l’horizon s’est agrandi, et le point P s’y trouve maintenant inclus. Un signal qui aurait été émis de P à t = 0 parvient enfin à l’observateur.
+
+Tous les points sur le schéma qui sont à l’extérieur du cône sont causalement indépendants du point O. Aucun signal n’a pu être échangé entre eux et O. L’extérieur du cône représente les points de l’Univers non liés causalement à O. Ceci veut dire qu’un événement ne peut être la cause d’un autre que s’il a pu lui envoyer un signal pour le provoquer&#8239;!
+
+![](../../../assets/relativite-restreinte/cone2.gif)
+
+Lorsque l’Univers est devenu transparent (recombinaison), un signal de ce type est parti de tous les points de l’Univers, dans toutes les directions. Aujourd’hui, nous recevons ce signal depuis les points pas trop éloignés, qui constituent donc *l’Univers observable*. Supposons que le cercle rouge représente la recombinaison. A mesure que le temps passe, il s’éloigne de O le long de l’axe du temps (c’est O qui monte, entraînant son cône), et ce faisant, son diamètre augmente. Notre Univers observable croît donc au fil du temps.
+
+### Ligne d’univers
+
+<span id="Ligneunive"></span>
+
+Conisdérons deux événements A et B dans l’espace-temps. A est déterminé par une position (coordonnée horizontale) et par un temps (coordonnée verticale)&#8239;; B également. Toute ligne continue joignant A et B est une *ligne d’univers*. Nous allons préciser cela en considérant des exemples simples&#8239;:
+
+**Première ligne**&#8239;:
+
+Elle décrit un objet immobile dans l’espace. Les événements A et B sont donc à la même coordonnée horizontale (puisque l’objet qui s’y trouve ne bouge pas).
+
+Mais le temps passe, donc la coordonnée verticale monte. L’objet ne bougeant pas dans l’espace, tous les points entre A et B sont aussi à la même coordonnée horizontale. Pour aller de A à B, il suffit d’attendre…
+
+Par conséquent, la ligne d’univers de cet objet est une ligne droite verticale.
+
+Il s’agit d’une ligne d’univers particulière de *type temps* (ou de *genre temps*), parallèle à l’axe du temps.
+
+![](../../../assets/relativite-restreinte/ligneUnivers1.gif)
+
+**Deuxième ligne**&#8239;:
+
+Les événements A et B sont maintenant à des coordonnées horizontales différentes A<sub>x</sub> et B<sub>x</sub>, ce qui montre que l’objet se déplace.
+
+La ligne d’univers étant droite, le temps mis pour parcourir une distance infinitésimale d est le même partout. Donc la vitesse est constante.
+
+Par conséquent, un tel mobile se déplace de A<sub>x</sub> à B<sub>x</sub> à vitesse constante. Sa vitesse est inférieure à la vitesse de la lumière, puisque la pente de la trajectoire est inférieure à la pente d’un cône de lumière (qui représente justement la trajectoire d’un rayon lumineux).
+
+Cette ligne d’univers est également de genre temps.
+
+![](../../../assets/relativite-restreinte/ligneUnivers2.gif)
+
+**Troisième ligne**&#8239;:
+
+La pente de la ligne d’univers est plus forte que la pente du cône de lumière.
+
+Ceci montre que la vitesse du mobile est supérieure à la vitesse de la lumière.
+
+Aucun mobile connu ne se déplaçant à une telle vitesse, cette ligne d’univers n’a pas d’interprétation physique. On avait toutefois envisagé l’existence de particules qui se déplaceraient **toujours** à une vitesse supérieure à celle de la lumière. Elles étaient nommées *tachyons*. Pour elles, la surface du cône de lumière serait tout aussi infranchissable, mais elles vivraient à l’extérieur.
+
+On dit que cette ligne d’univers est de *genre espace*, car elle se trouve à l’extérieur du cône de lumière **issu** de A.
+
+![](../../../assets/relativite-restreinte/ligneUnivers3.gif)
+
+**Quatrième ligne**&#8239;:
+
+On considère une ligne d’univers plus complexe, formée de deux segments de doite. L’interprétation de chacun des segments est claire (voir plus haut).
+
+La première ligne, de A à B, correspond à un déplacement du mobile de A<sub>x</sub> à B<sub>x</sub>, à vitesse constante positive (le mobile s’éloigne de l’origine dans le sens des x croissants).
+
+La seconde ligne représente le déplacement du mobile de B vers A′, A′ ayant la même position dans l’espace que A. Donc, le mobile revient à son point de départ. La vitesse est évidemment différente de celle de la première ligne, puisque maintenant le mobile se déplace dans le sens des x décroissants.
+
+La ligne d’univers composée est celle de l’un des deux jumeaux de Langevin. Celle de son frère est la ligne de genre temps qui relie A et A′. Cette ligne d’univers est de genre temps.
+
+![](../../../assets/relativite-restreinte/ligneUnivers4.gif)
+
+Bien évidemment, on peut construire des lignes d’univers plus complexes&#8239;: nous n’avons considéré jusqu’ici que des déplacements à vitesse constante (avec un changement de vitesse brutal dans le dernier exemple). Si le mobile reste au repos, sa ligne d’univers est parallèle à l’axe des temps. S’il se déplace à vitesse constante, sa ligne est inclinée vers la droite si la vitesse est positive, vers la gauche sinon. La pente de la droite mesure la vitesse&#8239;: pente nulle, vitesse nulle. Pente égale à celle du cône de lumière, vitesse de la lumière.
+
+De ceci on déduit que, si un mobile accélère, la pente de sa ligne d’univers augmente&#8239;; s’il ralentit, elle diminue. On peut donc facilement interpréter une courbe quelconque.
+
+**Ligne quelconque**&#8239;:
+
+Sur ce nouveau schéma, on voit une ligne courbe, qui présente plusieurs variations.
+
+Partant de A<sub>x</sub> (événement A) , le mobile accélère (la pente de sa ligne d’univers augmente, tout en restant inférieure à la pente du cône). Arrivé à mi-chemin de B<sub>x</sub>, le mobile commence à ralentir (la pente diminue).
+
+Puis il arrive en B<sub>x</sub>, et s’arrête (ligne droite verticale). Il stationne en B<sub>x</sub> un certain temps (segment de droite vertical).
+
+Enfin, il repart vers A<sub>x</sub> en accélérant, puis à mi-chemin ralentit, et arrive enfin à son point de départ A<sub>x</sub>avec une vitesse nulle (courbe tangente à l’axe vertical bleu).
+
+C’est une ligne d’univers assez générale de genre temps.
+
+![](../../../assets/relativite-restreinte/ligneUnivers5.gif)
+
+Une ligne d’univers représente donc bien le mouvement d’un mobile, avec la limitation à une seule dimension, puisqu’il n’est pas possible de représenter à plat une ligne d’univers en trois dimensions.
+
+On va maintenant déduire une application très intéressante de cette représentation, et du formalisme qu’elle traduit.
+
+Le principe d’inertie de Galilée dit&#8239;: *en l’absence de forces, un corps est soit au repos, soit en mouvement rectiligne uniforme*.
+
+Si le corps est au repos, sa ligne d’univers est une droite verticale. S’il est en translation uniforme (vitesse constante), sa ligne d’univers est aussi une droite, mais inclinée par rapport à la verticale, d’autant plus que sa vitesse est plus grande.
+
+Si on raisonne dans l’autre sens , tout mobile dont la ligne d’univers est une droite,
+
+> se déplace en ligne droite dans l’espace,<br />**et** à vitesse constante,<br />donc est en translation (droite) uniforme (vitesse constante).
+
+Le principe d’inertie de Galilée se réécrit donc ainsi&#8239;:
+
+<Encadre type="plus">
+En l’absence de forces, un corps se déplace en ligne droite dans l’espace-temps.<br />Cette ligne est de genre temps.
+</Encadre>
+
+Il n’y a plus de référence à la vitesse constante, celle-ci est contenue dans la rectitude de la ligne d’univers, qui amalgame l’espace **et** le temps&#8239;!
+
+Cette reformulation n’a l’air de rien, mais elle est fondamentale&#8239;:
+
+<Encadre type="plus">
+Elle laisse entrevoir qu’on puisse considérer d’autres lignes d’univers, pas forcément droites.<br />Et généraliser le principe d’inertie à ces lignes-là…
+</Encadre>
+
+Une ligne d’univers non droite décrivant un mouvement accéléré (dernier schéma ci-dessus), l’idée de base de la Relatitvité Générale se trouve dans cette reformulation. Les lignes à considérer seront les géodésiques d’un espace-temps courbe.
+
+### Addition des vitesses
+
+<span id="Additvites"></span>
+
+La formule élémentaire d’addition des vitesses galiléenne ne peut être conservée, mais par quoi la remplacer&#8239;? La réponse est simple, il suffit de combiner les mouvements de trois référentiels (vu plus haut à propos du train)&#8239;: R, que nous considérons au repos, R′ qui se déplace par rapport à R à la vitesse v<sub>1</sub>, et R" qui se déplace par rapport à R′ à la vitesse v<sub>2</sub>. En écrivant les transformations de Lorentz-Poincaré, et en les combinant, on aboutit à une formule, qui doit être de même forme que la transformation vue plus haut. Le référentiel R" se déplace par rapport au référentiel R à une vitesse v, qui est donnée par l’expression&#8239;:
+
+$$
+v = \frac{v_1 + v_2}{1 + \dfrac{v_1 v_2}{c^2}}
+$$
+
+Là encore, si nous faisons tendre c vers +∞, nous voyons que le terme v<sub>1</sub> v<sub>2</sub> / c<sup>2</sup> tend vers 0. Il reste alors la loi d’addition de Galilée. La loi d’addition relativiste n’en est donc qu’une généralisation, valable quelle que soit la vitesse.
+
+Comme dans la théorie galiléenne, les deux vitesses considérées ici sont parallèles. Si ce n’est pas le cas, il faut effectuer les projections sur les trois axes.
+
+## Conséquences
+
+<span id="Conséque"></span>
+
+Tout d’abord, l’expression "tout est relatif", qui a eu une grande vogue, dénote une profonde incompréhension de la Relativité. Bien sûr, le temps absolu n’existe plus, non plus que la longueur absolue. Mais la vitesse de la lumière est un nouvel absolu&#8239;! Et il existe toujours un temps au repos, et une longueur au repos. Nous avons vu que, quand on est en quasi-repos (vitesse petite devant c), les changements sont insignifiants, l’effet de perspective est négligeable. Il ne reste donc que le domaine des très grandes vitesses qui nécessite l’usage des formules relativistes.
+
+### Non simultanéité
+
+<span id="Nonsimul"></span>
+
+La simultanéité de deux événements est une chose toute naturelle pour nous. Mais c’est une illusion…
+
+Considérons deux événements qui ont lieu simultanément dans leur référentiel au temps t<sub>1</sub> = t<sub>2</sub>, respectivement en x<sub>1</sub> et x<sub>2</sub> (x<sub>1</sub> ≠ x<sub>2</sub>). En effet, dans la transformation de Lorentz-Poincaré, le temps se transforme par&#8239;:
+
+$$
+t'_1 = \gamma(V)\left(t_1 - \frac{V x_1}{c^2}\right) \quad \text{et} \quad t'_2 = \gamma(V)\left(t_2 - \frac{V x_2}{c^2}\right)
+$$
+
+Le terme γ(V ) ne dépend que de la vitesse relative des référentiels&#8239;; il est donc de même valeur pour t′<sub>1</sub> et t′<sub>2</sub>. Les deux événements étant simultanés dans R, t<sub>1</sub> = t<sub>2</sub>. Pour savoir si les événements sont simultanés dans R′, calculons t′<sub>2</sub> - t′<sub>1</sub>. Puisque t<sub>1</sub> = t<sub>2</sub> les termes correspondant s’annulent&#8239;; mais il reste les termes V x<sub>1</sub> / c<sup>2</sup> et V x<sub>2</sub> / c<sup>2</sup>, qui sont différents puisque x<sub>1 </sub>≠ x<sub>2</sub>.
+
+Donc, dans R′, t′<sub>1 </sub>≠ t′<sub>2</sub>, et les deux événements ne sont pas simultanés. Et puisque la différence entre t<sub>1</sub> et t<sub>2</sub> dépend directement de x<sub>1</sub> et x<sub>2</sub>, on voit bien que c’est un effet de perspective.
+
+La simultanéité des événements est donc un phénomène relatif, qui dépend du référentiel dans lequel on observe.
+
+Là encore, si vous faites tendre c vers l’infini, vous constatez que les deux termes qui produisent la différence s’annulent. Les phénomènes sont perçus aux mêmes instants pour les deux observateurs. Dans notre expérience quotidienne, la vitesse de la lumière est bien trop grande pour que nous constations la relativité de la simultanéité, et nous avons bien l’impression que deux événements simultanés pour un observateur le sont aussi pour tous les autres.
+
+### Contraction des longueurs
+
+<span id="Contrlongu"></span>
+
+La *longueur propre* d’un objet est, par définition, la longueur mesurée dans le référentiel où il est au repos. Par opposition, on nomme *longueur impropre* la longueur mesurée dans un référentiel en mouvement par rapport à l’objet mesuré.
+
+**Propriété 1**&#8239;: γ(V ) est toujours plus grand que 1
+
+V prend toutes les valeurs possibles de -c à +c. Lorsque V = 0, c’est-à-dire au repos, γ(V ) = 1, et tout se passe comme en Mécanique Classique. Tant que V reste petite, γ(V ) reste proche de 1 (très proche même). Ce n’est que lorsque V atteint des vitesses de l’ordre de quelques dizaines de pourcent de la vitesse de la lumière que γ(V ) commence à augmenter significativement, et modifie les résultats de manière mesurable. En fin, lorsque V tend vers ±c, γ(V ) tend vers l’infini.
+
+**Propriété 2**&#8239;: γ(-V ) = γ(V )
+
+Ceci est évident, puisque la vitesse n’intervient dans l’expression de γ que par son carré, qui est toujours positif.
+
+**Propriété 3**&#8239;: Longueur impropre &lt; longueur propre
+
+Considérons une règle placée dans un référentiel R′ où elle est immobile, et alignée avec l’axe des x′. Sa longueur propre est l′, et les positions de ses extrémités sont x′<sub>1</sub> et x′<sub>2</sub>.
+
+![](../../../assets/relativite-restreinte/regle.gif)
+
+Dans le référentiel R′, la règle étant au repos, on peut mesurer les positions x′<sub>1</sub> et x′<sub>2</sub> à des instants t′<sub>1</sub> et t′<sub>2</sub> différents, puisque le résultat des mesures est indépendant du temps (la règle ne bouge pas). Par contre, si on se place dans le référentiel R, on voit la règle se déplacer. On peut y mesurer la position des extrémités de la règle, mais si on le fait à des instants différents, les mesures n’auront aucun sens, puisque la règle se sera déplacée entre les deux. Donc, il faut mesurer x<sub>1</sub> et x<sub>2</sub> au même instant t<sub>1</sub> = t<sub>2</sub>. Dans ce référentiel, la longueur mesurée de la règle est notée l.
+
+La longueur de la règle, dans tout référentiel, est égale à la différence entre les positions de ses deux extrémités. Dans R′, l′ = x′<sub>2</sub> - x′<sub>1</sub> = Δx′&#8239;; dans R, l = x<sub>2</sub> - x<sub>1</sub> = Δx. Ecrivons les transformations de Lorentz-Poincaré relatives aux longueurs&#8239;:
+
+$$
+\Delta x' = \gamma(V)\,(\Delta x - V \Delta t)
+$$
+
+Puisque t<sub>1</sub> = t<sub>2</sub>, Δt = 0. Donc il reste&#8239;: Δx′ = γ(V ) Δx. On en tire&#8239;:
+
+$$
+\Delta x = \frac{\Delta x'}{\gamma(V)}
+$$
+
+γ(V ) étant &gt; 1 (V &gt; 0), Δx est strictement plus petit que Δx′. C’est ce qu’on nomme *contraction des longueurs*.
+
+La diminution de longueur est symétrique&#8239;: R′ étant en mouvement par rapport à R, un observateur situé dans R′ voit une autre règle identique dans R raccourcie, dans la même proportion γ(V ). Ceci est parfaitement logique, si on se souvient que le repos n’existe pas. Dire que R′ se déplace à la vitesse V par rapport à R signifie simplement que la différence de vitesse des deux référentiels, par rapport à un troisième référentiel, est V. Vus de ce troisième référentiel, R et R′ peuvent parfaitement être tous deux en mouvement uniforme, donc jouer des rôles parfaitement symétriques. Donc, il serait invraisemblable de penser qu’ils puissent avoir un comportement différent.
+
+La loi de contraction des longueurs a été trouvée en 1889 par Georges Fitzgerald. Il l’a publiée, mais malheureusement la revue a été suspendue pour des raisons financières. Elle a été retrouvée en 1892 par Hendrik Lorentz, qui l’a publiée. Plus tard, Lorentz a eu connaissance du travail de Fitzgerald, et l’a associé à sa découverte&#8239;! La loi de contraction des longueurs porte donc le nom de *loi de Fitzgerald-Lorentz*. Un bel exemple (rare) de *fair-play* (mot **d’origine** anglaise).
+
+Notons que la vitesse est le rapport de la distance parcourue sur le temps de parcours, et que la vitesse de la lumière est invariable. Puisque nous avons vu plus haut une dilatation du temps, il est bien nécessaire, pour la compenser, d’observer une contraction des longueurs. Sans quoi la vitesse de la lumière serait variable…
+
+### Application
+
+<span id="masseRelat"></span>
+
+Soit une fusée se déplaçant à la vitesse v par rapport à la Terre. Comment un observateur terrestre voit-il le temps (1 seconde) et les longueurs (1 mètre, dans le sens du mouvement) à bord de la fusée&#8239;? (on prend c = 300.000 km s<sup>-1</sup>)
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>vitesse v</th><th>km s<sup>-1</sup></th><th>γ(v)</th><th>temps</th><th>longueur</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>1 s</td><td>1 m</td></tr>
+<tr><td>0,05 c</td><td>15.000</td><td>1,0012</td><td>1,0012 s</td><td>0,9988 m</td></tr>
+<tr><td>0,1 c</td><td>30.000</td><td>1,005</td><td>1,005 s</td><td>0,995 m</td></tr>
+<tr><td>0,2 c</td><td>60.000</td><td>1,02</td><td>1,02 s</td><td>0,980 m</td></tr>
+<tr><td>0,3 c</td><td>90.000</td><td>1,048</td><td>1,048 s</td><td>0,953 m</td></tr>
+<tr><td>0,4 c</td><td>120.000</td><td>1,091</td><td>1,091 s</td><td>0,916 m</td></tr>
+<tr><td>0,5 c</td><td>150.000</td><td>1,155</td><td>1,155 s</td><td>0,865 m</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>vitesse v</th><th>km s<sup>-1</sup></th><th>γ(v)</th><th>temps</th><th>longueur</th></tr>
+</thead>
+<tbody>
+<tr><td>0,6 c</td><td>180.000</td><td>1,25</td><td>1,25 s</td><td>0,8 m</td></tr>
+<tr><td>0,7 c</td><td>210.000</td><td>1,4</td><td>1,4 s</td><td>0,714 m</td></tr>
+<tr><td>0,8 c</td><td>240.000</td><td>1,666</td><td>1,666 s</td><td>0,600 m</td></tr>
+<tr><td>0,9 c</td><td>270.000</td><td>2,29</td><td>2,29 s</td><td>0,436 m</td></tr>
+<tr><td>0,95 c</td><td>285.000</td><td>3,202</td><td>3,202 s</td><td>0,312 m</td></tr>
+<tr><td>0,99 c</td><td>297.000</td><td>7,088</td><td>7,088 s</td><td>0,141 m</td></tr>
+<tr><td>0,999 c</td><td>299.700</td><td>22,37</td><td>22,37 s</td><td>0,045 m</td></tr>
+</tbody>
+</table>
+</div>
+
+On constate que pour les vitesses petites par rapport à c (bien que fort grandes pour nous), le facteur γ reste proche de 1, et longueurs et durées restent proches des valeurs mesurées dans leur référentiel. Même pour la vitesse de 150.000 km s<sup>-1</sup>, le temps mesuré n’est encore que de 1,155 s, ce qui est un accroissement encore faible. Le temps est doublé pour v = 259.807 km s<sup>-1</sup>. Ensuite, la progression s’accélère. Pour 0,999 c, soit 299.700 km s<sup>-1</sup>, le mètre ne mesure plus que 4,5 cm…
+
+Dans les accélérateurs de particules, des vitesses encore plus proches de c sont atteintes. Ce tableau montre bien les problèmes que cela pose dans l’interprétation des résultats.
+
+### La masse en Relativité
+
+<span id="masse"></span>
+
+Tout d’abord, il faut préciser les termes employés&#8239;: la masse d’une particule est définie au repos, et elle reste constante. Mais pour accélérer un objet, il faut lui communiquer une énergie croissante avec la vitesse&#8239;: plus il va vite, plus il faut d’énergie pour l’accélérer. Lorsqu’on définit la loi fondamentale de la dynamique F = m γ, on se place dans le cadre classique, vitesses faibles devant c.
+
+On généralise la notion de masse inerte en introduisant à sa place le *coefficient d’inertie*, fonction de la vitesse&#8239;: F = *I*(v) γ. Il faudra calculer ce coefficient d’inertie.
+
+Revenons provisoirement à la Mécanique Classique. Fermat a découvert le principe qui régit l’optique&#8239;:
+
+<Encadre type="plus">
+**Principe de Fermat**<br />La lumière se propage d’un point à un autre sur la trajectoire dont la durée de parcours est minimale.
+</Encadre>
+
+Il découle immédiatement de ce principe que dans un milieu homogène, les propriétés étant les mêmes partout, le plus court chemin (le plus rapide) est la ligne droite. Mais les lois de la réflexion et de la réfraction en dérivent directement aussi.
+
+Ce principe s’illustre géométriquement pour la loi de la réflexion&#8239;:
+
+![](../../../assets/relativite-restreinte/reflexion.gif)
+
+La source ponctuelle S émet un rayonnement dans toutes les directions. Un observateur situé en O voit l’image de la source dans le miroir. Quel est le chemin parcouru par la lumière pour faire le trajet&#8239;? La lumière pourrait *a priori* se réfléchir en un point quelconque du miroir. Mais le principe de Fermat nous dit que ce trajet doit être parcouru en un temps minimum, ce qui élimine tous les rayons possibles, sauf un. La lumière se déplace ici dans un seul milieu, homogène. Donc sa vitesse est la même partout. Par conséquent, le trajet le plus rapide est aussi le plus court. On voit bien que le trajet en bleu SKO est plus long que le trajet en rouge. Mais comment déterminer, parmi tous les trajets possibles, celui qui est le plus court&#8239;? Pour cela, dessinons le symétrique de la source par rapport au miroir, soit S ′. Il est évident que le plus court trajet de S′ à O est la ligne droite S′ O passant par P.
+
+Mais puisque S′ est le symétrique de S par rapport au miroir, PS′ = PS. Donc SPO = S′ PO, et par conséquent SPO est minimum, donc parcouru dans le temps minimum. C’est la solution recherchée. Remarquez d’ailleurs que si vous regardez un objet dans un miroir, vous avez bien l’impression de le voir dans la position symétrique par rapport au miroir, ce qui confirme le calcul (on *voit* l’objet dans la direction *d’où nous arrivent les rayons* qu’il émet). Enfin, cette construction est utilisée en optique géométrique pour tracer le rayon réfléchi sur un miroir (la méthode s’applique aussi dans le cas d’un miroir non plan, en considérant la tangente à la surface au point de réflexion).
+
+Insistons bien sur l’homogénéité du milieu&#8239;: elle induit l’équivalence entre plus courte distance et plus court temps&#8239;! Dans le cas de la réfraction, il y a deux milieux différents, donc deux vitesses différentes. Alors, la distance la plus courte ne correspond pas avec le temps le plus court, et c’est ce dernier que le principe de Fermat impose (parce qu’il correspond à la réalité).Mais dans ce cas, il n’y a pas de construction géométrique possible.
+
+On peut traduire le principe de Fermat de façon plus simple&#8239;: la lumière prend toujours le chemin le plus rapide.
+
+Un siècle plus tard (1744), Maupertuit définit un principe analogue en Mécanique, le *Principe de moindre action*. L’action est définie comme le produit de la masse, par la vitesse et par l’espace.
+
+<Encadre type="plus">
+**Principe de moindre action**<br />Lorsqu’un système mécanique change d’état, il le fait en minimisant la variation de l’action.
+</Encadre>
+
+En utilisant ce principe, il suffira de chercher les évolutions qui minimisent cette variation pour obtenir la solution des problèmes mécaniques.
+
+Nous pouvons maintenant en venir au coefficient d’inertie défini plus haut, et noté *I*(v). Le principe de moindre action s’applique en Relativité, à la condition de généraliser la définition de l’action. Alors, le coefficient d’inertie se détermine comme application de ce principe appliqué à l’action relativiste. La valeur obtenue est&#8239;:
+
+$$
+I(v) = \frac{m}{\sqrt{1 - \dfrac{v^2}{c^2}}}
+$$
+
+Lorsqu’un objet est au repos, sa vitesse est nulle, donc *I*(v) = *I*(0) = m (m est la masse mesurée au repos). Tant que la vitesse reste faible par rapport à c, le rapport v<sup>2</sup>∕c<sup>2</sup> reste très proche de 0, et *I*(v) reste très proche de m. C’est ce qui justifie la Mécanique Classique. Mais lorsque v approche c, le rapport v<sup>2</sup>∕c<sup>2</sup> tend vers 1, et le coefficient d’inertie tend vers l’infini&#8239;! Une particule qui se déplace à une vitesse proche de celle de la lumière présente un coefficient d’inertie très grand, qui s’oppose à son accélération.
+
+C’est la raison pour laquelle il est impossible d’accélérer une particule de masse non nulle, à la vitesse de la lumière. C’est aussi ce qui explique que les accélérateurs de particules consomment tant d’énergie pour accélérer un malheureux électron… Lorsque sa vitesse approche celle de la lumière, son coefficient d’inertie, pour l’accélérateur qui est au repos, devient très grand. Il faut énormément d’énergie pour l’accélérer encore un peu.
+
+### Relation fondamentale de la dynamique
+
+<span id="Relfondyn"></span>
+
+La relation fondamentale de la dynamique étant valable pour les petites vitesses, il faut la conserver. Mais on y remplace la masse inerte par le coefficient d’inertie&#8239;:
+
+f = I(v) γ
+
+Le coefficient d’inertie tendant vers l’infini lorsque la vitesse tend vers c, il en résulte qu’il est impossible d’accélérer une particule matérielle massive à la vitesse de la lumière.
+
+### L’énergie de masse d’une particule
+
+<span id="énemaspar"></span>
+
+Nous avons l’habitude d’une masse invariable. Lavoisier a pu dire « rien ne se perd, rien ne se crée, tout se transforme ». Mais regardons d’un peu plus près ce que cela signifie. « Rien ne se perd » veut dire que toute la masse que nous mesurons avant la réaction (chimique), se retrouvera après. « Rien ne se crée » constitue la réciproque&#8239;: toute la masse que l’on trouve après la réaction y était forcément avant. « Tout se transforme »&#8239;: les propriétés chimiques changent, donc à masse constante.
+
+Nous allons voir qu’en fait ceci n’est pas vrai… Tout au moins, pas tout à fait. Lorsqu’on fait une réaction chimique, de la masse peut apparaître ou disparaître. Mais en faible quantité, de l’ordre de 10<sup>-8</sup>, ce qui est très difficilement mesurable, et ne l’était pas du temps de Lavoisier. Mais il s’agit là de réactions chimiques, les interactions entre atomes étant de type électromagnétique, à très faible énergie. Dans les réactions nucléaires, c’est l’interaction forte qui agit, et l’énergie de liaison est de l’ordre de 10<sup>-2</sup>, c’est-à-dire 1 %, ce qui est facilement mesurable. L’échange entre masse et énergie ne pouvait passer inaperçu lorsqu’on a commencé à réaliser des réactions nucléaires, alors que les réactions chimiques les cachaient parfaitement.
+
+Le même principe variationnel que plus haut donne l’expression de l’énergie d’une particule en mouvement. Elle s’exprime par&#8239;:
+
+$$
+E = \frac{m c^2}{\sqrt{1 - \dfrac{v^2}{c^2}}}
+$$
+
+Si la vitesse est nulle, c’est-à-dire dans le référentiel de la particule, le rapport v<sup>2</sup> ∕c<sup>2</sup> est nul, le dénominateur vaut 1, et il ne reste que&#8239;:
+
+$$
+E = m c^2
+$$
+
+Relation bien connue&#8239;!
+
+Par l’égalité entre la masse et l’énergie (au coefficient c<sup>2</sup> près), elle exprime que ces deux notions n’en font qu’une, qu’il y a équivalence entre elles. Par conséquent, l’une peut se transformer en l’autre, et c’est ce qui se produit dans le Soleil lorsqu’il transforme un peu de la masse d’hydrogène pour rayonner l’énergie qui nous fait vivre.
+
+Pour mieux voir l’équivalence entre la masse et l’énergie, imaginons (comme les cosmologistes le font souvent) une nouvelle unité de longueur&#8239;:
+
+<Encadre type="plus">
+Soit l’unité L, telle que L = 300.000 km.<br />Avec cette unité, la vitesse de la lumière c = 1 L s<sup>-1</sup> (1 L par seconde).<br />La formule ci-dessus devient tout simplement&#8239;: **E = m**&#8239;!
+</Encadre>
+
+L’équivalence entre énergie et masse est évidente.
+
+La Relativité Restreinte est donc une théorie de l’espace-temps, dans laquelle la vitesse de la lumière apparaît comme une constante liée à sa structure. Elle définit les relations entre deux observateurs galiléens, et toutes les conséquences qu’elles entraînent. Mais sa limite est dans ses prémices&#8239;: seules les vitesses constantes sont traitées, et dès qu’il y a une accélération (changement quelconque de vitesse), elle trouve sa limite.
+
+C’est dans cette limitation que se trouvent les justifications de la Relativité Générale…
+
+### Formalisme
+
+<span id="Formalis"></span>
+
+Le temps se modifiant dans la transformation de Lorentz-Poincaré, doit maintenant faire partie intégrante de tout objet décrivant les lois de la physique. Prenons un exemple simple&#8239;: en théorie classique, la vitesse est représentée par un vecteur à trois composantes, chacune correspondant à la projection de la vitesse sur l’axe correspondant. Puisque le temps est le même pour tous les observateurs, il est inutile de le représenter partout. Mais en Relativité, il faut l’adjoindre à chaque objet. Par conséquent, la vitesse, dans notre exemple, sera représentée par un vecteur à quatre composantes au lieu de trois.
+
+Mais pour respecter le Principe de Relativité Restreinte, il faut que ces vecteurs puissent passer d’un référentiel galiléen à un autre. Donc, qu’ils se transforment comme les événements. On appelle donc *quadrivecteur* un vecteur à quatre composantes qui se transforme par la transformation de Lorentz-Poincaré.
+
+Les noms des quadrivecteurs correspondant à des vecteurs de la théorie galiléenne sont constitués du préfixe *quadri*, accolé au nom du vecteur classique. Ainsi, on parle de *quadrivitesse*. Et puisque la vitesse est définie comme le rapport dx / dt, on remplace dx par ds, et dt par dτ (dτ étant la durée propre).
+
+Sur l’ensemble des quadrivecteurs, on définit un produit scalaire *semblable* au produit scalaire habituel. Soient les quadrivecteurs V<sub>1</sub> = (x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>, x<sub>4</sub>) et V<sub>2</sub> = (y<sub>1</sub>, y<sub>2</sub>, y<sub>3</sub>, y<sub>4</sub>)&#8239;; leur produit scalaire est V<sub>1</sub> . V<sub>2</sub> = x<sub>1</sub> . y<sub>1</sub> - x<sub>2</sub> . y<sub>2</sub> - x<sub>3</sub> . y<sub>3</sub> - x<sub>4</sub> . y<sub>4</sub>. Remarquez les signes - à la place des sommes traditionnelles.
+
+A partir de ce produit scalaire, on définit une pseudo-norme&#8239;: || V ||<sup>2</sup> = V . V = x<sub>1</sub><sup>2</sup> - x<sub>2</sub><sup>2</sup> - x<sub>3</sub><sup>2</sup> - x<sub>4</sub><sup>2</sup>. Ce n’est pas une vraie norme, parce qu’elle n’est pas définie positive. Elle représente la longueur du quadrivecteur.
+
+Le tableau suivant montre comment on définit trois notions relativistes à partir des notions classiques&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th colspan="2">Galilée</th><th colspan="2">Einstein</th></tr>
+</thead>
+<tbody>
+<tr><td>vitesse</td><td>v = dx / dt</td><td>quadrivitesse</td><td><sub>4</sub>v = ds / dτ</td></tr>
+<tr><td>accélération</td><td>a = dv / dt</td><td>quadriaccélération</td><td><sub>4</sub>a = d<sub>4</sub>v / dτ</td></tr>
+<tr><td>quantité de mouvement</td><td>p = m v</td><td>quadrivecteur impulsion-énergie</td><td><sub>4</sub>p = m <sub>4</sub>v</td></tr>
+</tbody>
+</table>
+</div>
+
+**Remarque 1**&#8239;: le quadrivecteur impulsion-énergie est noté parfois <sub>4</sub>p = <sub></sub>mc<sup>2</sup><sub>4</sub>v. Le facteur c<sup>2</sup> peut être omis, si on considère un système d’unités dans lequel la vitesse de la lumière vaut 1.
+
+L’adaptation de l’électromagnétisme est plus complexe, mais elle procède des mêmes méthodes.
+
+Toute la Relativité Restreinte est ainsi notée dans le formalisme des quadrivecteurs.
+
+**Remarque 2**&#8239;: la Relativité Restreinte n’est pas une réinvention des lois de la physique, mais seulement *leur réécriture dans un formalisme plus général*, élargissant leur domaine d’application. Cette réécriture met en évidence de nouvelles conséquences, qui ont toutes été validées par l’expérience.
+
+**Remarque 3**&#8239;: considérant une onde électromagnétique dans son référentiel R′, et dans un référentiel considéré fixe R, on peut calculer, par l’application des transformations de Lorentz-Poincaré, l’expression de la fréquence dans les deux référentiels d’une part, et celle de l’énergie dans les deux référentiels d’autre part. Faisant le rapport, on trouve&#8239;: E′ / ν′ = E / ν. Ceci quel que soit le référentiel R. Il en découle donc l’existence d’une constante, que l’on note h, telle que E = h ν. C’est la formule de Planck, qui est à la base de la Mécanique Quantique. On pourrait donc dire que la Mécanique Quantique est en partie issue de la Relativité, mais c’est en fait par des considérations expérimentales qu’elle a été fondée.
+
+## Un peu d’histoire
+
+<span id="Unpeuhis"></span>
+
+La Relativité Restreinte est associée au nom d’Einstein. Mais les choses sont un peu plus compliquées. Les problèmes de la Mécanique Classique ne faisaient plus de mystère pour les physiciens, et nombreux étaient ceux qui cherchaient comment en sortir.
+
+- Michelson et Morley ont montré expérimentalement que la vitesse de la lumière est indépendante de celle de l’observateur&#8239;;
+- Georges Fitzgerald a proposé en 1889 que tout objet qui se déplace dans l’éther se contracte dans la direction de son mouvement d’un facteur (1 - v<sup>2</sup> / c<sup>2</sup>)<sup>1/2</sup>&#8239;;
+- Heinrik Lorentz a établi en 1892 les transformations qui portent son nom, et qui mettent en relation les coordonnées d’espace et de temps. Il a ainsi retrouvé la formule de Fitzgerald, et ces transformations sont donc celles de Fitzgerald-Lorentz&#8239;;
+- Henri Poincaré, en 1904, publie le principe de relativité étendu à toutes les lois de la physique. Un an avant Einstein.
+
+Tout ceci ne doit pas diminuer les mérites d’Einstein, mais il faut admettre qu’il n’a pas bâti la Relativité Restreinte *ex nihilo*, comme on semble le croire souvent. Et qu’il a même profité du travail des autres physiciens pour le faire. Il est extrêmement difficile de lutter contre les idées admises pour avancer…
+
+Pour de plus amples informations historiques sur la Relativité, consulter [*le destin de l’Univers*](https://astronomia.fr/7eme_partie/consultation_php/scriptResume.php?numLivre=168), de Jean-Pierre Luminet.
+
+## Résumé
+
+<span id="Résumé"></span>
+
+**Principe d’inertie**&#8239;: le principe d’inertie est conservé.
+
+**Le repos absolu n’existe pas**&#8239;: ceci n’est pas remis en cause, pas plus que l’inexistence de référentiel absolu.
+
+**Observateurs galiléens**&#8239;: constituent toujours le cadre de cette théorie, mais leurs vitesses ne sont plus limitées que pas celle de la lumière.
+
+<Encadre type="plus">
+**Principe de Relativité Restreinte**&#8239;: toutes les lois de la physique sont invariantes dans la transformation de Lorentz-Poincaré.
+
+**Le temps est relatif**&#8239;: le temps mesuré par deux observateurs galiléens dépend de leur vitesse relative.
+
+**Espace-Temps**&#8239;: le cadre de la théorie est maintenant l’espace-temps, combinaison des coordonnées d’espace et du temps.
+
+**Contraction des longueurs**&#8239;: les longueurs mesurées dans un référentiel en mouvement sont contractées dans le sens du mouvement.
+
+**Dilatation des durées**&#8239;: les durées mesurées dans un référentiel en mouvement sont dilatées…
+
+**Simultanéité**&#8239;: la simultanéité des phénomènes n’est plus qu’un souvenir. Elle dépend de la position de l’observateur dans l’espace-temps, c’est-à-dire de sa vitesse par rapport aux phénomènes observés.
+
+**Perspective**&#8239;: la relativité du temps et de l’espace est un phénomène de perspective, qui dépend de la position de l’observateur.
+
+**Transformation de Lorentz-Poincaré**&#8239;: elle remplace la transformation de Galilée. Elle définit à la fois les positions et le temps, puisque celui-ci est relatif à la vitesse des observateurs.
+
+**Vitesse limite**&#8239;: l’existence d’une vitesse limite *dépend des propriétés de l’espace-temps*, et non de celles de la lumière. Par conséquent, elle s’applique à toutes les interactions.
+
+**Composition des vitesses**&#8239;: découlant de la transformation de Lorentz-Poincaré, elle limite les vitesses possibles à une vitesse maximum, qui pourrait être celle de la lumière.
+
+**Métrique de Minkowski**&#8239;: la métrique mesure la distance entre deux événements. La métrique adaptée à la Relativité Restreinte est la métrique de Minkowski, généralisation du théorème de Pythagore.
+
+**Invariant**&#8239;: le ds<sup>2</sup> est un invariant de l’espace-temps. Il est l’équivalent de la longueur dans l’espace physique. La transformation de Lorentz-Poincaré représente une rotation dans l’espace-temps, qui conserve les longueurs comme une rotation habituelle dans l’espace.
+
+**Electromagnétisme**&#8239;: cette théorie a été modifiée pour satisfaire au principe relativiste. Sous cette forme, elle est invariante dans la transformation de Lorentz-Poincaré.
+
+**Domaine d’application**&#8239;: La différence numérique sur les temps et les positions, entre la Relativité Galiléenne et la Relativité Restreinte, ne se fait sentir que pour des vitesses proches de celle de la lumière&#8239;; jusqu’à c / 10, elle reste très faible. Basée sur les repères galiléens, donc sans accélérations, elle ne concerne que les domaines où les forces gravitationelles sont négligeables. Donc dans un Univers pratiquement vide…
+
+**Relation fondamentale de la dynamique**&#8239;: f = I(v) γ.
+</Encadre>
+
+La vitesse limite obtenue est la vitesse de la lumière, si le photon est de masse nulle. La masse du photon est extrêmement petite, mais il n’est pas sûr qu’elle soit strictement nulle. Si elle ne l’était pas, la vitesse de la lumière serait un peu inférieure à la vitesse limite. Pour l’instant, rien ne permet de supposer qu’elles diffèrent.
+
+L’équivalence des observateurs galiléens implique que les transformations permettant de passer d’un référentiel galiléen à un autre forment un groupe. Cette propriété, avec l’isotropie de l’espace, permet de construire la transformation de Lorentz. Equivalence des observateurs galiléens et isotropie de l’espace-temps fondent la Relativité Restreinte.
+
+La Relativité Restreinte explique de nombreux phénomènes, autrement incompréhensibles (durée de vie du muon, du pion…).
+
+**La Relativité Restreinte ne tient pas compte des accélérations. C’est sa limitation, qui nécessite une nouvelle théorie&#8239;: ce sera la Relativité Générale.**

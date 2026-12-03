@@ -80,6 +80,12 @@ export const locales: Record<string, string> = {
   '5eme_partie/galaxiesActives.php': '/partie-5/galaxies-actives/',
   '5eme_partie/evolGalaxies.php': '/partie-5/evolution-galaxies/',
   '5eme_partie/galaxiesActives_java/quasar.html': '/partie-5/galaxies-actives/#tailleQuasar',
+  '6eme_partie/physiqueParticules.php': '/partie-6/physique-particules/',
+  '6eme_partie/RelativiteGalileenne.php': '/partie-6/relativite-galileenne/',
+  '6eme_partie/RelativiteRestreinte.php': '/partie-6/relativite-restreinte/',
+  '6eme_partie/RelativiteGenerale.php': '/partie-6/relativite-generale/',
+  '6eme_partie/cosmologie.php': '/partie-6/cosmologie/',
+  '6eme_partie/physiqueParticules_java/heisenberg.html': '/partie-6/physique-particules/#animHeisenberg',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */

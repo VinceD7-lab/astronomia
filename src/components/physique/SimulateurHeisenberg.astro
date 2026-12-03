@@ -1,0 +1,120 @@
+---
+/**
+ * Principe d’incertitude d’Heisenberg : courbe Δx · Δp = ħ (ħ pris pour unité), deux curseurs liés, et les valeurs
+ * permises de l’une des grandeurs quand l’autre est fixée. Remplace l’applet Java « heisenberg » du site d’origine.
+ */
+const MAX = 5;
+const X = (dx: number) => 60 + (dx / MAX) * 500;
+const Y = (dp: number) => 330 - (dp / MAX) * 300;
+const MIN = 0.2;
+// courbe Δp = 1 / Δx, entre Δx = 0,2 et 5
+const pts: string[] = [];
+for (let i = 0; i <= 240; i++) {
+  const dx = MIN + ((MAX - MIN) * i) / 240;
+  pts.push(`${X(dx).toFixed(1)},${Y(1 / dx).toFixed(1)}`);
+}
+const courbe = 'M' + pts.join(' L');
+const permis = `${courbe} L${X(MAX)},${Y(MAX)} L${X(MIN)},${Y(MAX)} Z`;
+const graduations = [0, 1, 2, 3, 4, 5];
+---
+<div class="sim heis" data-heisenberg data-pagefind-ignore>
+  <svg viewBox="0 0 600 380" role="img" aria-label="Courbe Δx fois Δp égale ħ : une hyperbole. Au-dessus, la région permise par le principe d’incertitude ; en dessous, la région interdite.">
+    <path d={permis} class="permis" />
+    <text x={X(3.6)} y={Y(3.6)} class="etiq doux" text-anchor="middle">permis : Δx · Δp ≥ ħ</text>
+    <text x={X(0.95)} y={Y(0.12)} class="etiq doux">interdit : Δx · Δp &lt; ħ</text>
+    <line x1={X(0)} y1={Y(0)} x2={X(MAX) + 12} y2={Y(0)} class="axe" />
+    <line x1={X(0)} y1={Y(0)} x2={X(0)} y2={Y(MAX) - 12} class="axe" />
+    {graduations.map((g) => <text x={X(g)} y={Y(0) + 18} text-anchor="middle" class="etiq doux petit">{g}</text>)}
+    {graduations.slice(1).map((g) => <text x={X(0) - 10} y={Y(g) + 4} text-anchor="end" class="etiq doux petit">{g}</text>)}
+    <text x={X(MAX) + 14} y={Y(0) + 4} class="etiq">Δx</text>
+    <text x={X(0)} y={Y(MAX) - 18} text-anchor="middle" class="etiq">Δp</text>
+    <path d={courbe} class="courbe" />
+    <line data-plage class="plage" />
+    <line data-plage-axe class="plage" />
+    <line data-guide-x class="guide gx" />
+    <line data-guide-p class="guide gp" />
+    <line data-trait-x class="trait gx" />
+    <line data-trait-p class="trait gp" />
+    <circle data-point r="5" class="point" />
+  </svg>
+  <div class="controls">
+    <label><span>Δx (en unités arbitraires)</span> <output data-out-x></output><input data-x type="range" min={MIN} max={MAX} step="0.001" value="0.288" /></label>
+    <label><span>Δp<sub>x</sub></span> <output data-out-p></output><input data-p type="range" min={MIN} max={MAX} step="0.001" value="3.472" /></label>
+    <div class="boutons" role="group" aria-label="Grandeur fixée">
+      <button type="button" data-fixe="x" aria-pressed="true">Fixer Δx</button>
+      <button type="button" data-fixe="p" aria-pressed="false">Fixer Δp</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-produit>–</b><span>produit des deux incertitudes</span></div>
+    <div><b data-res-contrainte>–</b><span>contrainte</span></div>
+  </div>
+  <p class="legende">Les valeurs sont exprimées dans un système d’unités où ħ vaut 1. Le point se déplace sur la courbe des valeurs minimales, Δx · Δp = ħ. La grandeur fixée est marquée sur son axe&#8239;; le trait épais montre toutes les valeurs permises de l’autre&#8239;: elles sont au moins égales à la valeur minimale.</p>
+</div>
+
+<style is:global>
+  .heis .etiq{font-family:var(--mono);font-size:13px;fill:var(--texte)}
+  .heis .etiq.doux{fill:var(--doux)}
+  .heis .etiq.petit{font-size:11px}
+  .heis .axe{stroke:var(--doux);stroke-width:1.2}
+  .heis .permis{fill:var(--oiii);fill-opacity:.08}
+  .heis .courbe{fill:none;stroke:var(--texte);stroke-width:2}
+  .heis .guide{stroke-width:1.2;stroke-dasharray:4 4}
+  .heis .trait{stroke-width:3}
+  .heis .gx{stroke:var(--sodium)}
+  .heis .gp{stroke:var(--oiii)}
+  .heis .plage{stroke-width:6;stroke-linecap:round;stroke-opacity:.55}
+  .heis .point{fill:var(--texte);stroke:var(--voute);stroke-width:2}
+  .heis .controls output{display:inline}
+</style>
+
+<script>
+  import { incertitudeMinimale } from '../../lib/physique';
+  import { fmt } from '../../lib/animation';
+
+  const MAX = 5, MIN = 0.2;
+  const X = (dx: number) => 60 + (dx / MAX) * 500;
+  const Y = (dp: number) => 330 - (dp / MAX) * 300;
+  const pose = (el: Element, a: Record<string, number>) => { for (const [k, v] of Object.entries(a)) el.setAttribute(k, v.toFixed(1)); };
+
+  document.querySelectorAll<HTMLElement>('[data-heisenberg]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inX = q<HTMLInputElement>('[data-x]'), inP = q<HTMLInputElement>('[data-p]');
+    let fixe: 'x' | 'p' = 'x';
+    let dx = +inX.value;
+
+    function dessine() {
+      const dp = incertitudeMinimale(dx);
+      inX.value = String(dx); inP.value = String(dp);
+      q('[data-out-x]').textContent = fmt(dx, 3);
+      q('[data-out-p]').textContent = fmt(dp, 3);
+      const px = X(dx), py = Y(dp);
+      pose(q('[data-point]'), { cx: px, cy: py });
+      pose(q('[data-guide-x]'), { x1: px, y1: Y(0), x2: px, y2: py });
+      pose(q('[data-guide-p]'), { x1: X(0), y1: py, x2: px, y2: py });
+      pose(q('[data-trait-x]'), { x1: px, y1: Y(0) - 9, x2: px, y2: Y(0) + 9 });
+      pose(q('[data-trait-p]'), { x1: X(0) - 9, y1: py, x2: X(0) + 9, y2: py });
+      // valeurs permises de l’autre grandeur : demi-droite au-dessus (ou à droite) du point, répétée sur l’axe
+      const plage = q('[data-plage]'), axe = q('[data-plage-axe]');
+      const couleur = fixe === 'x' ? 'var(--oiii)' : 'var(--sodium)';
+      plage.setAttribute('style', `stroke:${couleur}`); axe.setAttribute('style', `stroke:${couleur}`);
+      if (fixe === 'x') {
+        pose(plage, { x1: px, y1: py, x2: px, y2: Y(MAX) });
+        pose(axe, { x1: X(0), y1: py, x2: X(0), y2: Y(MAX) });
+      } else {
+        pose(plage, { x1: px, y1: py, x2: X(MAX), y2: py });
+        pose(axe, { x1: px, y1: Y(0), x2: X(MAX), y2: Y(0) });
+      }
+      q('[data-res-produit]').textContent = fmt(dx * dp, 3);
+      q('[data-res-contrainte]').textContent = fixe === 'x' ? `Δp ≥ ${fmt(dp, 3)}` : `Δx ≥ ${fmt(dx, 3)}`;
+    }
+    inX.addEventListener('input', () => { dx = +inX.value; dessine(); });
+    inP.addEventListener('input', () => { dx = Math.min(MAX, Math.max(MIN, incertitudeMinimale(+inP.value))); dessine(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-fixe]').forEach((b) => b.addEventListener('click', () => {
+      fixe = b.dataset.fixe as 'x' | 'p';
+      root.querySelectorAll('[data-fixe]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      dessine();
+    }));
+    dessine();
+  });
+</script>

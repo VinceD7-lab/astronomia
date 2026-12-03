@@ -1,0 +1,562 @@
+---
+title: Relativité générale
+partie: 6
+chemin: 6eme_partie/RelativiteGenerale.php
+maj: "18/08/2017"
+resume: "La relativité générale : principe d’équivalence, courbure de l’espace-temps, métriques de Minkowski, Schwarzschild et Friedmann-Lemaître, équation d’Einstein et lentilles gravitationnelles."
+epigraphe: "« Le chemin le plus court d’un point à un autre est la ligne droite, à condition que les deux points soient bien en face l’un de l’autre… » Pierre Dac"
+---
+import Encadre from '../../../components/chapitre/Encadre.astro';
+
+Ce texte est une présentation informelle de la Relativité Générale. Il peut constituer une aide pour comprendre ses fondements, et ses relations avec les autres théories de gravitation.
+
+## Introduction
+
+<span id="Introduc"></span>
+
+La lecture de ce chapitre est facilitée par la connaissance des notions définies dans la [Relativité Restreinte](../relativite-restreinte/).
+
+La Relativité Générale a été publiée par Albert Einstein en 1915, dix ans après la Relativité Restreinte. Elle vient pour supprimer la limitation conservée par cette dernière, depuis la Relativité Galiléenne, de ne considérer que les observateurs galiléens. La Relativité Générale prend en compte tous les observateurs, même s’ils sont accélérés. En ce sens, la Relativité Générale est une écriture universelle des lois de la physique.
+
+Elle abandonne la structure sous-jacente, fixe, de l’espace-temps, pour l’amalgamer à son contenu matériel. L’équation d’Einstein dit simplement que la géométrie de l’espace-temps est égale à son contenu matériel. Ainsi, la géométrie est déformée pas les masses, et les mobiles suivent des géodésiques de cet espace courbe.
+
+Le formalisme mathématique utilisé pour décrire cette géométrie est *l’algèbre tensorielle*.
+
+### Accélération
+
+<span id="Accéléra"></span>
+
+On appelle *accélération* toute opération qui modifie l’état de mouvement d’un objet, c’est-à-dire tout ce qui change sa vitesse. N’oubliez pas que la vitesse a une direction et un sens&#8239;: il n’est pas équivalent d’aller vers l’est ou d’aller vers l’ouest, même si on y va dans les deux cas à 50 km h<sup>-1</sup> (50 km / h)&#8239;! Alors, lorsqu’on change de direction, même en conservant la même valeur de la vitesse (en km h<sup>-1</sup>), on subit une accélération, et le référentiel qui la subit n’est plus galiléen.
+
+### Espace-temps
+
+<span id="Espactemps"></span>
+
+La Relativité Restreinte a apporté la définition de l’espace-temps comme théatre des phénomènes. Bien que le temps se soit trouvé mélangé à l’espace dans ce nouveau concept, l’espace-temps existe en dehors de son contenu. La Relativité Générale est à ce point de vue une rupture essentielle&#8239;: nous verrons qu’à propos de la gravité (Relativité Générale), il ne s’agira plus d’un espace-temps externe, théatre des phénomènes, mais d’un espace-temps acteur lui-même, qui participe au phénomène en se déformant sous l’effet des masses et de l’énergie. Ce sont ces déformations qui guident les mobiles.
+
+## Comparaison
+
+<span id="Comparai"></span>
+
+La [Relativité Restreinte](../relativite-restreinte/) décrit la physique de manière à respecter le principe de Relativité. Ceci signifie que les lois de la physique doivent être invariantes dans un changement de référentiel galiléen, c’est-à-dire sous la transformation de Galilée. Les référentiels galiléens ne tiennent, par nature, pas compte des accélérations, puisqu’ils sont en translation uniforme. La Relativité Générale est donc venu pour combler cette lacune, et donc décrire les lois de la physique de telle façon qu’elles soient invariantes dans un changement de référentiel quelconque, accéléré ou non.
+
+<Encadre type="plus">
+La Relativité Restreinte décrit le vol de croisière seulement<br />La Relativité Générale décrit aussi le décollage et l’atterrissage
+</Encadre>
+
+Ceci pour dire que pendant le vol de croisière d’un avion, en négligeant les turbulences, on est emporté dans un mouvement de translation uniforme. L’avion constitue donc un référentiel galiléen, et on peut y appliquer la Relativité Restreinte. Par contre, pendant les phases de décollage et d’atterrissage, le mouvement est accéléré, et la Relativité Générale peut seule déterminer précisément le mouvement.
+
+## Principe d’équivalence d’Einstein
+
+<span id="PriéquEin"></span>
+
+Dans l’étude des mouvements accélérés, on distingue deux situations&#8239;: celle dans laquelle on communique un mouvement en appliquant une force, et celle dans laquelle le corps tombe dans un champ de gravitation. Elles sont fondamentalement différentes, mais partagent une même forme de proportionnalité.
+
+- La *masse inerte* est celle qui oppose une résistance lorsqu’on tente d’accélérer un objet&#8239;;
+- La *masse pesante* est celle qui l’attire vers le sol dans un champ de gravitation.
+
+Ce sont *a priori* deux notions très différentes. Cette distinction est très importante, et elle se manifeste dans la vie courante (bien qu’on n’en ait pas conscience)&#8239;: soulever un objet, et le lancer, sont deux choses bien différentes. Pour le soulever, on lutte contre la pesanteur, produite par la Terre et dirigée vers elle (verticalement), alors que pour le lancer (horizontalement), on le propulse perpendiculairement à la direction du poids. Donc, dans ce cas, le poids ne change pas. On ne devrait pas ressentir d’effort pour cela. Pourtant, on sent bien la force nécessaire pour animer l’objet. **Poids**, et **résistance à la mise en mouvement**, sont donc deux notions différentes, mais que nous mélangeons dans notre expérience. Physiquement, on doit les séparer, et Einstein a bien insisté la-dessus.
+
+- Pour soulever un objet à la surface de la Terre, il faut fournir un effort proportionnel à sa masse, et à l’attraction de la Terre. Sur une autre planète, l’effort serait proportionnel à la même masse, mais à une attraction différente (six fois plus faible sur la Lune par exemple). Le poids en serait donc différent, bien que la quantité de matière qui constitue l’objet soit la même. On appelle cette masse, la *masse pesante*.
+- En athlétisme, le lancer du poids n’est pas difficile parce que le poids *pèse*, mais parce qu’il est *inerte*.
+- Le lancement du même poids sur la Lune, où il pèserait 6 fois moins, serait tout aussi difficile. La vitesse qui lui serait fournie avec le même effort serait exactement la même. Bien sûr, puisque son poids serait six fois inférieur, la parabole qu’il parcourrait en tombant serait plus allongée, et il irait plus loin.
+- Lorsqu’une sonde à destination de Mars est en orbite autour de la Terre, son poids est nul, mais il faut pourtant beaucoup d’énergie pour l’accélérer vers la planète, car c’est la *masse inerte* qui s’y oppose.
+
+Si nous ne faisons pas la différence entre ces deux phénomènes, c’est certainement parce que dans notre environnement terrestre, elle ne se manifeste pas de manière sensible. Il faut un raisonnement pour la mettre en lumière. Et la cause de cela est que les deux masses ont la même valeur&#8239;!!! Les physiciens en ont fait un principe&#8239;:
+
+<Encadre type="plus">
+Le **principe d’équivalence faible** stipule que la mesure de ces deux masses est la même.<br />Il est vérifié par l’expérience à 10<sup>-12</sup> près.
+</Encadre>
+
+Il est utilisé en physique depuis très longtemps.
+
+Remarquez de plus que parmi toutes les forces qui s’appliquent à un corps, seules les forces d’inertie et gravitationnelle dépendent de la masse. Les autres dépendent de charges spécifiques, charge électrique, charge de couleur.
+
+Einstein est allé un peu plus loin dans cette équivalence. Si on réalise des expériences locales (à courte distance, disons dans la cabine d’un ascenseur), on peut considérer que le champ gravitationnel est homogène, car&#8239;:
+
+- sa variation en hauteur est négligeable (l’intensité est la même au plancher et au plafond de la cabine)&#8239;;
+- la verticale est la même pour tout le monde dans la cabine. La verticale d’un lieu est la droite qui joint ce lieu au centre de la Terre. Si deux points sont très proches à la surface de la Terre, les verticales qui passent en ces points peuvent être considérées parallèles.
+
+**Il n’y a alors aucune différence entre une chute libre dans ce champ homogène, et une absence totale de champ**. Einstein en déduit le principe d’équivalence fort&#8239;:
+
+<Encadre type="plus">
+Le résultat des expériences faites dans un référentiel en chute libre<br />ne dépend pas de l’état de mouvement du référentiel.
+</Encadre>
+
+Ce principe pose donc qu’une accélération -une augmentation ou diminution de vitesse- produit des effets identiques à un champ de gravitation. Se laisser tomber en chute libre, c’est accélérer son mouvement **exactement** comme la pesanteur le demande. C’est donc en annuler les effets, et c’est pourquoi un astronaute dans sa cabine flotte librement&#8239;: il tombe exactement comme la cabine. Dans le référentiel de la cabine en chute libre, la gravité est donc nulle.
+
+**Note**&#8239;: on appelle *impesanteur* la situation dans laquelle on ne ressent pas de pesanteur. Ce terme remplace celui d’*apesanteur*, pour éviter toute confusion entre "la pesanteur" et "l’apesanteur", deux choses contraires, mais phonétiquement identiques.
+
+**Réciproquement**, une accélération peut avoir les mêmes conséquences qu’un champ de pesanteur&#8239;:
+
+- Lorsqu’on se trouve dans un avion au décollage, dans sa phase d’accélération intense, on est plaqué contre le dossier du siège, exactement comme on le serait si l’avion était immobile, en position verticale.
+- Dans la navette spatiale avant le décollage, l’équipage est assis dos vers le sol. Il subit la gravité. Au décollage, l’accélération s’ajoute à la gravité, ce qui augmente beaucoup le poids apparent que les personnes ressentent, et qui les plaque contre le dossier du siège.
+- Pour un futur voyage vers Mars, les effets de l’impesanteur étant néfastes à long terme, il faudra recréer dans le vaisseau une pesanteur artificielle. Il y a pour cela deux solutions&#8239;: soit on l’accélère en permanence (la pesanteur se produit vers l’arrière du vaisseau, mais ceci est impossible pour des raisons de consommation de carburant), soit on le met en rotation (la pesanteur se produit alors perpendiculairement à l’axe de rotation, d’autant plus intense qu’on est plus loin de l’axe&#8239;; voir le film *2001, Odyssée de l’espace*…). Dans les deux cas, il s’agit d’une accélération, qui simule une pesanteur.
+
+<Encadre type="plus">
+A l’instar de ce que nous avons vu pour la Relativité Restreinte, aucune expérience ne peut révéler si le laboratoire dans lequel elle est faite est soumis à un champ de gravitation, ou à une accélération.
+</Encadre>
+
+Dans la cabine en chute libre, si on lance une boule avec une vitesse v, celle-ci continuera le mouvement imprimé en ligne droite, à vitesse constante (par rapport à la cabine). On a pu le vérifier souvent avec des images de cosmonautes qui jouent avec un stylo ou autre petit objet. Ceci montre que le référentiel propre de la cabine, accéléré par le champ de pesanteur, est un *référentiel inertiel* (dans lequel le mouvement inertiel se réalise). Un référentiel inertiel est donc un référentiel auquel la somme des forces appliquées est nulle.
+
+<Encadre type="plus">
+Les référentiels accélérés sont équivalents à des champs gravitationnels
+</Encadre>
+
+Ce principe a des conséquences totalement insensibles dans la vie courante&#8239;: le *décalage spectral gravitationnel*, la *courbure des rayons lumineux* et le *ralentissement des horloges*, le tout dans un champ de gravitation.
+
+### Décalage spectral gravitationnel
+
+<span id="Décspegra"></span>
+
+**Rayon lumineux longitudinal** Considérons une fusée qui accélère avec l’accélération g. Au plancher de la cabine se trouve un émetteur de lumière. Il émet un rayon qui sera capté par un détecteur situé au plafond. Le rayon part à l’instant t<sub>0</sub>, alors que la fusée se déplace à la vitesse v<sub>0</sub>. La distance entre l’émetteur et le récepteur est h. Le rayon mettra donc le temps t = h / c pour atteindre le récepteur. Mais la fusée accélère. Pendant le temps T, sa vitesse augmente de Δv = g t = g h / c. Donc, lorsque le rayon arrive sur le récepteur, la vitesse de celui-ci a augmenté de Δv. Le récepteur s’éloigne du rayon, et la longueur d’onde de celui-ci apparaît donc décalée vers le rouge par effet Doppler-Fizeau. Si la fusée accélérait vers le bas, le décalage serait vers le bleu.
+
+![](../../../assets/relativite-generale/fusees.gif)
+
+*Figure 1.1&#8239;: Fusée en accélération*
+
+En vertu du principe d’équivalence des référentiels, même accélérés, on doit observer le même phénomène dans un référentiel (cabine) fixe placé dans un champ gravitationnel d’accélération égale. Or cette observation a été faite avec un résultat en parfait accord avec la théorie. Ceci renforce donc la confiance dans le principe d’équivalence entre accélération et champ gravitationnel.
+
+On admet ce phénomène en vertu du principe d’équivalence, et on le valide par l’expérience. Mais pour le comprendre, on peut penser que le photon émis en bas d’un champ de gravitation possède une énergie E = h ν, fonction de sa couleur. Pour monter verticalement, il doit perdre un peu d’énergie. Ce faisant, sa vitesse ne change évidemment pas, mais sa fréquence baisse. Et donc, en atteignant le récepteur, sa fréquence est ν′ &lt; ν, avec l’énergie correspondante E′ = h ν′ &lt; h ν.
+
+### Courbure des rayons lumineux
+
+<span id="Couraylum"></span>
+
+**Rayon lumineux transversal** Considérons notre fusée, avec la source lumineuse maintenant à gauche, et le récepteur à droite. Dans le référentiel de la fusée, le rayon se propage en ligne droite. Mais vu de la Terre, lorsqu’il touche le récepteur, la fusée est plus loin. Son mouvement étant accéléré, la vitesse a varié pendant ce laps de temps, et donc la trajectoire **observée** du rayon lumineux est un arc de courbe.
+
+![](../../../assets/relativite-generale/fusees2.gif)
+
+*Fig. 1.2&#8239;: courbure des rayons produite par une accélération*
+
+On remarque que la courbure (flèche rouge) se fait dans le sens de l’accélération (flèche bleue).
+
+Encore une fois, en vertu du principe d’équivalence, ce mouvement accéléré est équivalent à un champ de gravitation. Donc, dans un champ de gravitation, le rayon lumineux doit également suivre une trajectoire courbe, et la courbure se fait dans le sens de l’accélération. L’effet est très faible, ce qui explique qu’il n’ait jamais été mis en évidence expérimentalement avant sa prédiction théorique.
+
+Nous verrons plus loin demultiples confirmations de cette théorie.
+
+### Ralentissement des horloges
+
+<span id="Ralenhorlo"></span>
+
+Nous allons utiliser le principe d’équivalence entre les référentiels accélérés et les référentiels placés dans un champ de gravitation pour déterminer le ralentissement des horloges.
+
+Considérons un disque en rotation, avec une horloge placée au centre (donc sans vitesse), et une autre identique à la périphérie. Cette dernière se déplace en tournant à une vitesse v = ω r (ω est la vitesse angulaire de rotation). La Relativité Restreinte est applicable à ces deux horloges, et en fonction de leur vitesse relative, prédit un ralentissement de l’horloge extérieure par rapport à l’horloge centrale. Donc, une accélération produit un ralentissement des horloges, et puisque cette accélération est équivalente à un champ de gravitation, il en est de même pour celui-ci.
+
+La vérification de ce phénomène est difficile, car il est très faible. Mais elle a cependant été réussie dans le faible champ gravitationnel de la Terre, et constitue une éclatante vérification de la Relativité Générale.
+
+### Forces de marée
+
+<span id="Forcemarée"></span>
+
+<Encadre type="plus">
+Les forces de marée sont des forces fictives, dues à une différence de ressenti d’un champ gravitationnel.
+</Encadre>
+
+La figure 1.2 montre un objet massif sphérique (planète, étoile à neutrons par exemple). Y figurent deux trajectoires de chute libre, qui convergent vers le centre du corps attracteur. Une particule placée en A<sub>1</sub> est soumise à la gravité. Un peu plus tard, elle est en A<sub>2</sub> étant tombé vers le corps central.
+
+![](../../../assets/relativite-generale/objetMassif.gif)
+
+*Fig. 1.2&#8239;: Champ gravitationnel*
+
+**Première constatation**&#8239;: le champ gravitationnel de l’objet diminue lorsqu’on s’éloigne&#8239;: il varie en 1 / r<sup>2</sup>, où r est la distance au centre. Plaçons deux particules en A<sub>1</sub> et A<sub>2</sub>. La plus proche du corps central, en A<sub>2</sub>, ressent une gravité plus importante, et donc accélère plus fortement que l’autre. Donc elle s’en éloigne, puisque l’autre tombe moins vite. Lorsque la seconde sera arrivée en A<sub>2</sub>, elle ressentira une gravité plus forte également, mais la première sera encore plus proche du centre, et son accélération sera toujours supérieure. Par conséquent, cette différence de gravité en fonction de l’éloignement produit une séparation des deux particules, qu’on peut interpréter comme une force tendant à les éloigner l’une de l’autre. C’est une force fictive en ce sens qu’elle n’est due qu’à la différence entre deux forces réelles, mais ses effets sont bien réels. Dans le référentiel lié à A<sub>1</sub> (resp. A<sub>2</sub>), on voit A<sub>2</sub> (resp. A<sub>1</sub>) s’éloigner.
+
+Si ces deux particules appartiennent à un objet solide, cette force de marée s’oppose à la force de liaison entre elles (qui les maintient ensemble). Si la force de marée est plus forte que les forces de cohésion, l’objet se cassera (l’endroit le plus lointain du centre attractif où ceci se produit est la limite de Roche).
+
+**Seconde constatation**&#8239;: vous remarquerez par ailleurs que chaque particule tombe vers le centre de l’objet massif, donc leurs trajectoires se coupent au centre du corps attracteur. Par conséquent, dans leur mouvement, elles se rapprochent l’une de l’autre&#8239;: la distance A<sub>2</sub>B<sub>2</sub> est plus petite que la distance A<sub>1</sub>B<sub>1</sub>. Tout se passe donc comme s’il y avait une force qui pousse les deux objets qui tombent à se rapprocher l’un de l’autre, perpendiculairement à leur direction de chute. Cette force est une force de marée. Elle est aussi fictive que la précédente, étant comme elle due à la différence entre les forces appliquées aux deux particules.
+
+Si on laisse tomber un objet étendu, un rectangle A<sub>1</sub> B<sub>1</sub> B<sub>2</sub> A<sub>2</sub>, il subit cette force, étant comprimé dans sa largeur et étiré dans sa longueur.
+
+![](../../../assets/relativite-generale/marees2.gif)
+
+*Fig. 1.3&#8239;: Détail du champ gravitationnel*
+
+Sur la partie gauche, les flèches rouges indiquent la direction et l’intensité de la force d’attraction ressentie par chaque point (l’intensité est donnée par la longueur des flèches). La partie droite du schéma montre le détail de la force appliquée aux 4 points considérés. La décomposition de ces forces selon deux axes perpendiculaires met en évidence les forces de marée (flèches bleues) qui compriment l’objet. Dans l’autre direction, les flèches vertes représentent la composante verticale de l’attraction&#8239;; elles sont reportées tout à droite du schéma, et leur différence est représentée par la flèche violette. Cette dernière représente donc la force d’étirement produite par la différence de gravité entre deux points de distance au centre différente. Vu du point B<sub>1</sub> par exemple, la flèche violette représente la force qui éloigne B<sub>2</sub>.
+
+Les explications qui précèdent sont donnnées dans un langage newtonnien. Mais on peut interpréter le rapprochement des trajectoires au voisinage de l’objet massif de deux façons différentes&#8239;:
+
+- par une force qui agit pour obliger les objets à se rapprocher (approche newtonnienne)&#8239;;
+- par une courbure de l’espace (approche relativiste).
+
+Dans la première de ces interprétations, les forces de marées apparaissent comme des forces fictives, n’ayant pas de source précise. De plus, leur action instantanée est en contradiction avec la Relativité Restreinte.
+
+Dans la seconde interprétation, les particules en chute suivent tout simplement des trajectoires naturelles, dans un espace courbe. Expliquons cela par analogie&#8239;: la surface de la Terre nous semble grossièrement plate, mais elle ne l’est pas, même localement. Elle est parsemée de bosses et de creux, que sont les montagnes et les vallées. Où coule la rivière&#8239;? dans le fond de la vallée, car c’est l’endroit où son énergie potentielle est minimale (attirée par la Terre, l’eau tombe tant qu’elle le peut). Dans l’espace courbe qu’est la surface du sol montagnard, le torrent suit une géodésique&#8239;: c’est une courbe de moindre énergie.
+
+Par analogie, on peut considérer que les deux particules A<sub>1</sub> et B<sub>1</sub> précédentes tombent simplement selon une trajectoire naturelle dans un espace courbe. Si l’espace était plat, leurs trajectoires seraient parallèles et parcourues à vitesse constante, mais puisque l’espace est courbé, elles se coupent au centre de l’objet attracteur et la vitesse augmente au cours de la chute. La courbure de l’espace est produite par l’objet attracteur.
+
+## Chronogéométrie
+
+<span id="Chronogé"></span>
+
+La Relativité Générale se fonde sur la géométrie de l’espace-temps, déterminée par le contenu en matière-énergie de l’Univers. C’est là l’idée originale d’Einstein. Généralisant le principe d’inertie, il a imaginé que les corps se déplacent **toujours** selon ce principe, mais dans un espace-temps déformé par la matière. Le principe d’inertie galiléen indique qu’une particule se déplace, tant qu’elle n’est pas soumise à des forces, en ligne droite. Mais qu’est-ce qu’une ligne droite&#8239;? C’est le chemin le plus court pour relier deux points. Or à la surface d’une sphère par exemple, la ligne de plus court chemin n’est pas une droite, mais un arc de grand cercle&#8239;: c’est la trajectoire suivie par les avions à la surface de la Terre. Si l’Univers était à deux dimensions, et de forme sphérique, les mobiles inertiels parcouraient donc des arcs de grand cercle. Ils seraient tout naturellement contraints de rester dans leur espace&#8239;! L’arc de grand cercle y est la ligne la plus rapide pour aller d’un point à un autre.
+
+Partant de cette idée, Einstein a envisagé que notre espace-temps ne soit pas plat, comme l’intuition courante nous le fait croire, mais parfois courbé. Alors, un mobile inertiel, comme par exemple une planète autour du Soleil, suivrait une trajectoire qui épouse la forme de l’espace-temps. Au voisinage du Soleil, il est évident que la déformation doit avoir la symétrie sphérique. Et donc que la trajectoire inertielle de la planète doit tourner autour…
+
+La déformation de l’espace-temps produite par une masse est d’autant plus forte que l’on est plus près. La courbure de l’espace est donc plus importante qu’à grande distance, c’est pourquoi les planètes proches vont plus vite. Dans l’autre direction, un objet qui tombe en chute libre rencontre, en avançant, un espace-temps de plus en plus courbé, et c’est pourquoi sa vitesse augmente.
+
+Il faut donc voir la modélisation de la gravité par la géométrie comme faisant intervenir également le temps. D’où le nom de chronogéométrie qu’on peut attacher à cette description de l’espace-temps.
+
+Pour faire intervenir le temps, il suffit de l’incorporer à la description de la même manière que l’espace, donc de l’introduire comme quatrième variable après les trois variables d’espace. Mais la géométrie sera semblable, avec cette dimension de plus. Il faut donc d’abord étudier la géométrie elle-même.
+
+**Géométrie euclidienne**C’est la géométrie de l’école, qui nous semble si naturelle qu’on ne saurait la remettre en question. Sur quoi est-elle basée&#8239;? Sur des observations, et c’est ce qui fait sa force.
+
+Malgré cette base expérimentale, la Géométrie euclidienne est une abstraction pure. Accrochons deux pendules (ficelle soutenant une petite masse), au plafond. Ils se positionnent verticalement sous l’effet de la pesanteur. Visuellement, les ficelles sont parallèles. Plus précisément, si on mesure leur distance aux deux extrémités, on trouve bien sûr la même valeur. Si on prolonge par la pensée ces deux ficelles, on obtient la notion euclidienne de parallèles&#8239;: ce sont deux droites qui ne se rencontrent jamais (elles gardent constante leur distance). A partir de là, Euclide a bâti toute sa Géométrie, celle qui est toujours enseignée au niveau élémentaire. Le nom même Géométrie signifie en grec&#8239;: mesure de la Terre. Il montre bien que cette théorie est basée sur des observations pratiques.
+
+L’abstraction vient de l’erreur commise en mesurant les distances des deux ficelles en haut et en bas. Il est impossible de mettre en évidence une différence, pourtant cette différence existe. Et le vrai prolongement des ficelles donne deux droites qui se coupent au centre de la Terre. La Géométrie euclidienne est donc basée sur une erreur de mesure. Remarquez de plus que la géométrie d’Euclide serait la bonne, s’il n’y avait pas la Terre… C’est bien la preuve que la présence de la Terre a une influence sur la géométrie (au-delà du nom…). **Et ce qui fait que la Relativité Restreinte ne s’adresse, strictement, qu’à un Univers vide.**
+
+Euclide a eu du génie, car il a résumé sa Géométrie en cinq postulats, dont le dernier a donné des sueurs aux mathématiciens pendant des siècles. Ce dernier postulat dit que "dans un plan, par un point extérieur à une droite on peut faire passer une parallèle à cette droite, et une seule". Ce postulat avait, pour les mathématiciens, des allures de théorème&#8239;: ils en ont cherché vainement une démonstration à partir des quatre premiers. L’échec de ces recherches **ne prouve pas** l’impossibilité de démontrer. La démonstration pourrait être trop difficile pour avoir été trouvée. Mais Gauss, dès 1817, a soupçonné que ce postulat **ne pouvait pas** être démontré&#8239;; on dit dans ce cas qu’il est *indépendant* des autres.
+
+## Géométries non euclidiennes
+
+<span id="Géononeuc"></span>
+
+C’est Gauss qui est à l’origine de ces géométries. Il a créé une géométrie sur la surface d’une sphère, la géométrie elliptique, dans laquelle les géodésiques sont les intersections avec la surface, des plans passant par le centre. Ce sont donc les grands cercles de la surface. Par deux points distincts passe une droite et une seule. Mais étant donnés une ligne et un point extérieur à cette ligne, il n’existe pas de ligne passant par ce point et ne la coupant pas. Donc, il n’existe pas de parallèle à la ligne donnée passant par le point. Cette géométrie satisfait à tous les autres axiomes d’Euclide. C’est donc la première géométrie non euclidienne.
+
+L’existence de géométries qui satisfont les premiers postulats d’Euclide, mais pas le cinquième, prouve que ce dernier en est indépendant. Euclide a donc admis que par un point extérieur à une droite passe une parallèle et une seule. On peut postuler, à la place, que par ce point ne passe aucune doite parallèle à la droite donnée, on obtient la géométrie de Riemann, ou au contraire qu’il y en a une infinité, et on obtient les géométries hyperboliques de Lobatchevski et Boliyai.
+
+**Choix d’Einstein**Sur la sphère, l’arc de grand cercle est parcouru à vitesse constante. On peut donc bien considérer que c’est un mouvement inertiel, le long d’une ligne qui est **la plus droite possible**. Définissons alors ces lignes naturelles, que nous appellerons *géodésiques*, comme étant les lignes parcourues par des mobiles inertiels. Précisons que inertiel signifie&#8239;: sans subir de forces extérieures.
+
+On peut encore généraliser cette idée, en considérant des mouvements accélérés (donc non inertiels au sens classique). Considérons un objet en chute libre (qui ne subit d’autre force que la gravité), vers un corps central. Il tombe en ligne droite, radiale, vers le centre de l’attracteur. Mais son mouvement est accéléré. Si on imagine que l’espace-temps est modifié par la masse centrale de telle manière que les intervalles d’univers soient modulés en fonction de la distance au centre, alors l’objet en chute libre suit une trajectoire inertielle dans cet espace-temps. Par conséquent, en modélisant la géométrie de l’espace-temps par les masses présentes, on peut ramener tout mouvement à un mouvement inertiel.
+
+Cette idée étant posée, il reste à la formaliser. Pour cela, il faut décrire la géométrie de l’espace-temps, et dire qu’elle est équivalente à son contenu matériel… La description de l’espace-temps se fait par l’intermédiaire de la métrique.
+
+### Coordonnées de Gauss
+
+<span id="CoordGauss"></span>
+
+Les coordonnées de Gauss sont des coordonnées curvilignes. On a l’habitude de mesurer les longueurs sur des règles droites. Pourtant, losqu’un tailleur prend vos mesurations, il utilise un mètre de couturière, ruban souple gradué qui s’adapte à la forme du corps pour en obtenir les mesures. Les coordonnées de Gauss sont basées sur ce principe&#8239;: elles sont mesurées le long de lignes pouvant être courbes.
+
+![](../../../assets/relativite-generale/coordonneesGauss.gif)
+
+Pour mesurer un plan, il faut habituellement deux droites perpendiculaires graduées (coordonnées cartésiennes). On détermine la position d’un point en y faisant passer deux parallèles aux axes de coordonnées. Par définition, les parallèles issues de deux points différents ne se coupent pas. Pour les coordonnées de Gauss, c’est la propriété qui est retenue&#8239;: les courbes le long desquelles on mesure les longueurs ne doivent pas se couper. Et naturellement, entre deux courbes quelconques, il doit en exister une qui vérifie aussi la propriété.
+
+### Mollusque de référence
+
+<span id="Molluréfér"></span>
+
+L’étude de la gravitation faite par Einstein lui a montré qu’il n’est pas possible de trouver un corps rigide qui serve de point de repère. Dans un champ gravitationnel, ce corps doit se déformer, pour s’adapter. On peut toujours imaginer et trouver un champ assez intense pour cela,&#8239;: c’est le cas des marées, qui déforment le géoïde, c’est aussi le cas d’un satellite qui tournerait autour de sa planète en deça de la limite de Roche. Puisqu’on ne peut pas trouver de corps rigide qui convienne pour matérialiser un référentiel, Einstein a imaginé un objet assez souple pour s’adapter aux différentes conditions qu’il rencontre.
+
+C’est un tel objet qu’il nomme *mollusque de référence*.
+
+Il a la propriété correcte de suivre les déformations de l’espace-temps. Mais il conserve la notion intuitive de séparation entre coordonnées d’espace et de temps, ce que la théorie ne justifie absolument pas.
+
+Les référentiels étant maintenant donnés, il faut définir les relations entre points voisins, et ceci se fait par la définition d’une métrique. La métrique est la distance qui sépare deux poits voisins. Nous avons déjà vu, en Relativité Restreinte, la métrique de Minkowski qui lui est appropriée. Mais il faut définir d’autres métriques adaptées à diverses situations.
+
+### Métrique de Minkowski
+
+<span id="MétriMinko"></span>
+
+La métrique décrit les propriétés **locales** de l’espace-temps. Elle donne la distance infinitésimale entre deux points voisins. Les propriétés de l’Univers n’étant pas forcément identiques en tous points, la métrique ne doit pas être la même partout&#8239;!
+
+Considérons d’abord l’Univers à très grande échelle, où le Principe Cosmologique s’applique. Si la courbure est nulle, c’est-à-dire si l’Univers est euclidien, la métrique de Minkowski est pertinente&#8239;:
+
+$$
+ds^2 = c^2\,dt^2 - dx^2 - dy^2 - dz^2
+$$
+
+Elle est définie en coordonnées cartésiennes (les coordonnées habituelles), et décrit un espace-temps localement plat. Nous l’avons déjà rencontrée en Relativité Restreinte, où la présence des masses n’est pas considérée. Pour la Cosmologie, ou l’étude des objets compacts, il faut définir une métrique différente, capable de représenter les déformations géométriques de l’espace-temps.
+
+### Métrique de Schwarzschild
+
+<span id="MétriSchwa"></span>
+
+Au voisinage d’un corps massif (étoile normale, naine blanche, étoile à neutrons, trou noir), il est bien évident que la gravité est forte, et que le champ gravitationnel présente la **symétrie sphérique**. Dans ce cas, c’est la métrique de Schwarzschild qui s’applique&#8239;:
+
+$$
+ds^2 = \left(1 - r_s/r\right) dt^2 - \frac{1}{1 - r_s/r}\,dr^2 - r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)
+$$
+
+Elle est définie en coordonnées sphériques, qui représentent naturellement la symétrie de l’espace autour d’un objet compact.
+
+La métrique montre un premier terme qui dépend du temps. Son coefficient dépend d’une constante r<sub>s</sub>. A l’extérieur de l’objet compact, r &gt; r<sub>s</sub>. Donc le coefficient de dt<sup>2</sup> est inférieur à 1. Tant qu’on reste loin de l’objet, le coefficient vaut pratiquement 1. Le second terme présente le même coefficient, mais au dénominateur. Il vaut 1 également à grande distance. La métrique se réduit alors à ds<sup>2</sup> = dt<sup>2</sup> - dr<sup>2</sup> - r<sup>2</sup> (dt<sup>2</sup> + sin<sup>2</sup> dφ<sup>2</sup>), qui est la métrique de Minkowski exprimée en coordonnées sphériques. Ceci signifie que, loin d’une masse, l’espace-temps reprend sa forme euclidienne. Par contre, à courte distance, il est réellement déformé.
+
+r<sub>s</sub> = 2 G M / c<sup>2</sup> (exprimé en unités usuelles) est le rayon de Schwarzschild. La complexité de cette métrique est justifiée par la déformation de l’espace-temps imposée par le corps massif. Au voisinage des corps massifs (étoiles à neutrons, trous noirs…), c’est elle qui doit être considérée.
+
+Le sinus qui apparaît est dû à l’utilisation des coordonnées sphériques.
+
+### Coordonnées comobiles
+
+<span id="Coordcomob"></span>
+
+Avant de décrire la métrique FLRW, il faut définir un système de coordonnées adaptées à décrire un Univers non statique.
+
+Les coordonnées comobiles sont indispensables en cosmologie, et plus généralement en Relativité. Considérons deux points dans l’espace-temps, dont la distance instantanée est d. Si l’espace est en expansion, la distance d croît avec le temps. Il faut donc remplacer la variable par une fonction du temps. Mais imagninez qu’on dessine dans l’espace-temps, une grille régulière qui représente les coordonnées. Si l’espace-temps est en expansion, la grille qui lui est attachée croît avec lui. Et donc la distance mesurée sur cette grille reste constante. Puisque l’accroissement de distance entre les galaxies n’est pas dû à un déplacement de ces galaxies, mais à une dilatation de l’Univers entre elles, il est logique de considérer que leur distance reste constante. C’est ce que permettent les coordonnées comobiles.
+
+Soit r(t) la distance entre deux points A et B. Elle est variable, en fonction de l’évolution de l’espace-temps, c’est-à-dire en fonction du temps t. Mais cette évolution est la même en tous points, d’après le principe cosmologique. Donc, elle ne dépend pas des coordonnées d’espace. Soit d la distance comobile entre ces points. Elle est constante, mais bien sûr r(t) est fonction de d. On le traduit par l’écriture&#8239;:
+
+r(t) = a(t) d
+
+La nouvelle fonction a(t) ainsi définie, représente la variation de la distance en fonction du temps, et se nomme *facteur d’échelle*. d représente la distance comobile, c’est-à-dire comme si l’expansion n’existait pas. Comme nous venons de le voir, le facteur d’échelle ne dépend que de t.
+
+On peut illustrer les coordonnées comobiles par un schéma&#8239;:
+
+![](../../../assets/relativite-generale/comobile.gif)
+
+Supposons que l’espace entre les galaxies soit quadrillé, et que le quadrillage s’écarte avec l’expansion, comme s’il était peint dans l’espace-temps lui-même. Le schéma montre les coordonnées comobiles d’une partie de l’Univers à deux instants différents. A gauche, l’Univers est encore contracté&#8239;; les points A et B, qui représentent deux galaxies, ont les coordonnées (2, 6) et (8,2). La distance entre A et B est de 7,2 unités (théorème de Pythagore).
+
+Plus tard, à droite, les distances dans l’Univers ont doublé. Mais la grille de coordonnées a aussi doublé, et les points A et B sont toujours en (2, 6) et (8,2). Le calcul de la distance entre A et B donne toujours 7,2 en unités comobiles. Ainsi, la distance comobile entre les deux galaxies, **mesurée sur ce quadrillage**, ne change pas&#8239;! Les deux galaxies sont au repos dans leur système de coordonnées, c’est l’espace-temps qui s’agrandit entre elles.
+
+Mais en coordonnées réelles, r(t) = a(t) d. Puisque nous avons dit que les distances réelles avaient doublé, on peut écrire à l’instant t<sub>2</sub> de la figure de droite&#8239;:
+
+r(t<sub>2</sub>) = 2 d
+
+Où l’on voit que la distance comobile étant la même, la distance réelle est bien doublée&#8239;!
+
+Le quadrillage définit un système de coordonnées nommées *coordonnées comobiles*. Notons *r* la distance entre les deux galaxies, et *x* la distance comobile entre elles. L’une varie, l’autre non. Notons *a(t)* la proportion entre les deux&#8239;:
+
+*r(t)* = *a(t) x*
+
+On appelle *facteur d’échelle* la fonction a(t). Elle décrit l’expansion de l’Univers en fonction du temps.
+
+<Encadre type="plus">
+Si on suppose *a(t)* = *1 + t,* on a *r(t)* = *(1 + t) x* = *x + t x*.<br />Au temps *t* = *0*, on trouve *r(0)* = *x*.<br />Au temps *t* = *1*, *r**(1)* = *2 x*&#8239;; à *t* = *2*, *r(2)* = *3 x*…<br />Les distances augmentent donc linéairement en fonction du temps.
+</Encadre>
+
+### Métrique de Robertson-Walker
+
+<span id="MétRobWal"></span>
+
+C’est la métrique générale adaptée à la description de l’Univers. Elle suppose l’espace-temps homogène.
+
+Elle est parfois notée **métrique FLRW**, rappellant tout de même qu’elle a été définie d’abord par Friedmann et Lemaître&#8239;! Elle est définie par&#8239;:
+
+$$
+ds^2 = -c^2\,dt^2 + a(t)^2\left[\frac{dr^2}{1 - k r^2} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]
+$$
+
+La métrique, adaptée à l’étude globale de l’Univers, utilise les coordonnées comobiles, compatibles avec le principe cosmologique.
+
+## Formalisme tensoriel
+
+<span id="Formatenso"></span>
+
+Le principe de Relativité énonce que tous les référentiels sont équivalents. Or un référentiel est défini par un système de coordonnées. Donc, les lois de la physique doivent être réécrites dans un formalisme indépendant d’un système de coordonnées particulier. Et ceci est bien naturel, puisque les déformations sont locales, donc différentielles (la physique décrit les différences entre deux points voisins). C’est le calcul tensoriel qui permettra de représenter les lois dans ces conditions.
+
+Pour écrire l’équation fondamentale d’Einstein, il faut donc représenter mathématiquement ces déformations géométriques. Ce problème est compliqué, mais il avait déjà été résolu par Riemann et Lobatchevski, qui avaient fondé les géométries non euclidiennes. Elle s’appuie sur un tenseur (tableau de nombres) de dimension 4 (4 × 4 nombres), qui comprend donc 16 valeurs&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td><td>a<sub>14</sub></td></tr>
+<tr><td>a<sub>21</sub></td><td>a<sub>22</sub></td><td>a<sub>23</sub></td><td>a<sub>24</sub></td></tr>
+<tr><td>a<sub>31</sub></td><td>a<sub>32</sub></td><td>a<sub>33</sub></td><td>a<sub>34</sub></td></tr>
+<tr><td>a<sub>41</sub></td><td>a<sub>42</sub></td><td>a<sub>43</sub></td><td>a<sub>44</sub></td></tr>
+</tbody>
+</table>
+</div>
+
+Chaque ligne, et chaque colonne, correspond à l’une des 4 variables x, y, z, t (ou à d’autres coordonnées si l’espace-temps est décrit différemment).
+
+### Tenseur métrique
+
+<span id="Tensemétri"></span>
+
+Il est rare que toutes les valeurs soient indépendantes. Prenons par exemple le tenseur métrique g<sub>μν</sub> pour la métrique la plus simple, celle de Minkowski ds<sup>2</sup> = c<sup>2 </sup>dt<sup>2</sup> - dx<sup>2</sup> - dy<sup>2</sup> - dz<sup>2</sup>&#8239;:
+
+g<sub>μν</sub> =
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>c<sup>2</sup></th><th>0</th><th>0</th><th>0</th></tr>
+<tr><th>0</th><th>-1</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+
+0
+
+0
+
+0
+
+0
+
+-1
+
+0
+
+0
+
+0
+
+0
+
+-1
+
+On voit, sur la diagonale, les coefficients du ds<sup>2</sup>&#8239;: c<sup>2</sup> coefficient de dt<sup>2</sup>, et -1 pour les trois autres.
+
+L’algèbre tensorielle est basée sur le calcul linéaire&#8239;: en multipliant deux fois ce tenseur par le vecteur (dt, dx, dy, dz), on obtient le ds<sup>2</sup> de la métrique de Minkowski. Il constitue donc une représentation de cette métrique. Mais sa présentation est bien plus riche, car les calculs effectués grâce à lui permettent de manipuler en bloc plusieurs équations différentes.
+
+Le tenseur métrique ci-dessus ne comporte que 4 composantes non nulles. D’autres tenseurs en ont un peu plus. Par exemple, si le tenseur est antisymétrique, les valeurs opposées par rapport à la diagonale qui contient les 0, doivent être égales en valeur absolue, mais de signes opposés&#8239;:
+
+g<sub>μν</sub> =
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>0</th><th>+a<sub>12</sub></th><th>+a<sub>13</sub></th><th>+a<sub>14</sub></th></tr>
+<tr><th>-a<sub>12</sub></th><th>0</th><th>+a<sub>23</sub></th><th>+a<sub>24</sub></th></tr>
+<tr><th>-a<sub>13</sub></th><th>-a<sub>23</sub></th><th>0</th><th>+a<sub>34</sub></th></tr>
+<tr><th>-a<sub>14</sub></th><th>-a<sub>24</sub></th><th>-a<sub>34</sub></th><th>0</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+
+Les cellules qui ont les valeurs opposées sont représentées de la même couleur. Sur la diagonale, la seule façon de satisfaire à a<sub>ii</sub> = -a<sub>ii</sub> est 2 × a<sub>ii</sub> = 0, soit a<sub>ii</sub> = 0. Il ne reste que 6 valeurs différentes (celles situées au-dessus de la diagonale par exemple, les autres s’en déduisant par changement de signe).
+
+Le tenseur métrique le plus général possède effectivement 16 coefficients. Mathématiquement, le coefficient a<sub>ij</sub> représente le produit scalaire du vecteur de base e<sub>i</sub> par le vecteur de base e<sub>j</sub>.
+
+### Tenseur de Ricci
+
+<span id="TenseRicci"></span>
+
+Le tenseur de Ricci (formulé par Gregorio Ricci-Curbastro) permet, par des valeurs appropriées, de représenter la géométrie locale de l’espace-temps. Il décrit comment varient les vecteurs de base (les axes de coordonnées et leurs unités). Il représente donc les déformations de l’espace entre deux points voisins. Dans la figure 1.3, les flèches rouges montrent l’attraction ressentie en chaque point du rectangle. Le tenseur de Ricci correspondant exhiberait les différences entre ces flèches, de façon à pouvoir calculer les différents points à partir de l’un d’eux. Si je connais le point A, et si je sais que autour de A la variation du coefficient de x est de dx, je peux calculer la valeur de x au point B. *Idem* pour les autres coordonnées.
+
+Ainsi, de proche en proche, on pourra calculer une trajectoire complète par transformations successives.
+
+### Tenseur impulsion-énergie
+
+<span id="Tenimpéne"></span>
+
+Le tenseur impulsion-énergie décrit le contenu énergétique de l’espace-temps, en fonction de la matière et de l’énergie qui s’y trouvent (puisque la matière est équivalente à de l’énergie en vertu de E = mc<sup>2</sup>). Comme les tenseurs précédents, il décrit non pas le contenu absolu, mais son évolution d’un point à un point voisin. C’est lui qui décrit donc l’action des masses, et des énergies, qui agissent dans l’espace-temps.
+
+### Equation d’Einstein
+
+<span id="EquatEinst"></span>
+
+Nous pouvons maintenant écrire l’équation d’Einstein. Nous avons dit que la Relativité Générale décrit la géométrie de l’espace-temps en fonction de son contenu matériel (et énergétique). Pour cela, l’équation d’Einstein égale simplement un tenseur représentant la géométrie de l’espace-temps (notons-le G pour l’instant), à un autre représentant son contenu matière-énergie (noté E). La géométrie est donc modelée par la matière et l’énergie présentes.
+
+L’équation d’Einstein s’écrit&#8239;:
+
+G = E
+
+Nous avons supposé que toute la description de la géométrie était comprise dans le tenseur G, et toute la description de la matière-énergie dans le tenseur E. La situation n’est évidemment pas aussi simpliste, mais la structure générale de l’équation est bien celle-là. De manière plus détaillée, l’équation s’écrit&#8239;:
+
+$$
+R_{\mu\nu} - \frac{1}{2}\,g_{\mu\nu}\,R = \frac{8 \pi G}{c^4}\,T_{\mu\nu} - \Lambda\,g_{\mu\nu}
+$$
+
+- R<sub>μν</sub> est le tenseur de Ricci, g<sub>μν</sub> la métrique, et R un coefficient de courbure. L’ensemble des termes de gauche représente donc bien la géométrie.
+- T<sub>μν</sub> est le tenseur impulsion-énergie, et Λ est la constante cosmologique. Cette dernière s’interprète de façon différente, mais sa position ici à droite de l’équation correspond à son interprétation en terme d’énergie du vide. Les termes de droite concernent donc le contenu de l’espace-temps.
+
+Si on place la constante cosmologique à gauche, elle prend un aspect géométrique, qui peut être utile dans certaines circonstances, mais c’est la première interprétation qui correspond aujourd’hui à la tendance en cosmologie (la *tendance* en cosmologie représente un courant majoritaire, étayé par des résultats expérimentaux et/ou théoriques. Ce n’est pas le seul désir de changer pour renouveler les stocks, comme dans d’autres domaines…).
+
+### Trou noir
+
+<span id="Trounoir"></span>
+
+Un trou noir correspond à la métrique de Schwarzschild, qui s’applique à sa symétrie sphérique, en l’absence de rotation puisque celle-ci modifie la symétrie. Le modèle qui décrit un trou noir en rotation est celui de Kerr, mais c’est une [autre histoire](../../partie-4/trous-noirs/).
+
+Nous avons vu plus haut que la métrique de Schwarzschild est équivalente à celle de Minkowski, à grande distance (lorsque r est grand devant r<sub>s</sub>, donc lorsque 1 - r<sub>s</sub> / r vaut pratiquement 1). Mais près du trou noir, cette approximation n’est absolument plus valable. Une particule qui tombe vers le trou noir se trouve, à un instant t, à la distance r du trou noir, et r &gt; r<sub>s</sub> (rayon de Schwarzschild de l’objet). Faisons donc tendre r vers r<sub>s</sub> par valeurs supérieures (r reste toujours plus grand que r<sub>s</sub>). Alors, r<sub>s</sub> / r tend vers 1 par valeurs inférieures. Le terme en dt<sup>2</sup> de la métrique de Schwarzschild tend donc vers 0. Le dernier terme r<sup>2</sup> (dθ<sup>2</sup> + sin<sup>2</sup>θ dφ<sup>2</sup>) tend vers une valeur finie. Enfin, le terme médian
+
+$$
+\frac{1}{1 - r_s/r}\,dr^2
+$$
+
+tend vers l’infini, puisque le dénominateur 1 - r<sub>s</sub> / r tend vers 0. Donc le ds<sup>2</sup> tend vers l’infini.
+
+$$
+ds^2 = \left(1 - r_s/r\right) dt^2 - \frac{1}{1 - r_s/r}\,dr^2 - r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)
+$$
+
+Par conséquent, l’intervalle entre deux événements tends vers l’infini. Ce qui veut dire que, vu de l’extérieur, ce qui se passe à la surface du trou noir est figé.
+
+## Vérifications de la théorie
+
+<span id="Vérifthéor"></span>
+
+### Décalage gravitationnel
+
+<span id="Décalgravi"></span>
+
+Une grande masse courbe l’espace-temps en son voisinage. La masse de la Terre est-elle suffisante pour que son effet soit mesurable&#8239;? La réponse est affirmative&#8239;! Le décalage spectral gravitationnel produit par la Terre est très faible, et des mesures très précises sont nécessaires pour le mettre en évidence.
+
+Ceci a été fait en utilisant l’effet Mössbauer, qui produit une lumière de longueur d’onde très précise (une raie très fine). Cette précision a permis la mesure, et confirmé la prévision de la Relativité Générale.
+
+### Eclipse totale de Soleil
+
+<span id="EcltotSol"></span>
+
+La déviation des rayons lumineux a été confirmé dès l’éclipse totale de Soleil du 29 mai 1919. Une photo des étoiles visibles autour de la Lune cachant le Soleil a été prise. La comparaison avec une photo réalisée six mois auparavant, lorsque le Soleil était de l’autre côté du ciel, loin de ce champ d’étoiles, a montré que les étoiles paraissaient légèrement plus éloignées qu’en l’absence du Soleil. Les rayons étant déviés vers l’observateur, les images des étoiles sont écartées de leur position naturelle. Tout se passe comme si les rayons avaient traversé le verre d’une lentille convergeante. C’est ce qui justifie le nom que l’on donne maintenant à ces phénomènes.
+
+La courbure des rayons lumineux est totalement inexplicable, et même inconcevable, dans la théorie Newtonienne. Puisque la masse *m* du photon est nulle, la force Newtonienne qu’il ressent *F = G M m / r<sup>2</sup>* est strictement nulle. Mais en Relativité, la courbure de l’espace-temps n’a aucun rapport avec la lumière (on l’a vu dans la dérivation de la transformation de Lorentz)&#8239;; c’est une propriété de l’espace-temps lui-même, qui s’applique donc à tout ce qui s’y trouve, matière et lumière confondues.
+
+Ce test a été une magnifique confirmation de la Relativité Générale, et en particulier du principe d’équivalence dont elle procède.
+
+Depuis cette première observation, on a pu faire la même expérience en radio, en observant un quasar qui passe à proximité du soleil. La précision de la radiosatronomie atteignant la milliseconde d’arc, et l’effet étant de l’ordre de la seconde, on voit que la vérification est très précise.
+
+En rdioastronomie, on peut même se payer le luxe de faire des mesures lorsque le soleil est loin du quasar&#8239;: déplacement de 4 millisecondes d’arc à 90° du soleil&#8239;! Et enfin de 0,17 millisecondes d’arc à 175° du soleil, c’est-à-dire quasiment à l’opposé…
+
+### Lentilles gravitationnelles
+
+<span id="Lentigravi"></span>
+
+Depuis l’éclipse de Soleil de 1929, on a considéré de bien plus grandes masses&#8239;: les objets produisant la déviation sont maintenant des galaxies, voire des amas de galaxies. Bien sûr, la distance est bien plus élevée, et les lumières déviées encore plus lointaines. Il y a une autre différence avec l’éclipse&#8239;: la Terre tournant autour du Soleil en un an, six mois suffisent pour que le Soleil sorte de devant les objets déviés. Par contre, les galaxies et amas qui vont produire le même phénomène resteront pour une durée extrêmement longue (des millions, voire des milliards d’années) devant les mêmes lumières. Impossible donc de faire une différence entre deux photos avec et sans l’objet déflecteur.
+
+Le premier exemple a été trouvé en 1979, lorsqu’on a montré que deux quasars distants de 5,7″ avaient exactement le même spectre. On en a conclu qu’il s’agissait de deux images du même objet. Beaucoup d’autres exemples ont été trouvés depuis.
+
+La déviation des rayons lumineux est maximum si la source lumineuse et la masse sont alignées avec la Terre (avec l’observateur). Dans ce cas, il y a symétrie autour de l’axe de visée, et selon la distance entre la source et la masse, on observera un simple point lumineux amplifié (puisque tous les rayons émis dans un cône convergent vers l’observateur), ou bien un anneau lumineux. Ces deux cas se produisent, bien que rarement.
+
+Lorsque les conditions de distance et/ou d’alignement ne sont pas parfaitement remplies, on observe des sortes d’aberrations, comme les aberrations optiques. On voit alors des *arcs lumineux* (image d’une galaxie lointaine), des points multiples (*croix d’Einstein*), ou simplement des déformations de l’image d’une galaxie.
+
+On peut aussi avoir ce phénomène avec des masses bien plus faibles, et des objets plus proches. Par exemple si une naine brune (un centième de la masse du Soleil) passe devant une étoile de la Galaxie. Cette idée a été exploitée pour dénombrer les naines brunes existant dans la Voie Lactée. On nomme de dernier phénomène *micro lentille gravitationnelle*.
+
+L’analogie avec une lentille de verre convergeante justife le nom de *lentille gravitationnelle*. Aujourd’hui d’observation courante, les lentilles gravitationnelles sont une précieuse source de renseignements dans de nombreux domaines. En particulier, elles permettent de d’évaluer la masse des objets qui les produisent, qu’ils soient visibles ou non…
+
+![](../../../assets/relativite-generale/abell2218.jpg)
+
+Arcs gravitationnels produits par l’amas Abell 2218 <br />photo NASA, ESA, Richard Ellis (Caltech) and Jean-Paul Kneib (Observatoire Midi-Pyrénées, France)
+
+![](../../../assets/relativite-generale/G2237_0305.jpg)
+
+Lentille gravitationnelle G2237+0305<br />photo Credit&#8239;: NASA, ESA, and STScI
+
+Cette image montre la Croix d’Einstein, nommée ainsi parce que la Relativité Générale explique ce que l’on voit. Les quatre points extérieurs sont des images d’un même quasar, située derrière l’objet central, qui est une galaxie servant de lentille gravitationnelle. Le très bon alignement, dû au hasard, entre les deux objets, permet la formation de ce mirage. Ces phénomènes optiques sont de magnifiques confirmations des idées d’Einstein qui ont fondé la Relativité Générale. La distance angulaire entre les deux images en haut et en bas est de seulement 1,6 secondes d’arc. L’image a été prise par la camera FOC (Faint Object Camera) de l’Agence Spatiale Européenne, à bord du télescope spatial.
+
+### Ondes gravitationnelles
+
+<span id="Ondesgravi"></span>
+
+La résolution de l’équation d’Einstein permet de mettre en évidence des défomations périodiques de l’espace-temps produites par le déplacement des masses (exactement comme la déplacement des charges électriques produit des déformations du champ électromagnétique, c’est-à-dire des ondes électromagnétiques). On en déduit que les masses en mouvement produisent des ondes gravitationnelles.
+
+Le problème vient de la différence énorme entre l’intensité des deux interactions que l’on vient de citer. La gravitation est 10<sup>38</sup> fois plus faible que l’interaction électromagnétique. Aussi, l’énergie transportée par les ondes gravitionnelles est-elle plus faible dans les mêmes proportions. Et c’est tant mieux pour nous, car si elles avaient la même intensité, les tremblements de terre les plus violents ne seraient, en comparaison, que de douces plaisanteries (et ils ne le sont malheureusement pas).
+
+Dans ces conditions, la détection des ondes gravitationnelles est un problème très sérieux, non encore résolu. Des instruments volumineux ont été construits dans ce but (VIRGO, LIGO), mais ils n’ont toujours pas la sensibilité suffisante pour espérer détecter des petits phénomènes courants. Ils ne pourraient détecter, à la rigueur, que des effondrement d’une étoile massive en trou noir à courte distance, ou la fusion de deux trous noirs.
+
+A ce propos, il n’est pas question d’envisager que deux trous noirs se rencontrent par hasard et fusionnent&#8239;; la probabilité est bien trop faible. Pour que deux trous noirs fusionnent, il faut qu’ils soient déjà proches l’un de l’autre, c’est-à-dire en orbite commune. Un tel couple peut résulter de l’effondrement de deux étoiles déjà associées et assez massives pour suivre un tel destin.
+
+Le 14 septembre 2015, ceci a été confirmé par l’observation de la fusion de deux trous noirs, de 29 et 36 M<sub>⊙</sub> respectivement. Leur fusion a donné un nouveau trou noir de 62 M<sub>⊙</sub>. Les 3 M<sub>⊙</sub> qui manquent ont été dissipées sous forme d’énergie gravitationnelle&#8239;! C’est une confirmation de plus de la Relativité Générale.
+
+Dans une situation proche, on avait découvert un couple d’étoiles à neutrons, dont l’un des membres est un pulsar. Le couple est nommé *pulsar binaire*. Il est nommé PSR 1913+16. Les deux objets sont compacts, et tournent à une distance très faible l’un de l’autre, de l’ordre de 3 R<sub>⊙</sub> (soit un peu plus de 2 millions de kilomètres). L’excentricité est de 0,66, et l ’orbite est parcourue en moins de 8 heures. Dans ce ballet infernal, selon la Relativité Générale, les deux étoiles doivent rayonner des ondes gravitationnelles, mais le calcul montre qu’elles sont encore indétectables avec les instruments actuels.
+
+Cependant, la production de ces ondes entraîne une perte d’énergie du couple. D’où provient l’énergie rayonnée&#8239;? La seule possibilité est l’énergie potentielle des deux étoiles, qui définit leur distance. Perdant de l’énergie, elles se rapprochent inexorablement l’une de l’autre. Or la période des pulsations d’un pulsar est extrêmement précise (elle provient de sa rotation sur lui-même). Et puisque l’orbite est très excentrique, il y a de grandes variations de vitesse entre le périastre et l’apoastre. Donc, un décalage Doppler différent entre ces deux points. La mesure de ce décalage variable a permi de remonter aux paramètres orbitaux, et de connaître précisément les masses des deux objets (de l’ordre de 1,4 M<sub>⊙</sub>). Enfin, les observations prolongées font apparaître une diminution de la période orbitale, en parfait accord avec celui prévu par la Relativité Générale.
+
+Ainsi, le pulsar binaire nous a donné l’opportunité de vérifier pour la première fois cette théorie dans l’une de ses prévisions les plus subtiles. Nous en avons maintenant une vérification directe, pour des objets très massifs.
+
+Plus récemment, en 2003, on a découvert un pulsar double (les deux composantes sont des pulsars) à 1.600 AL de la Terre, et nommé PSR J0737-3039. Cet objet a permi une confirmation encore bien plus précise de la théorie. En plus, des chercheurs toulousains pensent que ce couple pourrait donner une première preuve de l’existence d’une énergie du vide. Mais les instruments disponibles aujourd’hui ne sont, là encore, pas assez sensibles…
+
+### Frame dragging, ou effet Lense-Thirring
+
+<span id="Fradraeff"></span>
+
+Josef Lense et Hans Thirring, astronomes autrichiens, ont découvert en 1918 une conséquence de la Relativité Générale, qui s’observe lorsque l’objet qui produit la gravité est en rotation. Il se traduit par un entraînement de l’espace-temps par la rotation, qui en retour va modifier les géodésiques autour de l’objet. Mais cet effet est extrêmement faible, et aucune vérification n’a pu être réussie à ce jour. La sonde américaine Gravity Probe B (NASA) a été lancée en 2005, et a terminé son programme d’observations. Les données recueillies ont été traitées, mais présentent un bruit non prévu qui perturbe fortement leur interprétation. Ce bruit fait passer la précision des mesures des 1 % prévus à quelques 10 ou 20 %. Cependant, les deux phénomènes analysés ont été vérifiés, avec cette précision dégradée.
+
+## Résumé
+
+<span id="Résumé"></span>
+
+<Encadre type="plus">
+- La Relativité Générale complète la Relativité Restreinte, dont elle reprend les principes essentiels. Mais elle marque une rupture profonde avec elle, en ce sens qu’elle ne considère plus l’espace-temps comme un cadre dans lequel interagissent les particules. L’espace-temps n’existe plus en dehors de la matière qu’il contient.
+- La Relativité Générale est une théorie géométrique&#8239;: la gravitation y est décrite comme une déformation de l’espace-temps produite par les masses.
+- La Relativité Générale n’impose plus aucune limite sur les observateurs&#8239;: quelles que soit leurs vitesses relatives, ils sont pris en compte.
+- Mais la Relativité Générale a sa propre limitation. Elle décrit toujours la partie spatiale de l’espace-temps comme un continuum. Elle n’est donc pas compatible avec l’autre théorie fondamentale du XX<sup>e</sup> siècle, la Mécanique Quantique.
+- Les physiciens sont à l’œuvre, depuis très longtemps maintenant, pour trouver une théorie de gravitation quantique. Mais pour l’instant sans succès. Des théories candidates existent, mais aucune n’est pour l’instant passée du papier à l’expérience.
+- En Relativité Restreinte, le mouvement de la Terre autour du Soleil est un mouvement accéléré par la gravité&#8239;; en Relativité Générale, c’est un mouvement inertiel dans un espace-temps courbé par la masse du Soleil.
+</Encadre>

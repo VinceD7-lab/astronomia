@@ -1,0 +1,1068 @@
+---
+title: Rappels de maths
+partie: 7
+chemin: 7eme_partie/maths.php
+maj: "27/09/2017"
+resume: "Rappels de mathématiques utiles en astronomie : puissances, notation scientifique, identités remarquables, surfaces et volumes, logarithmes, angles et trigonométrie."
+---
+
+Ce chapitre contient des explications simples sur quelques point mathématiques, utiles pour comprendre les formules physiques, et certains points un peu délicats. Ce n’est pas un vrai cours de maths, mais plutôt un guide pour vous aider pas-à-pas si vous en ressentez le besoin.
+
+## Les puissances
+
+Les puissances interviennent partout en maths et en physique. C’est une notion très simple, juste basée sur la répétition d’une multiplication. Les explications ci-dessous visent à détailler le calcul sur les puissances, et montrer que leur usage est très naturel. Si vous les trouvez simplistes, c’est parfait&#8239;!
+
+Par définition, la puissance n est le produit de n termes égaux&#8239;; c’est donc **une abbréviation**&#8239;:
+
+> 10<sup>2</sup> = 10 × 10
+>
+> 10<sup>3</sup> = 10 × 10 × 10
+>
+> 10<sup>4</sup> = 10 × 10 × 10 × 10
+
+etc.
+
+Les puissances ci-dessus se lisent "10 puissance 2", "10 puissance 3" et "10 puissance 4".
+
+Nous nous sommes limités à la puissance 4, mais on peut continuer aussi loin qu’on veut&#8239;:
+
+10<sup>n</sup> = 10 × 10 × … 10 produit de n termes
+
+(lire "10 puissance n")
+
+Il est bien évident que l’on peut remplacer 10 par 2, ou 3, pour décrire les puissances respectives de ces nombres. De manière un peu plus abstraite, on peut donc remplacer 10 par une lettre, qui est censée représenter n’importe quelle valeur entière&#8239;:
+
+a<sup>n</sup> = a × a × … × a produit de n termes
+
+avec n ≥ 2, n entier, puisque nous sommes partis du carré, qui met en jeu deux termes.
+
+On voit immédiatement que a<sup>3</sup> = a<sup>2</sup> × a
+
+A gauche du =, il y a trois a et à droite il y en a 2 multipliés par un troisième, donc 3 termes aussi.
+
+Pareillement, a<sup>4</sup> = a<sup>3</sup> × a (4 termes a de chaque côté)
+
+Et de manière générale, pour toute valeur de n (entière, supérieure ou égale à 2)&#8239;:
+
+a<sup>n</sup> = a<sup>n - 1</sup> × a
+
+En fait, la formule ci-dessus est une nouvelle façon, plus correcte, de définir les puissances entières. C’est ce qu’on appelle "définition récursive", en ce sens que pour définir la puissance n, il faut déjà connaître la puissance n - 1. C’est donc un procédé de descente, qui doit être limité. Pour l’instant, on dira donc que la formule est valable pour n &gt; 2 (on se base sur la première puissance définie à ce stade).
+
+Par exemple, a<sup>4</sup> = a<sup>3</sup> × a. On calcule donc d’abord a<sup>3</sup> par le même procédé&#8239;:
+
+a<sup>3</sup> = a<sup>2</sup> × a. On est arrivé à a<sup>2</sup>, qu’on a défini comme a × a. On prend cette définition, et on arrête la descente.
+
+En reportant cette valeur, on a successivement&#8239;: a<sup>3</sup> = (a × a) × a<br /> et a<sup>4</sup> = a<sup>3</sup> × a = ((a × a) × a) × a
+
+L’associativité du produit (on peut enlever les parenthèses), donne le résultat.
+
+Cette méthode de représentation des problèmes est extrêmement puissante, et constitue la base de résolution des problèmes en Intelligence Artificielle. D’ailleurs, l’intelligence naturelle l’utilise souvent aussi… Si vous voulez un exemple, recherchez le jeu des tours de Hanoï&#8239;!
+
+### Puissances de nombres décimaux
+
+Nous avons commencé avec des entiers. Mais on peut aussi calculer le carré d’un nombre décimal&#8239;:
+
+2,5<sup>2</sup> = 2,5 × 2,5 = 6,25
+
+La définition et la formule ci-dessus sont donc valables si a prend une **valeur décimale quelconque**.
+
+### Utilisation des puissances de dix
+
+Le cas particulier où a = 10 est très important. Son emploi est universel en physique, pour des raisons de commodité.
+
+Par exemple, l’unité de longueur est le mètre, qui correspond à une valeur commode pour nous, à notre échelle, mais qui se trouve totalement inadaptée pour décrire les noyaux atomiques, les longeurs d’onde de la lumière ou les distances dans l’univers.
+
+On résoud ce problème de deux manières différentes&#8239;:
+
+- en définissant des unités dérivées, qui se déduisent de l’unité principale par un coefficient constant. Par exemple, le kilomètre vaut 1.000 mètres, l’angström utilisé autrefois valait 1 dix-milliardième de mètre&#8239;;
+- en notant les valeurs à l’aide de coefficients multiplicateurs qui permettent de changer d’échelle&#8239;; une année-lumière vaut à très peu près 10<sup>13</sup> kilomètres.
+
+Les unités dérivées se définissent à l’aide de puissances de 10&#8239;: le kilomètre vaut 10<sup>3</sup> mètres&#8239;; l’angström vaut 10<sup>-10</sup> mètres&#8239;;
+
+### Première formule
+
+Il est envisageable de multiplier deux puissances. Qu’obtient-on&#8239;? Soit à calculer&#8239;: 10<sup>n</sup> × 10<sup>p</sup>
+
+Par définition, 10<sup>n</sup> = 10 × 10 × … 10 (produit de n termes), et 10<sup>p</sup> = 10 × 10 × … 10 (produit de p termes)
+
+Donc 10<sup>n</sup> × 10<sup>p</sup> = 10 × 10 × … 10 **×** 10 × 10 × … 10 le produit de n termes multiplié par le produit de p termes (le signe de multiplication en rouge sépare les termes des deux puissances).
+
+Il y a donc dans ce produit n + p termes.
+
+Pour bien voir ceci, écrivons-le pour 10<sup>2</sup> × 10<sup>3</sup> = (10 × 10) **×** (10 × 10 × 10) = produit de 5 termes = 10<sup>5</sup> = 10<sup>2 + 3</sup>
+
+10<sup>n</sup> × 10<sup>p</sup> = 10<sup>n + p</sup>
+
+Ceci peut être fait pour toute autre valeur décimale notée a, et donc&#8239;:
+
+a<sup>n</sup> × a<sup>p</sup> = a<sup>n + p</sup>
+
+Remarquez que la formule transforme un **produit de puissances** en une **puissance de la somme** des exposants.
+
+### Deuxième formule
+
+On peut envisager de calculer une puissance d’une puissance&#8239;: (10<sup>n</sup>)<sup>p</sup>.
+
+Par définition, 10<sup>n</sup> = 10 × 10 × … 10 produit de n termes
+
+Donc la puissance p de cette valeur est&#8239;: (10 × 10 × … 10)<sup>p</sup> = (10 × 10 × … 10) **×** (10 × 10 × … 10) **×** … (10 × 10 × … 10) dans lequel il y p couples de parenthèses.
+
+Dans chaque paire de parenthèses, il y a n termes, et il y a p paires de parenthèses. Donc, il y a en tout n × p fois la valeur 10.
+
+Pour fixer les idées, nous avons en particulier&#8239;: (10<sup>2</sup>)<sup>3</sup> = (10 × 10) × (10 × 10) × (10 × 10) = 10 × 10 × 10 × 10 × 10 × 10 = 10<sup>6</sup>. Pour être correct, il faut dire que l’on utlise là l’associativité du produit.
+
+En revenant à la définition, ceci représente 10<sup>n × p</sup>
+
+On ne note pas le symbole du produit (×)&#8239;: 10<sup>np</sup>
+
+On vient donc de montrer (même si c’est de manière un peu informelle) que (10<sup>n</sup>)<sup>p</sup> = 10<sup>np</sup>
+
+Ce que nous nous empressons de réécrire de manière générale&#8239;:
+
+(a<sup>n</sup>)<sup>p</sup> = a<sup>np</sup>
+
+Remarquez cette fois que la formule transforme une **puissance de puissance** en une **puissance de produit** des exposants.
+
+### Première conséquence
+
+Pour qu’une puissance existe, naturellement, il faut qu’il y ait au moins deux termes&#8239;! Donc, a<sup>1</sup> n’est pas défini. Ceci est bien gênant, car une telle écriture peut très bien apparaître comme résultat d’un calcul. Que faire&#8239;?
+
+Bien évidemment, si nous définissons a<sup>1</sup> par une expression quelconque, il y a peu de chances pourqu’elle satisfasse la formule 1. Aussi, si nous voulons que les calculs soient les plus simples possibles, c’est bien de la première formule qu’il faut partir pour tenter une définition. On impose que cette formule soit aussi valable pour la puissance 1.
+
+Dans cette formule, prenons p = 1&#8239;: a<sup>n</sup> × a<sup>1</sup> = a<sup>n + 1</sup>. A gauche, a<sup>n</sup> contient n termes, et à droite a<sup>n + 1</sup> contient (n + 1) termes. Pour que l’égalité soit conservée, il faut donc que a<sup>1</sup> contienne exactement 1 terme, donc que&#8239;:
+
+a<sup>1</sup> = a
+
+### Deuxième conséquence
+
+Sur cette lancée, qu’en serait-il de 0&#8239;? Autrement dit, pourrait-on définir, donner un sens à, a<sup>0</sup>&#8239;?
+
+Le même raisonnement que ci-dessus nous amène à partir de la formule 1, et à l’appliquer (l’imposer) avec p = 0&#8239;:
+
+a<sup>n</sup> × a<sup>0</sup> = a<sup>n + 0</sup> = a<sup>n</sup>.
+
+A gauche, a<sup>n</sup> contient n termes&#8239;; à droite, on retrouve les mêmes n termes. Donc, à gauche, la multiplication par a<sup>0</sup> ne change pas la valeur. La seule possibilité est que&#8239;:
+
+a<sup>0</sup> = 1
+
+Remarquez que la valeur 1 est la même, quelle que soit la valeur de a&#8239;! 1 = 2<sup>0</sup> = 3<sup>0</sup> = 4<sup>0</sup>…
+
+Pour les deux définitions que nous venons de proposer, remarquez que 0 est l’élément neutre de l’addition, et 1 celui de la multiplication.
+
+L’opération *puissance* transforme l’élément neutre de l’addition en l’élément neutre de la multiplication. Les mathématiques montrent une magnifique cohérence&#8239;!
+
+Vous pourrez vérifier que la définition récursive donnée plus haut est valable en prenant maintenant pour base a<sup>0</sup> = 1. On réservera cette formule pour des puissances entières, positives.
+
+### Troisième conséquence
+
+Ayant défini initialement les puissances pour p ≥ 2, nous venons de prolonger cette définition pour p = 1 puis p = 0. Maintenant, tout entier positif ou nul peut être un exposant. Que dire des entiers négatifs&#8239;?
+
+Pour l’instant, on ne peut pas les considérer. Mais là encore, on peut envisager de les voir apparaître dans un calcul. En effet, si n est le résultat d’un calcul, rien n’empêche d’obtenir une valeur négative pour n, et de trouver a<sup>-3</sup> par exemple. Une telle situation s’est produite dans le passé (lointain), et les mathématiciens en restaient là, sur une impossibilité de résoudre le problème. Mais là encore, nous allons trouver une méthode. Comme précédemment, pour que les calculs soient réguliers, il faut que la formule 1 soit valide avec la définition de la puissance négative. Donc&#8239;:
+
+a<sup>n</sup> × a<sup>-p</sup> = a<sup>n - p</sup>.
+
+A gauche, nous avons un produit de n termes, multiplié par la valeur à déterminer de a<sup>-p</sup>. A doite, dans a<sup>n - p</sup>, nous avons n - p termes, c’est-à-dire n termes, auquels on en a retranché p. Pour que ce soit égal à l’expression de gauche, il faut qu’il y ait le même nombre de termes, donc il faut que a<sup>-p</sup> retranche p termes aux n de a<sup>n</sup>…
+
+Pour retrancher ces p termes, il suffit de diviser p fois par a, c’est-à-dire diviser par a<sup>p</sup>. Et donc&#8239;:
+
+a<sup>-p</sup> = 1 / a<sup>p</sup>
+
+Exemple&#8239;: on doit avoir a<sup>3</sup> × a<sup>-2</sup> = a<sup>3 - 2</sup>
+
+(a × a × a) × (a<sup>-2</sup>) = a<sup>3 - 2</sup> = a<sup>1</sup> = a
+
+Donc, a<sup>-2</sup> retranche 2 termes a à gauche. Pour cela, a<sup>-2</sup> divise deux fois par a, ce qu’on peut encore traduire par divise par a<sup>+2</sup>.
+
+a<sup>-p</sup> divise par a<sup>p</sup>, ou encore multiplie par 1 / a<sup>-p</sup>
+
+Maintenant, nous avons défini a<sup>n</sup> pour toute valeur entière de n, positive, négative ou nulle, de telle manière que la formule 1 soit vérifiée&#8239;:
+
+**Notations**&#8239;: ∀ se lit *quel que soit*. Il signifie que l’on peut remplacer, dans la formule, la lettre qui suit par toute valeur prise dans l’ensemble indiqué après.<br />∈ symbole *appartient*. Il signifie que les valeurs des entités désignées à gauche doivent être prises dans l’ensemble indiqué à droite.<br />ℤ symbole des entiers relatifs. Il représente tous les entiers, positifs, négatifs, et 0.
+
+a<sup>n</sup> a<sup>p</sup> = a<sup>n + p</sup> ∀ n, p ∈ ℤ
+
+On n’a pas noté l’opérateur de multiplication à gauche. Les symboles à droite signifient que la formule est valable pour tous les n, et pour tous les p, pris dans l’ensemble ℤ des entiers relatifs (c’est-à-dire positifs, négatifs, ou 0).
+
+ℤ = &#123;… -3, -2, -1, 0, 1, 2, 3, …&#125;
+
+### Vérification de la formule 2
+
+Maintenant que nous avons défini les puissances en-dessous de 2, il faut vérifier que la formule 2&#8239;: (a<sup>n</sup>)<sup>p</sup> = a<sup>np</sup> est toujours valide. Il faut passer en revue les valeurs de n et de p non considérées avant, donc 1, 0 et les valeurs négatives.
+
+• Prenons d’abord n = 1. La formule devient (a<sup>1</sup>)<sup>p</sup> = a<sup>1 p</sup>. D’après la définition, a<sup>1</sup> = a, et 1 p = p. Donc a<sup>p</sup> = a<sup>p</sup> est évidemment vérifié. Les mathématiciens disent *trivialement*, terme qui signifie *tellement évident qu’aucune démonstration n’est nécessaire*.
+
+• Prenons maintenant n = 0. Il faut que (a<sup>0</sup>)<sup>p</sup> = a<sup>0 p</sup>. Le produit de p par 0 donne évidemment 0. Donc on a à droite a<sup>0</sup> = 1. Mais à gauche, on a (a<sup>0</sup>)<sup>p</sup> = 1<sup>p</sup> = 1. Donc, l’égalité est réalisée.
+
+• Considérons maintenant n négatif, avec p positif. La tâche n’est guère plus importante&#8239;: (a<sup>-n</sup>)<sup>p</sup> = a<sup>-n p</sup>. Toujours en appliquant la définition, a<sup>-n</sup> = 1 / a<sup>n</sup>. Donc il faut vérifier que (1 / a<sup>n</sup>)<sup>p</sup> = a<sup>-n p</sup>.
+
+Examinons d’abord le terme de gauche. (1 / a<sup>n</sup>)<sup>p</sup> = (1 / a × a… × a)<sup>p</sup> = (1 / a × a… × a) × (1 / a × a… × a)… × (1 / a × a… × a).
+
+Dans chaque parenthèse, il y a n termes, et il y a p parenthèses. Donc ceci est égal à 1 / (a × a… × a) où la parenthèse contient n p termes. C’est donc par définition 1 / a<sup>n p</sup>. Et enfin, par définition de la puissance négative, 1 / a<sup>n p</sup> = a<sup>-n p</sup>. cqfd
+
+Ceci achève la démonstration pour les valeurs de n 1, 0 et négatives. Il est facile de faire le même genre de travail pour les valeurs de p, ce qui achèverait la démonstration, et que nous laissons au lecteur. La méthode est toujours la même&#8239;: il faut revenir aux définitions.
+
+Nous venons donc de vérifier la formule 2 pour tous les entiers relatifs affectés à n. Il nous reste à faire la même chose pour p.
+
+• Commençons par p = 1. Il faut (a<sup>n</sup>)<sup>1</sup> = a<sup>n 1</sup>. A gauche, élever une valeur quelconque à la puissance 1 ne la change pas. Donc le terme de gauche vaut a<sup>n</sup>. A droite, on a<sup>n 1</sup> = a<sup>n</sup>, même valeur qu’à gauche. Donc la formule 2 est respectées pour p = 1.
+
+• Pour p = 0&#8239;: (a<sup>n</sup>)<sup>0</sup> = a<sup>n 0</sup>. On élève, à gauche et à droite, des valeurs à la puissance 0. Puisque tout valeur à la puissance 0 vaut 1, l’égalité est trivialement vérifiée.
+
+• Enfin, pour les valeurs négatives de p&#8239;: (a<sup>n</sup>)<sup>-p</sup> = a<sup>n (-p)</sup>. On peut d’abord écrire&#8239;: (a<sup>n</sup>)<sup>-p</sup> = (1 / (a<sup>n</sup>))<sup>p</sup> en utilisant la définition de la puissance négative. 1 / (a<sup>n</sup>) s’écrit 1 / (a × a… &amp;timesa) avec n termes a. La puissance p de cette valeur s’écrit (1 / (a × a… &amp;timesa)) × (1 / (a × a… &amp;timesa))… × 1 / (a × a… &amp;timesa), avec p parenthèses. On a donc au dénominateur n × p fois a, donc a<sup>np</sup>. Puisque c’est au dénominateur, ça représente a<sup>-np</sup>. Pour le terme de droite, il suffit de faire le produit des exposants pour obtenir a<sup>n (-p)</sup> = a<sup>np</sup>. Là encore, l’égalité est vérifiée.
+
+Donc, les définitions que nous avons imposées sont telles que les formules sont maintenant valables pour toutes les valeurs entières, positives, nulles ou négatives.
+
+### Résumé des puissances
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>a<sup>n</sup> = a × a × … × a produit de n termes</td></tr>
+<tr><td>a<sup>1</sup> = a</td></tr>
+<tr><td>a<sup>0</sup> = 1</td></tr>
+<tr><td>a<sup>-p</sup> = 1 / a<sup>p</sup></td></tr>
+<tr><td>a<sup>n</sup> a<sup>p</sup> = a<sup>n + p</sup> ∀ n, p ∈ ℤ</td></tr>
+<tr><td>(a<sup>n</sup>)<sup>p</sup> = a<sup>np</sup> ∀ n, p ∈ ℤ</td></tr>
+</tbody>
+</table>
+</div>
+
+## Identités remarquables
+
+### Carré d’une somme
+
+L’identité s’écrit (a + b)<sup>2</sup> = a<sup>2</sup> + 2 a b + b<sup>2</sup>
+
+Il est très facile de la démontrer algébriquement&#8239;: (a + b)<sup>2</sup> = (a + b) (a + b)
+
+Pour calculer le produit de ces deux facteurs, on additionne les produits de chaque couple de termes. Les couples de termes sont mis en lumière ci-dessous&#8239;:
+
+![](../../../assets/maths/formCarre.gif)
+
+Le produit étant commutatif, ab = ba, et donc les deux termes se concentrent en 2 ab&#8239;:
+
+(a + b)<sup>2</sup> = a<sup>2</sup> + 2 ab + b<sup>2</sup>
+
+.
+
+### Interprétation géométrique
+
+Mais on peut voir cette égalité sous une forme géométrique, peut-être plus parlante. Un carré (algébrique) est la mesure de la surface d’un carré (géométrique). Ainsi, a<sup>2</sup> mesure la surface d’un carré de côté a. Plus généralement, la surface d’un rectangle de côtés a et b est le produit ab de ses côtés. Le carré ci-dessous se décompose en quatre parties&#8239;:
+
+![](../../../assets/maths/surfacesE1.gif)
+
+Tout d’abord, en bas à gauche, un petit carré de côté a. Sa surface, notée en rouge en son centre, vaut a<sup>2</sup>. Ensuite, on trouve un second carré, plus grand, de côté b, en haut et à droite. Sa surface est donc b<sup>2</sup>. La figure se complète par un rectangle en haut à gauche, qui s’appuie sur les deux carrés, et dont les côtés sont par conséquent a et b. Ce rectangle a une surface valant ab. Enfin, en bas et à droite, un autre rectangle qui s’appuie sur d’autres côtés des carrés, et dont les côtés sont également a et b. Sa surface vaut par conséquent aussi ab.
+
+La figure complète est un carré, puisque chaque côté comporte deux longueurs, a et b dont la somme est a + b. Et sa surface est la somme des surfaces de chaque composante, donc a<sup>2</sup> + b<sup>2</sup> + ab + ab. On ajoute les deux quantités égales, et on réarrange en&#8239;: S = a<sup>2</sup> + 2 ab + b<sup>2</sup>. Cette formule est donc une représentation de la surface totale du grand carré.
+
+Alternativement, on peut calculer directement sa surface. Puisque son côté vaut a + b, sa surface s’obtient en multipliant a + b par a + b, c’est-à-dire en prenant le carré de a + b, soit (a + b)<sup>2</sup>. On le voit sur la figure ci-dessous&#8239;:
+
+![](../../../assets/maths/surfacesE2.gif)
+
+Nous venons de trouver deux formules différentes, qui représentent toutes deux la même quantité&#8239;: la surface du grand carré. Par conséquent, ces deux quantités sont égales, et l’on peut écrire&#8239;: (a + b)<sup>2</sup> = a<sup>2</sup> + 2 ab + b<sup>2</sup>. Ceci est donc une interprétation géométrique de la formule trouvée algébriquement plus haut.
+
+### Degré 3
+
+Pourrait-on avoir une formule semblable avec des cubes&#8239;? Bien sûr&#8239;! Algébriquement, il suffit de reprendre la définition du cube, et d’effectuer&#8239;:
+
+(a + b)<sup>3</sup> = (a + b) (a + b) (a + b) = (a + b) (a + b)<sup>2</sup> = (a + b) (a<sup>2</sup> + 2 ab + b<sup>2</sup>)
+
+où l’on a remplacé le produit des deux derniers termes par la formule équivalente qu’on vient de déterminer. Il nous reste seulement à effectuer ce produit. Comme plus haut, c’est la somme des produits de chaque couple de termes&#8239;:
+
+(a + b) (a<sup>2</sup> + 2 ab + b<sup>2</sup>) = a<sup>3</sup> + 2 a<sup>2</sup>b + ab<sup>2</sup> + a<sup>2</sup>b + 2 ab<sup>2</sup> + b<sup>3</sup>
+
+et en regroupant les termes égaux&#8239;:
+
+(a + b)<sup>3</sup> = a<sup>3</sup> + 3 a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup>
+
+### Interprétation géométrique
+
+Y aurait-il aussi une interprétation géométrique&#8239;? Oui, là encore… Evidemment, à la place de surfaces, on aura des volumes. Repartons de la figure en surface précédente, et donnons-lui une épaisseur.
+
+On construit ainsi une plaque d’épaisseur a, représentée ci-dessous&#8239;:
+
+![](../../../assets/maths/volumesE1.gif)
+
+Il est facile d’en évaluer les différents volumes&#8239;: on note la longueur de chaque côté, et on multiplie. Le résultat est noté en bas à droite de la figure.
+
+Construisons maintenant un autre volume, en donnant à la surface précédente une épaisseur b&#8239;:
+
+![](../../../assets/maths/volumesE2.gif)
+
+L’évaluation des volumes est tout aussi simple. La somme est notée en bas à droite.
+
+Il ne reste qu’à empiler les deux volumes à peine construits&#8239;:
+
+![](../../../assets/maths/volumesE3.gif)
+
+Le volume total des deux parties est donc&#8239;:
+
+a<sup>3</sup> + 2 a<sup>2</sup>b + ab<sup>2</sup> + a<sup>2</sup>b + 2 ab<sup>2</sup> + b<sup>3</sup>
+
+Le plus en rouge sépare les deux expressions provenant des deux parties de la figure. Le résultat est&#8239;:
+
+a<sup>3</sup> + 3 a<sup>2</sup>b + 3 ab<sup>2</sup> + b<sup>3</sup>
+
+Par construction, on a bien un cube de côté a + b. Par conséquent son volume est (a + b)<sup>3</sup>. L’égalité de ces deux expressions du volume donne la formule annoncée.
+
+### Puissances supérieures
+
+Pourrait-on aller encore plus loin, et envisager une puissance 4&#8239;? Bien sûr, il suffit, algébriquement, de multiplier le dernier résultat par a + b, pour passer de la puissance 3 à la puissance 4. Le calcul donne&#8239;:
+
+(a + b)<sup>4</sup> = a<sup>4</sup> + 4 a<sup>3</sup>b + 6 a<sup>2</sup>b<sup>2</sup> + 4 ab<sup>3</sup> + b<sup>4</sup>
+
+On voit apparaître une forme facile à prévoir. Tous les termes de la somme totalisent les **mêmes exposants**&#8239;: le premier a l’exposant 4 pour a, et 0 pour b (puisque a<sup>4</sup> = a<sup>4</sup> × 1 = a<sup>4</sup> × b<sup>0</sup> = a<sup>4</sup> b<sup>0</sup>)&#8239;; le second a 3 pour a, 1 pour b&#8239;; le troisième 2 pour chacun&#8239;; le quatrième 1 pour a et 3 pour b&#8239;; et enfin le dernier 4 pour b et 0 pour a. On peut prévoir que les puissances supérieures seront construites de la même manière. D’ailleurs, les constructions géométriques ci-dessus nous ont montré que pour la puissance 2, c’est une somme de surfaces. Toute surface est le produit de deux longueurs, donc il doit y avoir exactement deux termes, égaux (comme dans a<sup>2</sup>, un carré), ou différents (comme dans ab, un rectangle). Pour le cube, c’est une somme de volumes, donc trois termes…
+
+Mais au-delà de 3, l’intuition géométrique ne peut pas être poursuivie… tout au moins avec des mathématiques élémentaires. Il existe des géométries dans des espaces ayant plus de trois dimensions, mais nous ne sommes pas capables de les visualiser dans notre espace à trois dimensions.
+
+Ceci est une belle illustration de l’unité entre l’algèbre et la géométrie. C’est une marque de la construction logique des mathématiques. La notion de puissance commence par le carré, qui est la mesure de la surface d’un carré&#8239;! Ensuite, on a défini le cube, qui mesure le volume d’un cube. Après, la notation algébrique permet facilement de construire des puissances supérieures, aqlors que la géomtérie s’est trouvée limitée. Jusqu’à ce qu’on construise des géométrie sur des espaces à plus de trois dimensions…
+
+### Triangle de Pascal
+
+Un raisonnement sur la forme des expressions permet de calculer une puissance quelconque. Le problème est de déterminer les coefficients, et le triangle de Pascal permet de le faire. On écrit tout d’abord 1 sur la première ligne, puis 1, et 1 sur la seconde. La première ligne correspond à (a + b)<sup>0</sup> qui vaut 1, la seconde à la puissance 1, qui s’écrit 1 a + 1 b. Ensuite, pour chaque ligne successive, on additionne les deux termes qui sont dans la ligne immédiatement au-dessus, dans la case au-dessus et celle qui est à sa gauche. Voici quelques lignes du triangle&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>1</td></tr>
+<tr><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>1</td><td>3</td><td>3</td><td>1</td></tr>
+<tr><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td></tr>
+<tr><td>1</td><td>5</td><td>10</td><td>10</td><td>5</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+
+On peut continuer ainsi, après avoir vérifié que les expressions que nous avons obtenues plus haut sont bien en accord avec les coefficients obtenus ici.
+
+Dans le volume que nous avons dessiné, la face supérieure représente le dessin des surfaces, et montre que (a + b)<sup>2</sup> = a<sup>2</sup> + 2 ab + b<sup>2</sup>. Les volumes montrent de leur côté que (a + b)<sup>3</sup> = a<sup>3</sup> + 3 a<sup>2</sup>b + 3 ab<sup>2</sup> + b<sup>3</sup>. Une figure à 4 dimensions (que l’on ne peut pas dessiner, mais qui est imaginable, et mathématiquement constructible) exhiberait ces deux identités sur des 'faces', et en plus l’identité (a + b)<sup>4</sup> = a<sup>4</sup> + 4 a<sup>3</sup>b + 6 a<sup>2</sup>b<sup>2</sup> + 4 ab<sup>3</sup> + b<sup>4</sup>. On peut imaginer aussi la dimension 5, et ainsi de suite. Un *hypervolume* de dimension n (volume d’un *hypercube* de dimension n), exhiberait ainsi toutes les identités remarquables jusqu’à la puissance n, comme décomposition de certaines faces, de dimension 2 pour la puissance 2, de dimension 3 pour la puissance 3…
+
+Si on part de 10<sup>4</sup>, on obtient 10<sup>3</sup> en divisant par 10&#8239;: 10<sup>3</sup> = 10<sup>4</sup> / 10&#8239;;
+
+de même, partant de 10<sup>3</sup>, on obtient 10<sup>2</sup> en divisant par 10&#8239;: 10<sup>2</sup> = 10<sup>3</sup> / 10&#8239;;
+
+puis 10<sup>2</sup> donne 10<sup>1</sup> = 10 en divisant par 10 une nouvelle fois&#8239;: 10<sup>1</sup> = 10<sup>2</sup> / 10&#8239;; 10<sup>1</sup> = 100<sup></sup> / 10 = 10.
+
+On voit donc tout d’abord que 10<sup>1</sup> = 10.
+
+Que se passe-t-il si nous divisons cette dernière valeur par 10&#8239;? 10<sup>1</sup> / 10 = 10 / 10 = 1. Or dans notre procédé nous avons à chaque opération retranché 1 à la puissance&#8239;: on est passé de la puissance 4 à la puissance 3, puis de 3 à 2 … Maintenant, partant de 1, nous obtenons 0&#8239;!
+
+On définit donc une nouvelle puissance ainsi&#8239;:
+
+> 10<sup>0</sup> = 1
+
+On peut représenter tout ce qui vient d’être défini sous forme de tableau, le nombre du haut étant la puissance, et celui du bas la valeur de 10 élevé à cette puissance&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td><strong>n</strong></td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td><strong>10<sup>n</sup></strong></td><td>1</td><td>10</td><td>100</td><td>1.000</td><td>10.000</td><td>100.000</td><td>1.000.000</td></tr>
+</tbody>
+</table>
+</div>
+
+Bien sûr, tout ce que nous venons de dire peut se répéter pour d’autres nombres&#8239;: on définit les puissances d’un nombre quelconque x de la manière suivante&#8239;:
+
+x<sup>n</sup> = produit de n termes égaux à x
+
+La dernière étape de notre raisonnement ci-dessus nous a montré qu’on passait de 10<sup>1</sup> = 10 à 10<sup>0</sup> = 10 / 10 = 1. De même, x<sup>1</sup> = x et donc x<sup>0</sup> = x / x = 1.
+
+**Donc tout nombre à la puissance 0 donne 1.**
+
+**Les puissances négatives**
+
+Et si nous continuions notre procédé&#8239;?
+
+Nous nous sommes arrêtés à 10<sup>0</sup> = 1&#8239;; si nous divisons encore par 10, nous obtenons 1/10 et nous retranchons 1 à la puissance. D’où, naturellement&#8239;:
+
+10<sup>-1</sup> = 1/10
+
+On continue&#8239;?
+
+10<sup>-2</sup> = 1/100
+
+10<sup>-3</sup> = 1/1000
+
+etc.
+
+Maintenant, nous avons défini toutes les puissances entières de 10. Ce que nous avons fait sur cette valeur particulière peut se faire sur tout nombre.
+
+La puissance 2 porte un nom particulier&#8239;: on l’appelle *carré*, car c’est elle qui donne la surface d’un carré.
+
+La puissance 3 de même se nomme *cube*, car elle donne le volume d’un cube.
+
+On s’arrête là, car notre univers ne présente que 3 dimensions (d’espace)… à moins que la théorie des supercordes ne nous en révèle d’autres, mais celles-ci, si elles existent, échappent à nos sens.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>10<sup>-6</sup></td><td>10<sup>-5</sup></td><td>10<sup>-4</sup></td><td>10<sup>-3</sup></td><td>10<sup>-2</sup></td><td>10<sup>-1</sup></td><td>10<sup>0</sup></td><td>10<sup>1</sup></td><td>10<sup>2</sup></td><td>10<sup>3</sup></td><td>10<sup>4</sup></td><td>10<sup>5</sup></td><td>10<sup>6</sup></td></tr>
+<tr><td>0,000001</td><td>0,00001</td><td>0,0001</td><td>0,001</td><td>0,01</td><td>0,1</td><td>1</td><td>10</td><td>100</td><td>1.000</td><td>10.000</td><td>100.000</td><td>1.000.000</td></tr>
+<tr><td>micro</td><td></td><td></td><td>milli</td><td></td><td></td><td></td><td></td><td>hecto</td><td>kilo</td><td></td><td></td><td>méga</td></tr>
+</tbody>
+</table>
+</div>
+
+On remarque dans ce tableau que pour écrire sous forme de nombre la puissance 10<sup>n</sup>, il faut écrire "1" suivi de n zéros. Ainsi 10<sup>3</sup> s’écrit "1" suivi de trois "0".
+
+De même, pour écrire 10<sup>-n</sup>, il faut écrire "0", suivi de n-1 zéros, suivi de 1. Ainsi 10<sup>-3</sup> s’écrit "0", suivi de deux 0, suivi de 1 (dans les deux cas, il y a n chiffres, soit avant, soit après la virgule).
+
+**Calcul des puissances**
+
+Le produit de deux puissances peut s’écrire sous une forme simple. Voyons d’abord un exemple&#8239;:
+
+10<sup>5</sup> × 10<sup>3</sup> = 100.000 × 1.000 = 100.000.000 = 10<sup>8</sup>
+
+Ceci peut se faire plus généralement&#8239;:
+
+10<sup>n</sup> × 10<sup>p</sup> = ("1" suivi de n zéro) × ("1" suivi de p zéro) = ("1" suivi de n+p zéro) = 10<sup>n+p</sup>
+
+Par conséquent&#8239;: **10<sup>n</sup> × 10<sup>p</sup> = 10<sup>n+p</sup>**
+
+Si l’une des deux puissances est négative, le résultat est le même&#8239;:
+
+10<sup>5</sup> × 10-<sup>3</sup> = 100.000 × 0,001 = 1.000 = 10<sup>3</sup>
+
+d’où **10<sup>n</sup> × 10<sup>-p</sup> = 10<sup>n-p</sup>**
+
+On pourrait vérifier aussi que le résultat se conserve si les deux puissances sont négatives. Au bout du compte, la formule est vraie pour tout n et p entiers négatifs, positifs ou nuls.
+
+**Exemple**
+
+Une année-lumière est la distance parcourue par la lumière en une année. La lumière se propage à la vitesse de 300.000 kilomètres par seconde. 300.000 = 3 × 100.000 = 3 10<sup>5</sup>. On peut déjà écrire que la vitesse de la lumière vaut 3 10<sup>5</sup> kilomètres par seconde.
+
+Transformons maintenant cette valeur dans les unités internationales, c’est-à-dire en mètres par seconde. Un kilomètre vaut 1.000 mètres, c’est-à-dire 10<sup>3</sup> mètres. Donc la vitesse de la lumière est de 3 10<sup>5</sup> fois 10<sup>3</sup> mètres par seconde = 3 10<sup>5</sup>x 10<sup>3</sup> mètres par seconde = 3 10<sup>5+3</sup> mètres par seconde = 3 10<sup>8</sup> mètres par seconde.
+
+Pour connaître l’année-lumière en mètres, il faut multiplier la vitesse par le temps&#8239;; calculons ce temps. L’année contient 365 jours de 24 heures, chaque heure est composée de 60 minutes de 60 secondes.
+
+1 heure = 60 × 60 secondes = 3.600 secondes
+
+1 année = 365 × 24 heures = 8.760 heures
+
+d’où&#8239;: 1 année = 8.760 × 3.600 secondes = 31.536.000 secondes
+
+Une année-lumière vaut 3 10<sup>8</sup> mètres par seconde × 31.536.000 secondes = 3 10<sup>8</sup> × 31.536.000 = 3 × 31.536.000 10<sup>8</sup> = 94.608.000 10<sup>8</sup> mètres.
+
+Cette valeur est trop précise pour qu’on puisse la retenir. Changeons-la un peu pour la simplifier. 94.608.000 est très proche de 94.000.000, qui est proche de 100.000.000. Maintenant, nous n’avons plus qu’un 1 suivi de 8 zéros. Ce nombre peut donc s’écrire sous forme d’une puissance de 10&#8239;:
+
+100.000.000 = 10<sup>8</sup>
+
+L’année-lumière est donc très proche de&#8239;: 10<sup>8</sup> × 10<sup>8</sup> mètres = 10<sup>8+8</sup> mètres = 10<sup>16</sup> mètres
+
+Si on l’écrit sous forme de nombre&#8239;: 10<sup>16</sup> mètres = 10.000.000.000.000.000 mètres, nombre absolument illisible&#8239;!
+
+Si on veut exprimer l’année-lumière en kilomètres, il suffit d’enlever 3 zéros à ce nombre, donc de retrancher 3 à la puissance de 10&#8239;:
+
+**1 AL = 10<sup>13</sup> kilomètres**
+
+**Préfixes**
+
+Pour parler simplement, on définit des préfixes correspondant à des coefficients standards&#8239;:
+
+hecto = 10<sup>2</sup> = 100
+
+kilo = 10<sup>3</sup> = 1.000
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>femto</td><td>pico</td><td>nano</td><td>micro</td><td>milli</td><td>kilo</td><td>méga</td><td>giga</td><td>téra</td><td>péta</td></tr>
+<tr><td>10<sup>-15</sup></td><td>10<sup>-12</sup></td><td>10<sup>-9</sup></td><td>10<sup>-6</sup></td><td>10<sup>-3</sup></td><td>10<sup>3</sup></td><td>10<sup>6</sup></td><td>10<sup>9</sup></td><td>10<sup>12</sup></td><td>10<sup>15</sup></td></tr>
+</tbody>
+</table>
+</div>
+
+Le pulsar milliseconde tourne sur lui-même en une milliseconde&#8239;!
+
+Le *laser femtoseconde* est un laser dont l’impulsion lumineuse dure une femtoseconde, soit un millionième de milliardième de seconde&#8239;!
+
+**Les constantes physiques**
+
+Nombre d’Avogadro N = 6,022 10<sup>23</sup> mol<sup>-1</sup>
+
+Constante de Boltzmann k<sub>B</sub> = 8,617 10<sup>-5</sup> eV K<sup>-1</sup>
+
+Constante de Plank h = 4,136 10<sup>-15</sup> eV s
+
+Vitesse de la lumière dans le vide c = 299.792.458 m s<sup>-1</sup> proche de 300.000 km s<sup>-1</sup>
+
+Charge élémentaire de l’électron e = 1,602 10<sup>-19</sup> C
+
+Masse de l’électron m<sub>B</sub> = 9,109 10<sup>-31</sup> kg
+
+Masse du proton mp = 1,673 10<sup>-27</sup> kg
+
+Masse du neutron mn = 1,675 10<sup>-27</sup> kg
+
+**Trigonométrie**
+
+La trigonométrie a été inventée il y a très longtemps, pour résoudre les problèmes qui se posent dans un triangle (d’où le nom, du grec *tri* trois, *gonos* angle).
+
+Comment mesurer la hauteur d’un immeuble, sans dérouler une corde depuis le toit&#8239;? On peut faire un dessin et remarquer que plusieurs immeubles de tailles différentes, mais situés à des distances différentes, sont vus sous la même hauteur **apparente**. Cette hauteur se matérialise par l’angle α sous lequel on voit l’immeuble.
+
+![](../../../assets/maths/immeubles.gif)
+
+L’idée de base consiste donc à trouver un immeuble assez bas pour pouvoir le mesurer, et à déterminer la hauteur du grand en faisant une proportion&#8239;:
+
+hauteurB / hauteurA = distanceB / distanceA
+
+On connait hauteurA, distanceA et distanceB, on en déduit hauteurB = (distanceB / distanceA) × hauteurA.
+
+Pour faire cette mesure, on a utilisé une propriété des *triangles semblables*&#8239;: leurs côtés sont dans le même rapport. Deux triangles sont semblables s’ils ont la même forme, mais sont de dimensions différentes. C’est exactement ce qui se passe si vous faites des photos d’un triangle, avec des réglages de zoom différents. Sur les photos, vous verrez toujours le même triangle, mais avec des tailles différentes.
+
+**Etude des rapports**
+
+Les rapports de longueurs que l’on peut définir dans les triangles sont donc très importants, et l’idée est vite venue de les étudier et de formaliser les calculs associés. C’est ce que fait la trigonométrie.
+
+Reprenons le rapport précédent, en simplifiant un peu l’écriture&#8239;:
+
+hauteurB / hauteurA = distanceB / distanceA
+
+réécrit
+
+hB / hA = dB / dA
+
+De chaque côté de l’égalité on voit des grandeurs dépendant des deux immeubles. On peut réécrire le rapport en mettant du même côté le grandeurs qui caractérisent chacun&#8239;:
+
+hB / dB = hA / dA
+
+Ceci exprime que**le rapport hauteur / distance est le même pour tous les triangles semblables**. C’est-à-dire pour tous les triangles qui ont les mêmes angles. On va donc caractériser les angles (cette famille de triangles), par le rapport hauteurA / distanceA en particulier.
+
+**Triangles particuliers**
+
+Les triangles les plus divers sont trop complexes pour être apréhendés facilement. En effet, avec un angle α donné, on peut avoir n’importe quelle valeur pour les deux autres angles&#8239;:
+
+![](../../../assets/maths/3rectangles.gif)
+
+Ces trois triangles partagent le même angle α (celui auquel on va s’intéresser), et aussi la même base OB = d. Mais les autres côtés sont différents. Celui du milieu est particulier&#8239;: il est rectangle en B (l’angle B vaut 90°). Pour représenter l’angle α, on peut choisir ce triangle particulier. C’est ce choix qui est la base de la trigonométrie.
+
+**En résumé&#8239;:** la trigonométrie est l’étude des **rapports dans les triangles**, et pour pouvoir les caractériser, on choisit les triangles rectangles comme représentants.
+
+Fonctions trigonométriques
+
+On définit trois fonction de base&#8239;: le sinus, le cosinus et la tangente. Chacune correspond à un rapport dans un triangle rectangle. Considérez donc le triangle rectangle au centre de la figure.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>Le sinus (noté <em>sin</em>) est le rapport du côté opposé sur l’hypothénuse&#8239;:</td><td><strong>sin α = AB / OA</strong></td></tr>
+<tr><td>Le cosinus (noté <em>cos</em>) est le rapport du côté adjacent sur l’hypothénuse&#8239;:</td><td><strong>cos α = OB / OA</strong></td></tr>
+<tr><td>La tangente (notée <em>tg</em>) est le rapport du côté opposé sur le côté adjacent&#8239;:</td><td><strong>tg α = AB / OB</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+Nous pouvons déjà trouver une propriété, en divisant le sinus par le cosinus&#8239;:
+
+sin α / cos α = (AB / OA) / (OB / OA) = (AB / OA) x (OA / OB) = AB / OB
+
+On constate que c’est le rapport qui définit la tangente. Donc&#8239;:
+
+**sin α / cos α = tg α**
+
+On voit tout de suite que si l’angle est nul, la hauteur de l’immeuble est nulle aussi. Si l’angle vaut 90°, la tangente (la hauteur) est infinie.
+
+Pour quelle valeur de l’angle la hauteur vaut-elle 1&#8239;? Si on refait un dessin montrant cette situation, on s’aperçoit qu’on a construit un carré, et que le triangle CPS est la moitié du carré. Donc l’angle recherché vaut la moitié d’un angle droit, 45°.
+
+Supposons qu’on ait réussi à calculer les valeurs de cette fonction pour un grand nombre de valeurs de l’angle. Ces valeurs seront notées dans une table sous la forme&#8239;:
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>angle</th><th>tangente</th><th>angle</th><th>tangente</th></tr>
+</thead>
+<tbody>
+<tr><td>0°</td><td>0</td><td>50°</td><td>1,19</td></tr>
+<tr><td>5°</td><td>0,0875</td><td>55°</td><td>1,43</td></tr>
+<tr><td>10°</td><td>0,176</td><td>60°</td><td>1,73</td></tr>
+<tr><td>15°</td><td>0,268</td><td>65°</td><td>2,14</td></tr>
+<tr><td>20°</td><td>0,364</td><td>70°</td><td>2,75</td></tr>
+<tr><td>25°</td><td>0,466</td><td>75°</td><td>3,73</td></tr>
+<tr><td>30°</td><td>0,577</td><td>80°</td><td>5,67</td></tr>
+<tr><td>35°</td><td>0,700</td><td>85°</td><td>11,4</td></tr>
+<tr><td>40°</td><td>0,839</td><td>90°</td><td>infinie</td></tr>
+<tr><td>45°</td><td>1,000</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+Alors, on peut calculer la hauteur d’un immeuble simplement en mesurant l’angle sous lequel on le voit et sa distance&#8239;:
+
+hauteur = distance × tg α
+
+![](../../../assets/maths/tangente.gif)
+
+**Cercle trigonométrique**
+
+Pour tenir compte de tous les angles possibles, on définit le cercle trigonométrique dans lequel ils vont s’inscrire/ Par définition, le cercle trigonométrique est un cercle de rayon 1 (ce qui se justifie puisqu’on ne calcule que des rapports), avec deux axes orientés perpendiculaires&#8239;:
+
+![](../../../assets/maths/cercleTrigo.gif)
+
+Donc sur le schéma, OL = OK = 1.
+
+La tangente de l’angle α est notée tan, et sa mesure est la longueur du segment LT.
+
+Sur le cercle trigonométrique, on définit encore deux fonctions, nommées sinus et cosinus. Comme la tangente, ce sont des rapports&#8239;:
+
+sin α = côté opposé / hypothénuse = CK / OK
+
+cos α = côté adjacent / hypothénuse = OC / OK
+
+Les triangles OCK et OLT étant semblables, LT / CK = OL / OC
+
+LT = tg α&#8239;; CK = sin α&#8239;; OL = 1&#8239;; OC = cos α
+
+Par substitution il vient immédiatement&#8239;:
+
+tg α / sin α = 1 / cos α
+
+ce qui s’écrit plus simplement&#8239;:
+
+tg α = sin α/ cos α
+
+**Relation fondamentale**
+
+Dans le triangle rectangle OCK, on peut écrire le théorème de Pytagore&#8239;:
+
+OC<sup>2</sup> + CK<sup>2</sup> = OK<sup>2</sup>
+
+par substitution encore il vient&#8239;:
+
+cos α<sup>2</sup> + sin α<sup>2</sup> = 1<sup>2</sup>
+
+que l’on écrit&#8239;:
+
+sin α<sup>2</sup> + cos α<sup>2</sup> = 1<sup></sup>
+
+Etant donné que le cercle trigonométrique a un rayon unité, on voit que le cosinus ne peut pas dépasser 1. Si l’angle croît jusqu’à 90°, le cosinus décroît jusqu’à 0. L’angle dépassant 90°, le cosinus passe de l’autre côté, il est orienté dans l’autre sens, et devient donc négatif. Sa valeur va décroître jusqu’à l’angle de 180°, et atteindra -1. Ensuite, si l’angle augmente toujours, le cosinus remonte de -1 jusqu’à 0 pour α = 270°, et ensuite jusqu’à 1 pour 360°
+
+Rien ne nous empêche d’entamer un deuxième tour, avec un angle croissant toujours au-dessus de 360°. Les valeurs du cosinus seront les mêmes que précédemant. Donc, on a la relation fondamentale&#8239;:
+
+cos (360° + α) = cos α
+
+On peut d’ailleurs faire autant de tours qu’on veut, et donc pour toute valeur de n&#8239;:
+
+**cos (n 360° + α) = cos α**
+
+Une telle fonction est dite **périodique**, puisque pour des valeurs croissantes de la variable, elle reprend les mêmes valeurs dans le même ordre. La période est de 360°.
+
+Le sinus est symétrique du cosinus.
+
+Tout ce que nous avons vu pour le cosinus peut s’adapter au sinus&#8239;:
+
+pour α = 0, il vaut 0&#8239;;
+
+pour a = 90°, il vaut +1&#8239;;
+
+pour a = 180°, il vaut 0,
+
+et pour a = 270°, il vaut -1.
+
+Le sinus lui aussi est périodique, de période 360°.
+
+**sin (n 360° + α) = sin α**
+
+**Radians**
+
+La plupart du temps, les mathématiciens n’utilisent pas les degrés, mais les radians pour la mesure des angles.
+
+La définition est simple&#8239;: un tour complet, qui vaut 360°, vaut par définition 2 π radians. D’où la correspondance&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>degrés</td><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+<tr><td>radians</td><td>0</td><td>π / 6</td><td>π / 4</td><td>π / 3</td><td>π / 2</td><td>π</td><td>3 π / 2</td><td>2 π</td></tr>
+</tbody>
+</table>
+</div>
+
+La conversion est facile. Soit à trouver la valeur en radians d’un angle de 23°. On écrit la correspondance&#8239;:
+
+180° → π
+
+23° → x
+
+Donc&#8239;: 180° / 23° = π / x
+
+x = π × 23° / 180° = 0,4014 radians
+
+Dans l’autre sens, la conversion est tout aussi aisée&#8239;:
+
+180° → π
+
+y° → 0,4014
+
+Donc&#8239;: 180° / y° = π / 0,4014
+
+y = 180 × 0,4014 / π = 22,998°
+
+On peut voir une petite difficulté si l’angle n’est pas un nombre entier de degrés. Prenons un exemple encore. Trouver la valeur en radians de l’angle 23° 42′ 12"
+
+Nous allons d’abord convertir cette valeur sexagésimale en valeur décimale&#8239;:
+
+1′ → 60″
+
+x′ → 12″
+
+d’où&#8239;: 1′ / x′ = 60″ / 12″
+
+et x′ = (12″ / 60″) × 1′ = 0,2′
+
+Par conséquent, 12″ font 0,2′. Et 42′ 12″ font 42,2′.
+
+L’angle à déterminer est maintenant écrit&#8239;: 23° 42,2′. Il ne contient plus de secondes. On le traduit en degrés décimaux pareillement&#8239;:
+
+1° → → 60′
+
+x° → 42,2′
+
+d’où&#8239;: 1° / x° = 60′ / 42,2′
+
+et x° = 42,2′ / 60′ = 0,7033°
+
+Donc l’angle vaut 23,7033° décimaux.
+
+Maintenant, on peut le convertir en radians comme précédement&#8239;:
+
+180° → π
+
+23,7033° → x
+
+Donc&#8239;: 180° / 23,7033° = π / x
+
+x = π × 23,7033° / 180° = 0,4137 radians
+
+**Relations**
+
+Il existe de très nombreuses relations entre les trois fonctions trigonométriques que nous avons définies. Ces relations permettent de faire des calculs, en remplaçant par exemple une somme de terme par un produit. Elles sont très utiles.
+
+Voici un tableau qui les réunit&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>sin<sup>2</sup> a + cos<sup>2</sup> a = 1</td><td>tg a = sin a / cos a</td><td>cos<sup>2</sup> a = 1 / (1 + tg<sup>2</sup> a)</td><td>sin<sup>2</sup> a = tg<sup>2</sup> a / (1 + tg<sup>2</sup> a)</td><td></td></tr>
+<tr><td>cos (- a) = cos a</td><td>cos (π - a) = - cos a</td><td>cos (π + a) = - cos a</td><td>cos (π / 2 - a ) = sin a</td><td>cos (π / 2 + a ) = - sin a</td></tr>
+<tr><td>sin (- a) = - sin a</td><td>sin (π - a) = sin a</td><td>sin (π + a) = - sin a</td><td>sin (π / 2 - a) = cos a</td><td>sin (π / 2 + a) = cos a</td></tr>
+<tr><td>tg (- a) = - tg a</td><td>tg (π - a) = - tg a</td><td>tg (π + a) = tg a</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+Ci-dessous, le tableau donne les fonction trigonométriques de sommes d’arc (colonne de gauche). On en déduit immédiatement (colonne centrale) des formules concernant les arcs doubles. Et la troisième colonne donne des formules reliant les arcs aux arcs moitié.
+
+Les produits étant parfois plus faciles à traiter que les sommes, on a intérêt à transformer des sommes en produits. C’est ce que permettent ces formules. Par exemple, cos a cos b - sin a sin b peut être remplacé par cos (a + b), qui ne contient qu’un seul terme. Ces formules montrent des changements de forme des expressions. On utilise souvent ce changement de forme pour faciliter les calculs.
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>cos (a + b) = cos a cos b - sin a sin b</td><td>cos 2 a = cos<sup>2</sup> a - sin<sup>2</sup> a<br />cos 2 a = 2 cos<sup>2</sup> a - 1</td><td>1 + cos a = 2 cos<sup>2</sup> a/2</td></tr>
+<tr><td>cos (a - b) = cos a cos b + sin a sin b</td><td>cos 2 a = 1 - 2 sin<sup>2</sup> a<br />sin 2 a = 2 sin a cos a</td><td>1 - cos a = 2 sin<sup>2</sup> a/2</td></tr>
+<tr><td>sin (a + b) = sin a cos b + sin b cos a</td><td>tg 2 a = 2 tg a /(1 - tg<sup>2</sup> a)</td><td>sin a = 2 sin a/2 cos a/2</td></tr>
+<tr><td>sin (a - b) = sin a cos b - sin b cos a</td><td>cos<sup>2</sup> a = (1 + cos 2a) / 2</td><td>cos a = (1 - t<sup>2</sup>)/ (1 + t<sup>2</sup>)<br />(t = tg a/2)</td></tr>
+<tr><td>tg (a + b) = (tg a + tg b) / (1 - tg a tg) b</td><td>sin<sup>2</sup> a = (1 - cos 2a) / 2</td><td>sin a = 2 t / (1 + t<sup>2</sup>)</td></tr>
+<tr><td>tg (a - b) = (tg a - tg b) / (1 + tg a tg b)</td><td>tg<sup>2</sup> a = (1 - cos 2a) / (1 + cos 2a)</td><td>tg a = 2 t / (1 - t<sup>2</sup>)</td></tr>
+</tbody>
+</table>
+</div>
+
+Dans ce tableau, vous voyez la variable t = tg (a / 2) introduite. Cette variable est très importante, car les expressions correspondantes des fonctions sin, cos et tg sont des expressions rationnelles (des quotients). On peut alors transformer des expressions trigonométriques en expressions rationnelles. Ceci est très utile en intégration par exemple.
+
+Enfin, voici les formules d’addition des arcs
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>cos a cos b = &#91;cos (a + b) + cos (a - b)&#93; / 2</td><td>cos p + cos q = 2 cos (p + q)/2 cos (p - q)/2</td><td>tg p + tg q = sin (p + q) / cos p cos q</td></tr>
+<tr><td>sin a sin b = &#91;cos (a - b) - cos (a + b)&#93; / 2</td><td>cos p - cos q = - 2 sin (p + q)/2 sin (p - q)/2</td><td>tg p - tg q = sin (p - q) / cos p cos q</td></tr>
+<tr><td>sin a cos b = &#91;sin (a + b) + sin (a - b)&#93; / 2</td><td>sin p + sin q = 2 sin (p + q)/2 cos (p - q)/2</td><td>sin p - sin q = 2 sin (p - q)/2 cos (p + q)/2</td></tr>
+</tbody>
+</table>
+</div>
+
+## Les logarithmes
+
+### Le jeu&#8239;!
+
+Les mathématiques sont un jeu. Dommage que ce ne soit pas toujours évident… **Les mathématiciens sont ceux qui l’ont compris**&#8239;!
+
+Nous allons jouer avec des 1 et des 0. Pour jouer, il faut des règles. La première que nous utiliserons est le carré&#8239;: x<sup>2</sup> = x multiplié par x, soit x × x.
+
+Le cube est x<sup>3</sup> = x multiplié par x multiplié par x, soit x × x × x.
+
+On peut continuer, et la puissance n de x est le produit de n termes égaux à x.
+
+On peut étendre un peu cela en admettant le produit de 1 terme égal à x, ce qui donne x = x<sup>1</sup>.
+
+Avec les 0 et les 1, on peut noter la dizaine, la centaine, le millier… qui sont des puissances de 10. Plaçons-les dans un tableau, en notant la puissance de 10 et sa valeur (10, 100, 1.000…), ainsi que le nombre de zéros&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>puissance</td><td>nombre</td><td>nb. de zéros</td></tr>
+<tr><td>10<sup>4</sup></td><td>10.000</td><td>4</td></tr>
+<tr><td>10<sup>3</sup></td><td>1.000</td><td>3</td></tr>
+<tr><td>10<sup>2</sup></td><td>100</td><td>2</td></tr>
+<tr><td>10<sup>1</sup></td><td>10</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+
+Le nombre de zéros est égal à l’exposant de 10&#8239;: 10<sup>n</sup> s’écrit *1 suivi de n zéros* (par exemple, 10<sup>3</sup> s’écrit bien *1 suivi de 3 zéros*). Il est évident que l’on peut prolonger ce tableau vers le haut tant qu’on veut (10<sup>5</sup> = 100.000 avec 5 zéros, 10<sup>6</sup> = 1.000.000 avec 6 zéros…). Mais vers le bas&#8239;?
+
+Poursuivons notre jeu de réflexion, pour trouver la suite logique de la série. Il faut ajouter une ligne en bas du tableau, qui soit structurée comme les autres&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>puissance</td><td>nombre</td><td>nb. de zéros</td></tr>
+<tr><td>10<sup>4</sup></td><td>10.000</td><td>4</td></tr>
+<tr><td>10<sup>3</sup></td><td>1.000</td><td>3</td></tr>
+<tr><td>10<sup>2</sup></td><td>100</td><td>2</td></tr>
+<tr><td>10<sup>1</sup></td><td>10</td><td>1</td></tr>
+<tr><td>&#8239;?</td><td>&#8239;?</td><td>&#8239;?</td></tr>
+</tbody>
+</table>
+</div>
+
+Partant de la première ligne (10<sup>4</sup>, 10.000), il faut diviser le nombre par 10 pour atteindre la suivante (10<sup>3</sup>, 1.000). Et le nombre de zéros (4) diminue d’une unité (3). *Idem* pour les lignes en-dessous. Alors, partant de la dernière ligne remplie (qui contient 10), il faut diviser 10 par 10, ce qui donne 1. Il faut aussi diminuer d’une unité l’exposant, ce qui donne 10<sup>0</sup>. Enfin, le nombre de zéros est nul. Voici le résultat&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>puissance</td><td>nombre</td><td>nb. de zéros</td></tr>
+<tr><td>10<sup>4</sup></td><td>10.000</td><td>4</td></tr>
+<tr><td>10<sup>3</sup></td><td>1.000</td><td>3</td></tr>
+<tr><td>10<sup>2</sup></td><td>100</td><td>2</td></tr>
+<tr><td>10<sup>1</sup></td><td>10</td><td>1</td></tr>
+<tr><td>10<sup>0</sup></td><td>1</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+
+Pour que ceci soit cohérent, il faut définir 10<sup>0</sup> = 1. C’est bien une extension de la définition de puissance, car l’expression *produit de zéro termes* n’a pas de sens .
+
+Rien ne nous empêche de continuer à jouer, en prolongeant le tableau vers le bas (en divisant à chaque étape la ligne précédente par 10)&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>puissance</td><td>nombre</td><td>nb. de zéros</td></tr>
+<tr><td>10<sup>4</sup></td><td>10.000</td><td>4</td></tr>
+<tr><td>10<sup>3</sup></td><td>1.000</td><td>3</td></tr>
+<tr><td>10<sup>2</sup></td><td>100</td><td>2</td></tr>
+<tr><td>10<sup>1</sup></td><td>10</td><td>1</td></tr>
+<tr><td>10<sup>0</sup></td><td>1</td><td>0</td></tr>
+<tr><td>10<sup>-1</sup></td><td>0,1</td><td><strong>-1</strong></td></tr>
+<tr><td>10<sup>-2</sup></td><td>0,01</td><td><strong>-2</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+Il y a un petit soucis. La méthode de construction utilisée, qui produit bien ce que l’on veut pour des valeurs plus grandes que 1, produit pour 0,1 et 0,01 un nombre de zéros négatif&#8239;! Doit-on rejeter la méthode, ou bien trouver une interprétation qui la sauve&#8239;? C’est la seconde possibilité qu’on choisit. Elle est simple&#8239;: il suffit de considérer que, si le *nombre de zéros* est négatif, il y a un zéro **avant la virgule**, les autres **après la virgule**. Et le 1 est à droite au lieu d’être à gauche.
+
+### Généralisation de la puissance
+
+Comme nous l’avons fait plus haut pour 10<sup>0</sup>, on voit qu’il faut définir 10<sup>-1</sup> = 0,1 et 10<sup>-2</sup> = 0,01. Remarquez que 0,1 = 1/10 et 0,01 = 1/100. On peut écrire donc&#8239;:
+
+10<sup>-1</sup> = 1/10, 10<sup>-2</sup> = 1/100.
+
+Mais 10 = 10<sup>1</sup> et 100 = 10<sup>2</sup>. On aboutit à&#8239;:
+
+10<sup>-1</sup> = 1 / 10<sup>1</sup> et 10<sup>-2</sup> = 1 / 10<sup>2</sup>
+
+On **doit** continuer, et définir pour un entier n ≥ 1 quelconque&#8239;:
+
+10<sup>-n</sup> = 1 / 10<sup>n</sup>
+
+Maintenant, on est capable de donner une valeur pour toute puissance **entière** de 10. C’est une amélioration importante, mais on sent bien les limitations qu’il y a encore&#8239;: pourquoi se limiter à des puissances de 10, et pourquoi des puissances entières&#8239;?
+
+### Puissances de 2
+
+Nous avons utilisé les puissances de 10 parce que nous avons 10 doigts (c’est comme ça que les humains ont appris à compter, sur les doigts). Mais on peut procéder de la même façon avec 2&#8239;: le problème, c’est qu’on ne peut plus compter le nombre de zéros&#8239;! C’est normal, puisque notre numération a choisi 10 pour s’exprimer. On retrouve exactement le nombre de zéros si on écrit les nombres en binaire&#8239;!
+
+La numération choisie montre, ou cache, une propriété plus fondamentale et plus simple&#8239;: le nombre de zéros dans notre numération habituelle correspond au nombre de facteurs 10 utilisés. C’est une façon équivalente de définir la puissance.
+
+10<sup>4</sup> = 10 × 10 × 10 × 10 × = 10.000 puissance 4, 4 facteurs, 4 zéros
+
+Dans le tableau, lorsqu’on passe d’une ligne à celle de dessous en divisant par 10 et en retranchant 1 zéro, **on enlève un facteur 10**. On peut faire exactement la même chose avec les puissances de 2, sauf compter les zéros si on représente les nombres en décimal (mais ce serait possible en représentation binaire)&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>puissance</td><td>nombre</td><td>nb. de facteurs</td></tr>
+<tr><td>2<sup>4</sup></td><td>16</td><td>4</td></tr>
+<tr><td>2<sup>3</sup></td><td>8</td><td>3</td></tr>
+<tr><td>2<sup>2</sup></td><td>4</td><td>2</td></tr>
+<tr><td>2<sup>1</sup></td><td>2</td><td>1</td></tr>
+<tr><td>2<sup>0</sup></td><td>1</td><td>0</td></tr>
+<tr><td>2<sup>-1</sup></td><td>1/2 = 0,5</td><td><strong>-1</strong></td></tr>
+<tr><td>2<sup>-2</sup></td><td>1/4 = 0,25</td><td><strong>-2</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+Les formules de calcul que nous avons trouvées subsistent. Par exemple, 2<sup>-n</sup> = 1 / 2<sup>n</sup>, on le voit dans le tableau
+
+Choisissant 10, ou bien 2, on obtient ces relations. Quel que soit le nombre choisi (appelons-le x), sa puissance 4 par exemple sera le produit de 4 facteurs x. Et pour passer à la puissance 3 il faudra diviser par x, donc enlever un facteur. On obtiendra donc comme ci-dessus qu’en passant de la puissance 2 (x<sup>2</sup> = x × x) à la puissance 1, on divise par x, ce qui revient à supprimer 1 facteur (donc retrancher 1 à la puissance).
+
+Et en continuant, on définit la puissance 0&#8239;: x<sup>0</sup> = (1 facteur de moins, donc zéro facteurs) on divise donc par x (x / x = 1)
+
+On définit de la même manière les puissances négatives.
+
+Donc, nous pouvons définir pour tout nombre x, ses puissances **entières**, positives, nulle ou négative.
+
+### Puissances fractionnaires
+
+La racine carrée d’un nombre, par exemple 4, est le nombre qui, élevé au carré, donne 4. Il est évident que c’est 2 (2 × 2 = 4). Généralement, la racine carrée de x<sup>2</sup> est x.
+
+Ce qu’on écrit&#8239;: √(x<sup>2</sup>) = x.
+
+Si on prend la racine carrée du carré de x, on retrouve x, comme si on n’avait rien changé&#8239;! Pareillement, multiplier un nombre par 2 et diviser le résultat par 2 ne change rien. On dit que deux opérations qui, enchaînées, ne changent rien, sont inverse l’une de l’autre. La division par 2 est l’inverse de la multiplication par 2.
+
+Et pareillement, la racine carrée est l’inverse de l’élévation au carré. On tire partie de cette remarque. Puisque la racine carrée est l’opération inverse de l’élévation au carré (qui est une puissance), elle est de même nature, c’est donc aussi une puissance. On écrira donc&#8239;: √x = x<sup>k</sup>, où k est une valeur à déterminer. Donc&#8239;:
+
+√(x<sup>2</sup>) = (x<sup>2</sup>)<sup>k</sup>
+
+Nous avons trouvé plus haut que (x<sup>2</sup>)<sup>k</sup> doit être égal à x<sup>2k</sup>.
+
+Par conséquent, x<sup>2k</sup> = x = x<sup>1</sup>.
+
+Donc 2k = 1, ce qui nécessite k = 1/2.
+
+On obtient donc&#8239;:
+
+√ = x<sup>1/2</sup>
+
+On constate facilement que ce raisonnement se reproduit à l’identique si on remplce la racine carrée par la racine cubique, en remplaçant 2 par 3&#8239;:
+
+La racine cubique est la puissance 1/3
+
+De cette façon, on définit toutes les puissances de la forme 1/n.
+
+Enfin, si on élève x<sup>1/n</sup> à la puissance p, on a
+
+(x<sup>1/n</sup>)<sup>p</sup> qui d’après la même formule que précédemment, donne x<sup>p/n</sup>.
+
+avec n et p entiers.
+
+On a ainsi défini les puissances pour tous les nombres rationnels. On pourrait étendre cela encore pour définir la puissance par un nombre réel quelconque, puis pour un nombre complexe, mais c’est un petit peu plus compliqué. On admettra simplement que x<sup>n</sup> est défini pour toute valeur de n.
+
+### Première définition du logarithme
+
+Après ce petit jeu, on peut donner une définition élémentaire du logarithme décimal&#8239;:
+
+**Par définition**, le logarithme de 10<sup>n</sup> est n, le nombre de zéros (nombre de zéros comme défini précédemment).
+
+log(10<sup>n</sup>) = n
+
+Si n est négatif (nombre inférieur à 1), le logarithme est négatif.
+
+**Remarque**&#8239;: c’est tout de même une drôle de fonction, définie seulement pour les puissances de 10&#8239;! Il faudra remédier à ça…
+
+### A quoi ça sert&#8239;?
+
+Pour le savoir, on va déterminer une propriété simple de cette fonction.
+
+Multiplions deux puissances de 10. Le résultat est encore une puissance de 10, dont le nombre de zéros est la somme des nombres de zéros des nombres multipliés. Ainsi, le produit de 1.000 par 10.000 est 10.000.000. 3 zéros et 4 zéros font 7 zéros. On entrevoit que **multiplier les puissances de 10** revient à **additionner les nombres de zéros**.
+
+**Le nombre de zéros du produit est la somme des nombres de zéros**.
+
+Puisque les nombres de zéros sont les logarithmes, on a&#8239;:
+
+log(10<sup>n</sup> × 10<sup>p</sup>) = log(10<sup>n</sup>) + log(10<sup>p</sup>)
+
+Ce qui pourrait se lire&#8239;: *le nombre de zéros de 10<sup>n</sup> multiplié par 10<sup>p</sup> **est égal au** nombre de zéros de 10<sup>n</sup> plus le nombre de zéros de 10<sup>p</sup>*
+
+Reprenant la formulation au-dessus, on peut dire&#8239;:
+
+**le logarithme d’un produit** de facteurs **est la somme des logarithmes** des facteurs
+
+Ces trois dernières formulations ont le même sens.
+
+### Application
+
+Remplissons un petit tableau&#8239;:
+
+<div class="tableau">
+<table>
+<tbody>
+<tr><td>1.000</td><td>×</td><td>100</td><td>=</td><td>100.000</td></tr>
+<tr><td>3 zéros</td><td>+</td><td>2 zéros</td><td>=</td><td>5 zéros</td></tr>
+</tbody>
+</table>
+</div>
+
+En haut, on a la **multiplication** des nombres, en bas **l’addition** des nombres de zéros (c’est-à-dire des logarithmes). Elle met bien en lumière la correspondance entre la **multiplication** des nombres et l’**addition** de leurs logarithmes. Or il est facile d’ajouter des quantités&#8239;; par exemple des longueurs&#8239;: il suffit de le mettre bout-à-bout.
+
+Prenons un bout de bois de section carrée (une sorte de règle). Plaçons-le dans un support où il peut coulisser (goulotte pour installation électrique par exemple), et inscrivons tous les centimètres une nouvelle puissance de 10 sur la règle et sur son support. Il faut commencer à l’origine de la règle et du support par mettre 1 = 10<sup>0</sup>.
+
+En plaçant l’origine de la règle (1) en face de 10<sup>4</sup> sur le support par exemple&#8239;; en repérant 10<sup>7</sup> sur la règle, on constate que cette marque (sur la règle) se trouve en face d’une marque sur le support. Les graduations de la règle et du support correspondent aux logarithmes, c’est-à-dire aux nombres de zéros. En mettant règle et support bout-à-bout, on additionne les longueurs, donc les logarithmes. On doit alors s’attendre à ce que la marque en face de 10<sup>7</sup> sur le support soit 10<sup>11</sup>&#8239;! Si vous faites l’expérience, vous pourrez le vérifier facilement.
+
+Il est plus rapide (mais moins pratique) de tracer les repères sur deux feuilles de papier que l’on fait coulisser l’une par rapport à l’autre.
+
+Ceci constitue un embryon de *règle à calcul*. Après un instant d’émerveillement (tout au moins, je l’espère), on lui reproche vite de ne pouvoir multiplier que les puissances de 10&#8239;! Normal, si vous vous souvenez de la remarque faite plus haut, stipulant que notre fonction était bien parcellaire…
+
+Il est donc temps, maintenant qu’on en voit une utilité, de l’approfondir.
+
+Nous avonc été guidé, pour définir le logarithme, par des relations que nous avons prolongées (qui étaient vraies pour certaines puissances, et que nous avons forcées pour définir d’autres puissances qui, de ce fait, les respecteront aussi).
+
+Nous allons procéder de même, en utilisant la relation fondamentale des logarithmes que nous avons trouvée plus haut, à savoir&#8239;:
+
+log(10<sup>n</sup> × 10<sup>p</sup>) = log(10<sup>n</sup>) + log(10<sup>p</sup>)
+
+Puisque nous voulons l’élargir à des nombres qui ne seront pas des puissances de 10, nous allons remplacer les puissances de 10 dans son expression par des lettres a et b, représentant maintenant des nombres quelconques (une même puissance remplacée par une même lettre, bien sûr).
+
+log(a × b) = log(a) + log(b)
+
+Si vous fixez a = 10<sup>n</sup> et b = 10<sup>p</sup>, vous retrouvez bien la forme de départ, ce qui prouve que cette nouvelle écriture en est une généralisation. Elle est même plus facile à lire&#8239;!
+
+Adoptant cette relation, on peut déterminer le log de n’importe quelle puissance&#8239;:
+
+log(x<sup>2</sup>) = log (x × x) = log(x) + log(x) = 2 log(x)
+
+log(x<sup>2</sup>) = 2 log (x)
+
+Si on veut connaître le log d’un cube (puissance 3), il suffit de remarquer que x<sup>3</sup> = x × x<sup>2</sup>.
+
+Alors, log(x<sup>3</sup>) = log(x × x<sup>2</sup>) = log(x) + log(x<sup>2</sup>) = log (x) + 2 log(x) = 3 log(x).
+
+En répétant ce procédé, on arrive à&#8239;:
+
+log(x<sup>n</sup>) = n log(x)
+
+On pourrait pareillement montrer que la formule est valable pour les puissances négatives.
+
+Cette formule pour le carré permet de placer une nouvelle marque sur la règle. Soit x, la racine carrée de 10. On a donc x<sup>2</sup> = 10. Donc log(x<sup>2</sup>) = 1.
+
+En appliquant la formule, log(x<sup>2</sup>) = 2 log(x). Donc 2 log(x) = 1, et log(x) = 1/2&#8239;!
+
+La racine carrée de 10 vaut à peu près 3,16 et donc log(3,16) = 0,5. On peut ajouter sur la règle une graduation exactement au milieu entre 1 et 10, que l’on désignera par 3,16…
+
+Par des techniques analogues, on pourrait construire le logarithme de n’importe que nombre. Mais il y a des méthodes plus efficaces, car plus régulières pour y parvenir.
+
+### Dernière relation
+
+Choisissons une valeur x. Elever 10 à la puissance x donne 10<sup>x</sup>. Par la définition que nous avons adoptée, prendre le logarithme de ce nombre donne log(10<sup>x</sup>) = x.
+
+Partant de x, lui appliquant la fonction *puissance de 10*&#8239;; puis la fonction *logarithme décimal*, nous retrouvons x… Comme si nous n’avions rien fait. Autrement dit, l’application successive de ces deux fonctions est neutre, et ceci ne dépend pas de x&#8239;! Comme par exemple multiplier par 2, puis diviser le résultat par 2. Pour cette raison, on dit que ces deux fonctions sont *inverses* l’une de l’autre. Cette propriété et souvent fort utile dans les calculs.
+
+### Utilisation en physique
+
+Notre vue nous montre des éclairements plus ou moins forts. Pour les étoiles, on en voit de très brillantes et d’autres beaucoup moins. Les Anciens les ont classées par *grandeur*, les étoiles de première grandeur étant les plus brillantes, celles de sixième grandeur les plus faibles. Cette notion était obtenue par l’observation visuelle bien sûr, et dépendait des propriétés de l’œil humain. Lorsqu’on a pu mesurer l’éclat d’une étoile avec un appareil qui détermine l’intensité lumineuse reçue, on s’est aperçu qu’entre une étoile de magnitude 1 et une autre de magnitude 2, il y avait un rapport d’énergie de 2,5. Si donc l’énergie reçue d’une étoile de magnitude 6 est e<sub>0</sub>, l’énergie reçue d’une étoile de magnitude 5 est 2,5 e<sub>0</sub>&#8239;; celle d’une étoile de magnitude 4 sera 2,5<sup>2</sup> e<sub>0</sub>&#8239;; d’une magnitude 3&#8239;: 2,5<sup>3</sup> e<sub>0</sub> etc. Les énergies se multiplient là où les magnitudes s’additionnent&#8239;; on retrouve la propriété des logarithmes, ce qui justifie la formule m - M = 5 log d - 5.
+
+### Les autres fonctions logarithme
+
+Parce que c’est la fonction la plus simple à définir de façon intuitive, nous avons présenté le logarithme décimal (construit sur les puissances de 10). Mais on pourrait faire de même pour n’importe quel entier, par exemple 2. On obtiendrait ainsi le logarithme binaire (à base 2, le décimal étant dit à base 10).
+
+Il n’est même pas obligatoire de prendre une base entière… On peut par exemple choisir pour base le nombre e = 2,7182818284590452353602874… Il semble bien tordu&#8239;! Pourquoi avoir choisi celui-là&#8239;? La raison est un peu délicate à donner ici, mais pour mémoire&#8239;: ce choix définit pour la fonction logarithme, la dérivée la plus simple (c’est la fonction 1/x).
+
+Pour cette présentation qui se veut intuitive des logarithmes, il vaut mieux en rester là.
+
+Pour sourire un peu, on a défini deux nombres assez grands, le *gogol* et le *gogolplex*. Inutile de donner les valeurs correspondantes, vous pourrez les écrire facilement, n’est-ce pas&#8239;?
+
+log(*gogol*) = 100
+
+log(log(*gogolplex*)) = 100

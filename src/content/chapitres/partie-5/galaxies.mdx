@@ -1,0 +1,702 @@
+---
+title: Les galaxies
+partie: 5
+chemin: 5eme_partie/galaxies.php
+maj: "13/11/2023"
+resume: "Les galaxies : classification de Hubble, elliptiques, spirales et irrégulières, structure spirale et ondes de densité, courbes de rotation et matière noire, interactions et galaxies à coquilles."
+---
+import Encadre from '../../../components/chapitre/Encadre.astro';
+import SimulateurGalaxieFilamenteuse from '../../../components/galaxies/SimulateurGalaxieFilamenteuse.astro';
+import SimulateurSpiraleCinematique from '../../../components/galaxies/SimulateurSpiraleCinematique.astro';
+import SimulateurGalaxieCoquilles from '../../../components/galaxies/SimulateurGalaxieCoquilles.astro';
+
+## Les premières découvertes
+
+<span id="premidécou"></span>
+
+### Les Univers-Iles
+
+<span id="UniveIles"></span>
+
+La nature des objets qu’on a appelés *nébuleuses* a été longtemps débattue. Certains penchaient pour y voir des nuages de gaz, d’autres envisageaient que ce soient des assemblées d’étoiles. Les moyens d’observation ne permettaient pas de trancher, car ils ne pouvaient résoudre les étoiles éventuelles.
+
+Emmanuel Kant, vers 1750, pensait que certaines étaient des groupements d’étoiles. C’est William Herschel, à l’aide de son grand télescope, qui parvint à résoudre les amas globulaires et certaines nébuleuses. La balance semblait pencher dans ce sens.
+
+Mais d’autres nébuleuses, analysées par spectroscopie, étaient manifestement des nuages de gaz. La question a été définitivement tranchée en 1924 après la mise en service du télescope de 2,54 m du Mont Wilson.
+
+*Univers-îles* est le joli nom donné par Humboldt vers 1850, à ces nébuleuses résolues. Avant, on considérait que l’ensemble des étoiles et des nébuleuses qu’on voyait, constituait l’Univers. Si certaines nébuleuses sont en fait d’autres grands rassemblements d’étoiles, c’est qu’il y a plusieurs *univers* de même type. D’où le nom. L’Univers devient maintenant l’ensemble des univers-îles.
+
+Le nom univers-îles a été considéré trop long par la suite. On a tiré un nom plus court du nom grec de la Voie Lactée&#8239;: *galaxias* a donné galaxie. Ces objets ont donc eu trois noms successifs&#8239;: nébuleuses, univers-îles, enfin galaxies. Ce troisième nom restera sans doute définitif.
+
+A l’heure actuelle, on appelle Galaxie, avec une majuscule, celle dans laquelle nous nous trouvons. Le nom de Voie Lactée est normalement réservé à la bande lumineuse d’étoiles. La Galaxie contient la Voie Lactée. Mais parfois, ce nom désigne notre Galaxie entière&#8239;; c’est le contexte qui permet de lever l’ambiguïté.
+
+En provençal, la Voie Lactée se nomme *lou camin de San Jacque*, parce que vue de Provence, sa direction approximative nord-est, sud-ouest indique celle de Saint Jacques de Compostelle.
+
+Seules trois galaxies sont visibles à l’œil nu&#8239;: les 2 nuages de Magellan, satellites de la nôtre, visibles dans l’hémisphère sud, et la galaxie d’Andromède, visible dans l’hémisphère nord. Cette dernière a été découverte en 1612 par Simon Marius, et elle se trouve à 2,2 millions d’années-lumière seulement de nous&#8239;!
+
+Dans son catalogue de 1784, Charles Messier décrit 103 objets dont une cinquantaine de galaxies (qu'il ne pouvait différencier des nébuleuses). Le New General Catalog NGC établi par S.L.E. Dreyer en 1890, comporte 7.840 objets, incluant ceux de Messier. La désignation de Messier comporte la lettre M suivie d’un numéro, celle du NGC comprend les trois lettres du catalogue, suivies également d’un numéro. Bien que plus récent et beaucoup plus complet, le catalogue NGC n’a pas supplanté le catalogue de Messier, toujours en usage. Les galaxies décrites par Messier ont donc deux désignations usuelles différentes. Par exemple, la galaxie d’Andromède est désignée M 31, ou NGC 224.
+
+### Types de galaxies
+
+<span id="Typesgalax"></span>
+
+On distingue trois types morphologiques&#8239;: les **spirales**, les **elliptiques** et les **irrégulières**. Ce classement est basé sur l’aspect visuel des galaxies, et n’implique pas *a priori* une corrélation avec l’évolution des galaxies. Cependant, ce lien a été établi au début par erreur et par Hubble, créateur de cette classification (*diapason de Hubble*).
+
+![](../../../assets/galaxies/hubble_diapason.jpg)
+
+diapason de Hubble Encyclopédie Imago Mundi (http://www.cosmovisions.com/gaor.htm)
+
+Les spirales sont notées S, avec les sous-types a, b ou c. Elles sont caractérisées par de magnifiques bras spiraux, ressemblant un peu à certains feux d’artifice tournants. Elles possèdent un noyau normalement elliptique, mais certaines (près des deux tiers) présentent une barre d’étoiles qui allonge le noyau. Les bras spiraux partent alors des extrémités de la barre. Les spirales barrées sont notées SBa, SBb et SBc.
+
+Les elliptiques sont de forme ellipsoïdale très régulière, partant de la forme sphérique. Leur luminosité décroît rapidement du centre vers la périphérie. Elles sont notées de E<sub>0</sub> à E<sub>7</sub>.
+
+Un type particulier fait la jonction entre les elliptiques et les spirales, ce sont des galaxies aplaties et rondes. Elles sont désignées comme **lenticulaires**, de type S<sub>0</sub>.
+
+Quelques galaxies, comportant moins d’étoiles, ne parviennent pas à trouver une forme régulière. On les nomme tout naturellement **irrégulières**. Les deux Nuages de Magellan sont irrégulières.
+
+Nous verrons plus loin que les galaxies se groupent en amas. Les galaxies cD (*cluster Dominant*) sont des elliptiques supergéantes, atteignant 10.000 milliards de masses solaires (presque 100 fois notre Galaxie), que l’on trouve en général au centre d’un amas.
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th></th><th>masse typique<br /><em>en masses solaires</em></th><th>gaz<br />%</th><th>proportion</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Spirales</strong></td><td>100 milliards</td><td>abondant</td><td>70 %</td></tr>
+<tr><td><strong>Elliptiques</strong></td><td>de 1 million à 10.000 milliards</td><td>traces</td><td>25 %</td></tr>
+<tr><td><strong>Irrégulières</strong></td><td>quelques milliards</td><td></td><td>5 %</td></tr>
+</tbody>
+</table>
+</div>
+
+Il n’y a pas de solution de continuité entre ces différents types. C’est cette remarque qui a entraîné l’interprétation évolutive par Hubble. Il n’en est rien, au moins au sens attribué ici.
+
+Les elliptiques sont plus lumineuses que les spirales. Ce sont aussi les plus massives. Elles ont peu ou pas de gaz, et sont constituées d’étoiles vieilles et d’amas globulaires.
+
+### Age des galaxies
+
+<span id="Agegalax"></span>
+
+Toutes les galaxies ont approximativement le même âge&#8239;: 10<sup>10</sup> années. Elles se sont formées rapidement après le Big Bang, ce qui leur confère un âge équivalent. Ceci doit toutefois être modulé par l’évolution des galaxies, dont les distances sont suffisamment petites pour que des rencontres se produisent, et modifient leur conformation et leur âge. Nous verrons en particulier le cas de la galaxie d’Andromède.
+
+La formation des galaxies sera abordée dans un [autre chapitre](../evolution-galaxies/).
+
+## Types et propriétés principales
+
+<span id="Typpropri"></span>
+
+Le classement ci-dessus, basé sur la morphologie, constitue une première approche simplificatrice. Ce genre de classification se pratique dans toutes les disciplines en création. On suppose, jusqu’à preuve du contraire éventuellement, qu’il reflète les propriétés physiques.
+
+### Galaxies elliptiques
+
+<span id="Galaxellip"></span>
+
+Les galaxies elliptiques sont des systèmes de vieilles étoiles rouges. Elles se sont formées il y a longtemps, et ont perdu tout leur gaz. Il ne peut donc plus y avoir de formation d’étoiles, et par conséquent on ne peut y observer des étoiles bleues, massives et jeunes, celles-ci ayant une [durée de vie](../../partie-3/etoiles/#dureeDeVie) bien trop brève pour être encore présentes.
+
+On a longtemps cru que la forme aplatie des elliptiques était due à leur rotation&#8239;: comme Jupiter, elles devaient s’aplatir en fonction de leur vitesse de rotation. Or les mesures de cette vitesse d’ensemble ont montré qu’elle était bien trop faible pour expliquer l’aplatissement. Il a donc fallu trouver un autre mécanisme pour justifier cette forme. Une galaxie elliptique se comporte un peu comme un essaim d’abeille&#8239;: elle est composée d’un très grand nombre d’individus, chacun ayant son comportement particulier. Les étoiles circulent autour du centre galactique sur des orbites quelconques. Les distances entre étoiles étant très grandes, les collisions sont très rares, le système est donc stable. L’ensemble d’orbites aléatoires implique cette forme elliptique. On dit qu'elles sont **stabilisées par la pression**, parce qu'on peut modéliser statistiquement l'ensemble comme un gaz autogravitant. Attention&#8239;: l’analogie a des limites&#8239;; dans un gaz, les molécules subissent des chocs inombrables, alors que la friction des étoiles se fait à distance, pas la gravité. Les interactions gravitationnelles globales sont assimilables à une pression gazeuse. Un résultat récent (2012) a été publié concernant la stabilité des galaxies.
+
+Les elliptiques se caractérisent par&#8239;:
+
+- les orbites de leurs étoiles sont quelconques (excentriques, et d’orientations quelconques)&#8239;;
+- leur spectre global est de type G (maximum d’intensité vers 500 à 600 nanomètres, dans le jaune)&#8239;;
+- elles ne contiennent ni gaz ni poussières.
+
+Les orbites étant quelconques, l’aplatissement d’une galaxie elliptique est dû à une disymétrie&#8239;: il y a davantage d’orbites orientées le long de son grand axe. Or nous verrons que les galaxies se heurtent souvent, et que lors d’un choc, l’orientation résultante découle des orientations des orbites dans les impacteurs (la notion de choc est relative&#8239;: il n’y a pas de collisions entre les étoiles, et la rencontre peut prendre un milliard d’années...).
+
+Le noyau d’une elliptique est en général plus rouge que les parties extérieures. Ceci peut paraître paradoxal, car si une formation d’étoiles avait lieu, elle ne pourrait se produire qu’à partir du gaz rejeté par les explosions de vieilles étoiles. Ce gaz recyclé devrait se trouver près du centre, puisque c’est là que se trouve la plus grande densité d’étoiles, et de loin. Ce raisonnement prévoirait donc un noyau plus bleu, contrairement à l’observation.
+
+L’explication réside dans un autre phénomène&#8239;: la couleur d’une population d’étoiles, à un âge donné, dépend aussi de la métallicité. Plus une étoile contient d’éléments lourds, plus elle est bleue. Les elliptiques présentent une métallicité plus forte dans les parties extérieures.
+
+Les galaxies elliptiques sont notée E, et sont différenciées par un sous-type numérique, indiquant le degré d’aplatissement&#8239;: les E0 sont sphériques, les E7 sont les plus aplaties. Cette numérotation pourrait être empirique, mais ce n’est pas le cas. Le chiffre possède une interprétation précise, qui donne une information sur la galaxie.
+
+Une galaxie elliptique est un ellipsoïde (volume en forme d’ellipse)&#8239;; un exemple courant d’ellipsoïde est un ballon de rugby, mais ce n’est pas le bon modèle.
+
+Considérons plutôt une sphère et aplatissons-la. Nous obtenons un volume qui rappelle plus ou moins une vessie de glace, ou une soucoupe volante… Vu de dessus, la sphère montre un cercle, mais vue par la tranche elle montre une ellipse. Elle possède donc deux axes, que nous noterons a (le plus grand) et b. Alors, on définit l’aplatissement comme le rapport (a - b) / a. Si a = b, ce rapport vaut 0, et l’ellipsoïde n’est pas aplati du tout, c’est une sphère. Si b = 0, le rapport vaut 1, et la sphère est totalement aplatie. Donc ce rapport est compris entre 0 et 1, et l’aplatissement est d’autant plus grand qu’il est plus proche de 1.
+
+Si nous multiplions ce nombre inférieur à 1 par 10, nous obtenons un nombre entre 0 et 10. C’est ce dernier, réduit à sa partie entière, qui est utilisé comme indice. Ainsi, E3 signifie que pour cette galaxie l’aplatissement vaut 3 / 10 = 0,3. Donc (a - b) / a = 0,3. Par suite a - b = 0,3 a et a - 0,3 a = b. Donc, b = 0,7 a. Le plus petit axe de la galaxie vaut 0,7 fois le plus grand. Elle est moyennement aplatie.
+
+Maintenant, qu’observons-nous&#8239;? Il y a des milliards de galaxies dans le ciel, dont une bonne partie sont elliptiques. Statistiquement, elles doivent se présenter sous tous les angles possibles. Donc un bon nombre d’entre elles doivent être vues exactement par la tranche. Celles-là nous montrent donc leur aplatissement réel. Or les observations ne montrent pas de galaxies dont l’aplatissement soit supérieur à 0,7. Par suite, les galaxies E7 sont toutes vues par la tranche.
+
+Il s’ensuit que la nomenclature des galaxies elliptiques ne nous présente que les numéros de E0 à E7.
+
+Les galaxies elliptiques ne présentent pas de structure. Leur luminosité décroît régulièrement depuis le centre vers les bords, et très rapidement.
+
+![](../../../assets/galaxies/M87Bou.jpg)
+
+*M 87 (NGC 4486), Elliptique, dans la Vierge <br />Télescope 1,06 m pose de 20 mn<br />NGC 4486A au sud-est et NGC 4478 au sud-ouest photo J.P. Bousquet*
+
+### Galaxies spirales
+
+<span id="Galaxspira"></span>
+
+Les galaxies spirales sont des galaxies-disque, d'épaisseur très faible par rapport à leur diamètre. Elles contiennent un *bulbe* central, forte concentration d'étoiles de forme ellipsoïdale. Le reste est le disque, dans lequel on distingue nettement des *bras spiraux*. Les bras sont bien plus lumineux que le reste du disque.
+
+Contrairement aux galaxies elliptiques, les orbites des étoiles dans les spirales sont très semblables les unes aux autres, presque circulaires et tournant dans un même plan (c’est pourquoi la galaxie est un disque). Elles sont **stabilisées par la rotation**. Les étoiles sont en orbite autour du noyau.
+
+La classification des galaxies spirales comporte deux branches&#8239;: les *normales* et les *barrées*. Les normales sont notée *S*, les barrée *SB*.
+
+Ensuite, une lettre minuscule -a, b ou c- donne une indication sur la forme de la galaxie. De a vers c&#8239;:
+
+- le bulbe diminue par rapport au disque&#8239;;
+- les bras spiraux se développent&#8239;;
+- la densité de poussière et de gaz augmente&#8239;; et donc aussi les [régions HII](../milieu-interstellaire/#HII) et les étoiles jeunes et brillantes.
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th></th><th>noyau</th><th>bras</th></tr>
+</thead>
+<tbody>
+<tr><td>Sa ou SBa</td><td>gros</td><td>fins</td></tr>
+<tr><td>Sb ou SBb</td><td>moyen</td><td>moyens</td></tr>
+<tr><td>Sc ou SBc</td><td>petit</td><td>puissants</td></tr>
+</tbody>
+</table>
+</div>
+
+Gérard De Vaucouleur a étendu la classification des galaxies. Il a ajouté les types Sd et Sm. Le type Sd extrapole le type Sc, mais le type Sm (SBm) est le type des galaxies magellaniques, c’est-à-dire ressemblant aux Nuages de Magellan.
+
+Les types Sa et Sb sont dits "précoces" et les autres "tardifs". Cette mauvaise appellation, toujours utilisée, vient d’une interprétation hâtive de la séquence Sa à Sc en terme d’évolution. Nous verrons plus loin qu’il n’en est rien.
+
+Les étoiles qui constituent les galaxies spirales ont des propriétés particulières&#8239;:
+
+- leurs orbites sont circulaires et dans un même plan&#8239;;
+- le type spectral global est le type F (avec des raies d’émission de Balmer en plus, provenant des régions HII&#8239;; 450 nm dans le bleu)&#8239;;
+- leurs disques possèdent beaucoup de gaz et de poussières.
+
+#### Le bulbe
+
+<span id="bulbe"></span>
+
+Le centre des galaxies spirales est occupé par un bulbe constitué d’étoiles beaucoup plus rapprochées les unes des autres que dans le disque. L’aspect de ce bulbe rappelle la forme d’une galaxie elliptique. De plus, la décroissance de brillance du centre au bord, et la couleur globale, sont semblables à celles des elliptiques.
+
+Mais là s’arrête la ressemblance, et les bulbes de spirales ne sont pas des elliptiques qui auraient acquis des bras… En effet&#8239;:
+
+- les elliptiques tournent très lentement sur elle-même, alors que les bulbes de spirales sont animés de grandes vitesses&#8239;;
+- dans le détail, la décroissance de luminosité sur le petit axe n’obéit pas à la même loi&#8239;;
+- les bulbes sont plus étendus, à luminosité égale&#8239;; c’est-à-dire que la brillance par unité de surface est plus faible&#8239;;
+- les bulbes sont plus aplatis que les elliptiques.
+
+Au cœur de certaines galaxies, dont la nôtre, on a trouvé la présence d’un trou noir. D’abord anecdotique, ce trou noir s’est avéré présent dans la plupart des galaxies. Puis, des mesures de sa masse ont été comparées à la masse du bulbe de la galaxie hôte. Et une relation linéaire de proportionalité a été déduite entre la masse du trou noir central et celle du bulbe&#8239;: plus le bulbe est massif, plus le trou noir central est gros.
+
+Le trou noir central d’une galaxie joue un rôle dans la dynamique du bulbe.
+
+#### Le disque
+
+<span id="disque"></span>
+
+Dans les galaxies spirales, le gaz se réparti d’une façon très particulière. Les différents types de nuages occupent dans l’espace des niches préférentielles. Le schéma ci-dessous montre, sur le profil d’un galaxie spirale optique (en jaune), les courbes d’abondance des différents nuages.
+
+![](../../../assets/galaxies/repartition.gif)
+
+On voit que les régions H II (H ionisé) sont groupées près du centre galactique. Par contre, l’hydrogène neutre (région H I) s’étend beaucoup plus loin du centre, ces nuages ayant leur densité maximum en-dehors de la galaxie optique. Ceci est un argument qui montre que les galaxies s’étendent réellement beaucoup plus loin que ce que le disque d’étoiles laisse penser.
+
+Cette différence de répartition s’explique bien&#8239;: près du centre galactique, et jusque dans les bras spiraux, il y a beaucoup d’étoiles chaudes pour ioniser l’hydrogène. La proportion de ces nuages qui sont ionisés est donc plus forte.
+
+Dans l’épaisseur, le gaz est très concentré dans le plan de symétrie, à moins de 50 pc de celui-ci.
+
+![](../../../assets/galaxies/M104.jpg)
+
+Galaxie spirale M 104, *le Sombrero* dans la Vierge<br />type Sa, à 50 millions d’AL, mv 8, dimensions 9′ × 4′<br />Newton 106 cm pose 15 mn photo J.P. Bousquet
+
+Cette très belle photo montre les caractéristiques des galaxies de type Sa&#8239;: le bulbe est très important, et le disque de poussières concentré dans le plan est très absorbant. Bien sûr, cette galaxie est vue pratiquement par la tranche, et les spires ne sont pas visibles. Elles sont d’ailleurs peu marquées dans ces galaxies-là. On sait que c’est une galaxie spirale par l’importance et l’aplatissement de son noyau, par la présence du disque, et par les poussières situées dans le plan de symétrie (les elliptiques n’ont pas de disque&#8239;; les lenticulaires en ont un, mais pas de poussières).
+
+![](../../../assets/galaxies/NGC4565Bou.jpg)
+
+*NGC 4565 spirale Sa dans Coma, tel. C8 photo Jean-Pierre Bousquet<br />1 pose de 65 mn prise dans le Var à 700 m d’altitude*
+
+Cette photo montre une galaxie avec un noyau moins important, et un disque plus étendu. La bande de gaz dans le plan de symétrie est parfaitement visible.
+
+![](../../../assets/galaxies/M31Bou.jpg)
+
+*M 31 (NGC 224) galaxie spirale type Sb, dans Andromède Photo Jean-Pierre Bousquet<br />Distance 2,2 millions d’AL magnitude 3,4 Dimensions 178′ × 63′<br />lunette 155 mm, 1 pose de 60 mn Hautes Alpes alt. 2.000 m*
+
+La classique galaxie d’Andromède, seule visible à l’œil nu dans l’hémisphère nord sous la forme d’une petite tache. C’est notre voisine. On voit une structure spirale, sans bien distinguer les bras.
+
+![](../../../assets/galaxies/M101Bou.jpg)
+
+*M 101 (NGC 5457) Ursa Major<br />type Sc, mv 7,9, dimension 22,0′<br />Lunette 155 mm, pose de 80 mn photo J.P. Bousquet*
+
+Contrairement à la précédente, cette galaxie montre des spires bien développées. On remarquera que le noyau est relativement plus petit que dans M104 (*le Sombrero*). Les spires se rattachent au centre de la galaxie. Il n’y a pas de barre. Les bras spiraux ne sont pas de densité constante, mais montrent bien des parties très brillantes, et d’autres presque sombres. Elle est située à 27 millions d’années-lumière. Elle est vue pratiquement de face.
+
+![](../../../assets/galaxies/NGC6946.jpg)
+
+NGC 6946 (Arp 29), galaxie du *feu d’artifice* dans le Cygne, à 22 millions d’AL, type Sc <br />télescope 120 mm, pose de 300 s avec ST7E, photo J.F. Colliac
+
+Cette belle galaxie montre un petit noyau, qui lui vaut le sous-type Sc. Les bras sont très développés et multiples. A cette distance, une supernova a été observée.
+
+![](../../../assets/galaxies/M109Bou.jpg)
+
+*M 109 (NGC 3992), type SBc, dans la Grande Ourse Photo Jean-Pierre Bousquet*
+
+L’étoile en haut à droite est Phekda (γ UMa). Cette photo a été prise avec une lunette de 155 mm, pose de 98 mn. La galaxie est à 55 millions d’AL de la Terre, sa magnitude visuelle est de 9,8. Ses dimensions sur le ciel sont de 7′ × 4′. Elle a été découverte par Pierre Méchain en 1781, et sa vitesse de récession est de 1.142 km/sec. On distingue bien la barre importante.
+
+![](../../../assets/galaxies/NGC253Bou.jpg)
+
+*NGC 253 spirale de type Sc dans Sculptor Photo Jean-Pierre Bousquet<br />lunette de 155 mm 1 pose de 40 mn Hautes Alpes alt. 2.900 m*
+
+Spirale filamenteuse, dans laquelle les bras ne sont pas complets, mais seulement suggérés par des fragments plus ou moins consécutifs.
+
+### Galaxies lenticulaires
+
+<span id="Galaxlenti"></span>
+
+Ces galaxies sont morphologiquement intermédiaires entre les spirales et les elliptiques. Elles sont en forme de disque, et présentent un gros bulbe central, mais ne présentent aucune trace de bras spiraux, ni de poussières. La forme du bulbe justifie le nom de lenticulaire. On les classe S0.
+
+### Galaxies irrégulières
+
+<span id="Galaxirrég"></span>
+
+Ce sont les galaxies les moins évoluées. On le détermine par l’analyse de leur couleur&#8239;: elles apparaissent bleues, ce qui montre qu’elles sont constituées d’étoiles jeunes. Pour former de nouvelles étoiles, il faut qu’elles contiennent du gaz. C’est effectivement le cas, elles en contiennent beaucoup.
+
+![](../../../assets/galaxies/gnmCol.jpg)
+
+*Le Grand Nuage de Magellan, dans la Dorade, à 179.000 AL, mv 0,1, dimension 650′ × 550′<br />Téléobjectif Olympus 200 mm f/4, 2 × 10 min photo J.F Colliac*
+
+Le Grand Nuage est l’une des deux petites galaxies irrégulières satellites de la Voie Lactée. L’absence de structure apparente sur cette photo justifie bien l’appellation irrégulière attachée à ce type de galaxies. Le Grand Nuage est situé à 179.000 AL de nous, et il s’étend sur 3° sur le ciel, soit une grande dimension de 9.500 AL ou 2,8 kpc. Sa masse est de l’ordre de 10 milliards de masses solaires.
+
+On voit sur la photo la nébuleuse de la Tarentule, de couleur rose, qui est une région H II géante. On y a observé en 1987 la Supernova SN 1987A.
+
+Le GNM a été découvert par Magellan en 1519, mais il était cité par Al Sufi dès 964.
+
+### Explication des spectres
+
+<span id="Explispect"></span>
+
+Les étoiles bleues sont massives et possèdent une luminosité très forte. Ce sont elles qui dominent dans la luminosité globale des galaxies spirales, et donnent leur couleur bleue. Or ce sont des étoiles à durée de vie très courte. Donc, dans les spirales, elle viennent tout juste de se former à partir du gaz et des poussières. L’absence de ceux-ci dans les elliptiques interdit la formation d’étoiles. Seules les étoiles à longue durée de vie, de types G, K ou M, sont encore présentes dans ces elliptiques.
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th rowspan="2"></th><th colspan="2">orbites des étoiles</th><th rowspan="2">matière<br />interstellaire</th><th colspan="3">lumière</th></tr>
+<tr><th>excentricité</th><th>inclinaison</th><th>spectre moyen</th><th>raies</th><th>couleur</th></tr>
+</thead>
+<tbody>
+<tr><td>spirales</td><td>0</td><td>0</td><td>abondante</td><td>F - G</td><td>Balmer en émission régions HII</td><td>blanc-bleu</td></tr>
+<tr><td>elliptiques</td><td>souvent forte</td><td>quelconque</td><td>absente</td><td>G - K</td><td></td><td>jaune-orangée</td></tr>
+<tr><td>irrégulières</td><td></td><td></td><td>présente</td><td>F - G</td><td></td><td>blanc-bleu</td></tr>
+</tbody>
+</table>
+</div>
+
+La Voie Lactée fait partie de l’Amas Local, qui comprend plus de 25 galaxies réparties dans un volume de 4 millions d’AL de diamètre. On y distingue 13 elliptiques, 4 irrégulières, et 3 spirales. Les deux plus importantes sont notre Voie Lactée et la Grande Galaxie d’Andromède.
+
+Andromède se rapproche de nous et entrera en collision avec la Voie Lactée dans 10 milliards d’années.
+
+L’amas de la Vierge, situé à 60 millions d’années-lumière, contient 2.500 galaxies. Son diamètre est de 10 millions d’années-lumière. Plus un amas est riche, plus la concentration centrale augmente. Il y a souvent une galaxie supergéante de type cD au centre.
+
+### Masse
+
+<span id="Masse"></span>
+
+Les étoiles qui composent une galaxie sont de divers types spectraux. Or à chaque type spectral correspond une température de surface déterminée, et par conséquent une masse donnée. Si on considère le voisinage du Soleil, la répartition des types spectraux (pourcentage d’étoiles de chaque type), donne une relation entre la masse et la luminosité globale de toutes ces étoiles. Les étoiles de faible masse sont nombreuses et peu brillantes, les étoiles massives et très brillantes sont rares. La moyenne pondérée de la luminosité fait que la masse de l’ensemble de ces étoiles, mesurée en masses solaires, vaut 4 fois leur luminosité intégrée, mesurée en luminosités solaires. On a donc, au voisinage du Soleil, la relation&#8239;:
+
+M = 4 L
+
+Cette relation est évidement statistique, et ne s’applique pas à une étoile particulière.
+
+En supposant, ce qui semble tout à fait justifié, que les populations stellaires soient de nature semblable dans les autres galaxies, alors cette relation s’y applique aussi.
+
+Par suite, la mesure de la luminosité d’une galaxie nous donne immédiatement une estimation de la masse cumulée de toutes ses étoiles. C’est par cette méthode que l’on obtient les masses de toutes les galaxies (bien que le facteur 4 soit approximatif).
+
+Les lentilles gravitationnelles donnent par ailleurs une autre façon d'évaluer les masses des galaxies dans les amas. Les masses obtenues sont en accord global avec cette formule, et permettent de la préciser.
+
+## Propriétés dynamiques
+
+<span id="Proprdynam"></span>
+
+Un point capital dans la compréhension des galaxies est leur dynamique, à un instant donné, et la stabilité qui en découle. Pour les spirales par exemple, la curieuse forme des bras pose un problème&#8239;: sont-ils permanents&#8239;? S’ils ne l’étaient pas, on devrait voir peu de spirales. D’autant moins que cette structure serait plus brève. Mais s’ils le sont, comment les expliquer&#8239;?
+
+### Les spirales stochastiques, ou filamenteuses
+
+<span id="spistofil"></span>
+
+Certaines galaxies ont un aspect global de galaxie spirale, mais un examen attentif montre qu’il n’existe pas de bras bien constitués. La galaxie présente seulement des portions de bras dont la longueur ne dépasse pas une petite fraction de tour. Il n’y a pas de structure d’ensemble, mais de petites sous-structures aléatoires, c’est de là que vient le nom de ces galaxies.
+
+![](../../../assets/galaxies/NGC2841KittPeak.jpg)
+
+*NGC 2841 Photo Kitt Peak National Observatory*
+
+La galaxie NGC 2841 est le prototype de ces galaxies stochastiques. Sur cette photo, on distingue parfaitement les grumeaux de gaz et d’étoiles qui figurent de faux bras spiraux. L’étoile brillante située dans la galaxie en haut à gauche est la supernova SN 1999by de type Ia.
+
+Comment interpréter cet aspect&#8239;? L’absence de structure d’ensemble ne permet pas d’envisager un mécanisme global, mais au contraire un mécanisme local se produisant aléatoirement de-ci de-là dans la galaxie. Si on considère tout simplement qu’une étoile s’allume en un point particulier, que le rayonnement intense de cette étoile entraîne l’effondrement de nuages voisins et par suite l’allumage d’autres étoiles, on obtient un groupe (amas) de nouvelles étoiles assez voisines, de forme grossièrement sphérique. Toutes ces étoiles n’étant pas à la même distance du centre galactique, ne tourneront pas autour à la même vitesse. Aussi, les plus proches du centre vont prendre de l’avance, tandis que les plus lointaines prendront du retard. Le groupe d’étoiles va s’effilocher, et produire un arc d’étoiles.
+
+L’effilochement ne se produit pas au hasard. Les étoiles les plus proches de centre galactique allant plus vite, la partie **avant** du fragment de bras est **plus proche** du centre. Ceci donne donc bien un arc de spirale, et non un arc de cercle.
+
+<span id="animFilam"></span>
+
+Si la galaxie contient beaucoup de gaz, ce phénomène pourra se produire en de nombreux points, donnant des morceaux de bras. L’aspect global sera bien celui d’une galaxie spirale, mais avec des morceaux de bras sans continuité.
+
+<SimulateurGalaxieFilamenteuse />
+
+<details>
+<summary>Galaxie filamenteuse</summary>
+
+Cette animation permet de créer une galaxie filamenteuse. Elle comprend de vieilles étoiles rouges de fond (500 dans toutes les simulations), et des amas d’étoiles toutes formées en même temps. Il y a suffisamment de gaz dans une galaxie disque pour que de nombreux amas ouverts se forment à chaque période. Au cours du vieillissement, ces étoiles deviennent des géantes rouges et ne sont pas renouvelées dans l’animation. Ainsi, par la rotation différentielle, la galaxie s’enroule sur elle-même, et la magnifique structure pseudo-spirale disparaît. La rotation différentielle, qui crée les arcs spiraux, les détruit ensuite&#8239;!
+
+S’il en était ainsi en réalité, on n’observerait qu’un tout petit nombre de galaxies filamenteuses, puisque leur durée de vie serait très brève. Mais de nouveaux amas d’étoiles sont créés tant qu’il y a du gaz (elle accrètent du gaz intergalactique). C’est ce qui assure la pérennité de la structure.
+
+Toutes les galaxies simulées ont 500 étoiles de fond. Constatez qu’il n’y a, au départ, aucune structure spirale.
+
+Le bouton «&#8239;Créer&#8239;» construit une galaxie ayant 40 amas, chacun comprenant de 30 à 50 étoiles. Le nombre total d’étoiles est donc compris entre 1&#8239;700 et 2&#8239;500. Le bouton «&#8239;Unique&#8239;» construit un seul amas de plus grand diamètre, comprenant 60 étoiles. Le bouton «&#8239;Renouveler les amas&#8239;» remplace régulièrement les plus vieux amas par de nouveaux.
+
+L’animation est lancée avec 40 amas, et vous pouvez suivre leur évolution au cours du temps. Vous remarquerez comment les étoiles les plus proches du centre de la galaxie tournent plus rapidement que les plus lointaines. De plus, elles ont moins de parcours à faire pour accomplir un tour. De ce fait, elles prennent assez rapidement de l’avance. Il s’ensuit que l’amas s’effiloche, et se transforme en arc spiral. Chaque amas dessine ainsi un arc, et la galaxie prend une allure de spirale, alors que l’origine de sa forme est totalement différente.
+
+Pour que l’effet soit sensible, il faut attendre au moins un quart de tour autour de la galaxie. Si on prend la nôtre pour exemple, au niveau du Soleil, il faut un temps de l’ordre de 75 millions d’années.
+
+Dans une galaxie spirale véritable, cet effilochement se produit également. Les étoiles naissent dans les bras spiraux, et forment des amas ouverts. Les plus brillantes d’entre elles, seules visibles, sont les plus massives et leur durée de vie ne dépasse pas quelques millions d’années. Elles ont donc terminé leur vie sur la Séquence Principale, et perdu leur luminosité, avant que l’amas dont elle font partie se soit vraiment effiloché. L’onde de densité, en se propageant, allume d’autres étoiles un peu plus loin...
+
+Pour bien voir comment un amas s’effiloche, utilisez le bouton «&#8239;Unique&#8239;», en choisissant une vitesse lente, et observez bien que les étoiles les plus proches du centre de la galaxie prennent de l’avance, alors que les plus lointaines prennent du retard.
+
+</details>
+
+Bien des observations confortent ce modèle&#8239;:
+
+- chaque fragment de bras a une courte durée de vie, ce qui est en accord avec leur formation puisque ce sont des amas récents d’étoiles chaudes&#8239;;
+- les observations photométriques montrent une uniformité dans le rouge, pour la population des étoiles vieilles. Si on considère les étoiles dont l’âge dépasse celui des bras, on ne voit aucune structure spirale, ce qui confirme l’absence de structure globale.
+
+Ces structures n’ont donc pas de stabilité. L’aspect global se maintient dans le temps par disparition et formation de fragments de bras.
+
+### Stabilité des galaxies spirales
+
+<span id="Stagalspi"></span>
+
+Le problème de la stabilité des galaxies spirales est resté longtemps sans solution. La rotation étant différentielle, comme nous l’avons vu pour notre propre Galaxie, les étoiles proches du centre font un tour complet en quelques millions d’années, alors que celles situées à la distance du Soleil mettent 220 millions d’années pour un tour. Dans de telles conditions, les bras spiraux devraient s’enrouler autour du centre galactique en un temps très court, correspondant à quelques tours, de l’ordre du milliard d’années.
+
+Or les galaxies spirales sont très nombreuses dans le ciel&#8239;; si leur durée de vie (sous cette forme) était très brève, on devrait en observer beaucoup moins. Il est bien évident que leur durée de vie est beaucoup plus longue que le temps d’enroulement. Ceci montre clairement que les bras spiraux ne sont pas, contrairement aux apparences, des concentrations de matière liées, plus ou moins rigides. Il faut considérer qu’une étoile donnée peut faire partie d’un bras spiral pendant un certain temps, puis en sortir, entrer éventuellement dans un autre… C’est le cas du Soleil.
+
+Une autre donnée observationnelle consiste à mesurer la brillance de surface d’une galaxie. On choisit une distance au centre, et on mesure la brillance en tournant autour (à distance constante). La mesure coupe ainsi les bras spiraux, et y fait apparaître une surbrillance. Dans le schéma ci-dessous, on voit nettement, dans la courbe bleu tout en haut, les pics correspondant aux deux bras spiraux. Cette mesure a été faite dans le bleu, et concerne donc les étoiles chaudes et jeunes.
+
+On refait la même mesure dans le rouge, pour prendre en compte les étoiles vieilles. La seconde courbe ressemble beaucoup à la première, ce qui montre clairement que les bras spiraux existent également pour les étoiles vieilles, et ce sont les mêmes&#8239;!
+
+![](../../../assets/galaxies/courbesLumiere.gif)
+
+*d’après Elmegreen, 1984*
+
+Les deux autres couples de courbes sont mesurées à R = 0,4 et à R = 0,3 par rapport au centre. Près du centre, la structure spirale est moins évidente, comme on le voit sur les photos habituelles.
+
+Ces courbes montrent également que des étoiles existent entre les bras. Elles sont simplement moins nombreuses et moins lumineuses.
+
+Une autre donnée observationnelle est la forte concentration d’étoiles massives bleues dans les bras, et leur rareté en dehors. Ces étoiles ont une vie courte, et leur luminosité est très importante. Leur faible durée de vie devrait les rendre rares dans les bras, et c’est le contraire qu’on observe.
+
+Cet ensemble de faits doit s’expliquer par le mécanisme de formation et d’évolution des galaxies spirales.
+
+### Cinématique
+
+<span id="Cinémati"></span>
+
+Le problème est difficile, mais nous allons l’aborder par un côté pratique, et nous allons construire une galaxie spirale&#8239;!
+
+Considérons pour cela un centre massif, autour duquel tournent de nombreuses étoiles. Celles-ci seront sur des orbites elliptiques, à l’instar des planètes autour du Soleil.
+
+Si les orbites ont leurs grands axes alignés, les écarts entre étoiles sont à peu près constants. L’excentricité assez forte donne l’impression d’une barre d’étoiles.
+
+Si les grands axes ne sont pas alignés, mais tournent en fonction de la distance, on peut observer que les orbites successives s’approchent l’une de l’autre en certains points. A ces endroits, il y aura donc davantage d’étoiles qu’aux endroits où les orbites s’éloignent l’une de l’autre. Cette plus grande proximité se traduit par une densité d’étoiles supérieure. C’est l’origine des bras spiraux.
+
+On peut constater qu’une étoile donnée entre dans un bras spiral, y reste assez longtemps car son orbite est tangente au bras, puis en sort pour entrer dans le prochain bras un peu plus loin (si sa durée de vie le lui permet).
+
+<span id="spirale"></span>Deux sens sont possibles pour les orbites. Dans un sens, les étoiles entrent dans un bras spiral par sa partie concave, dans l’autre elles entrent par la partie convexe. Le premier est dit *structure traînante*, le second *structure précédente.*
+
+<span id="animSpir"></span>
+
+<SimulateurSpiraleCinematique />
+
+<details>
+<summary>Galaxie spirale cinématique</summary>
+
+Cette animation explique les ondes de densité.
+
+Elle représente une galaxie, dans laquelle seules les orbites des étoiles sont représentées. Ce sont des ellipses dont on peut modifier l’excentricité (la même pour toutes, en supposant qu’elles se sont formées par un même processus). Ces ellipses ont leur grands axes tous alignés. Si la proximité des orbites produit un effet de moire sur votre écran, n’en tenez pas compte. Pour bien montrer comment les étoiles se déplacent, l’une d’elles est figurée en rouge, avec son orbite. Le bouton «&#8239;Montrer toutes les étoiles&#8239;» fait apparaître les autres.
+
+Vous pouvez faire varier l’excentricité des orbites de 0,40 à 0,80.
+
+Vous avez également la possibilité de faire varier l’inclinaison des orbites (curseur «&#8239;Décalage entre orbites voisines&#8239;»)&#8239;: lorsqu’elle est nulle (situation initiale), les grands axes sont alignés. Lorsque vous donnez une inclinaison non nulle, chaque ellipse est tournée d’une petite valeur (la même pour toutes) par rapport à la précédente, en partant de l’extérieure qui ne bouge pas. La centrale est la plus inclinée. Cette rotation rapproche les orbites en certains points, et les éloigne en d’autres. La densité d’orbites (et donc d’étoiles sur ces orbites), dépend donc maintenant du point considéré dans la galaxie.
+
+Conservez l’excentricité initiale de 0,60 et augmentez très doucement l’inclinaison des orbites. Vous verrez progressivement apparaître deux zones plus claires dans le disque. Le contraste de ces zones augmente avec l’inclinaison. On remarque très rapidement que ces zones blanches prennent la forme de bras spiraux.
+
+Sans représenter précisément une galaxie spirale, cette animation illustre ce qu’est une onde de densité. Les bras spiraux sont blancs parce que les orbites (dessinées en blanc) y sont très serrées (les étoiles également). Par contre, dans d’autres régions du disque, les orbites sont éloignées&#8239;; la densité d’étoiles y est faible, et par conséquent la région est peu lumineuse.
+
+L’étoile qui circule a pour but de montrer qu’elle se déplace par rapport aux bras&#8239;: elle y entre, les parcours un certain temps, puis en sort pour rejoindre l’autre. La grande luminosité des bras est donnée par le grand nombre d’étoiles, proches les unes des autres, qui s’y trouvent à un instant donné. Mais vous voyez bien que les bras sont immatériels&#8239;: ce sont des condensations d’étoiles, de la même manière qu’un bouchon sur une autoroute est un rassemblement de véhicules&#8239;: une voiture rattrape le bouchon, s’y trouve agglomérée. Elle y circule lentement, jusqu’à atteindre l’autre extrémité. Là, elle reprend sa vitesse normale pour le quitter. À ce moment-là, d’autres voitures constitue le bouchon. Celui-ci n’est donc pas formé d’un ensemble donné de voitures, il est immatériel. Ce n’est qu’une région de l’autoroute où la densité est plus forte.
+
+On peut pousser l’analogie un peu plus loin&#8239;: en temps normal, il ne se forme pas de bouchon sur l’autoroute. Mais si une petite perturbation amène quelques conducteurs à ralentir, cela suffit pour en induire la formation... On le constate parfois lorsqu’un accrochage sur la voie dans l’autre sens excite la curiosité des conducteurs, qui freinent pour voir&#8239;!
+
+On verra plus loin que, pour former une belle galaxie spirale, il faut une perturbation.
+
+</details>
+
+Dans les parties où les orbites se rapprochent, la densité d’étoiles est plus importante. Lorsque la galaxie tourne, cette zone de surdensité se déplace à la vitesse de la galaxie&#8239;: c’est l’excès d’étoiles qui trace la structure spirale.
+
+**Attention**, cette animation montre une approche cinématique du problème, en ce sens que les étoiles sont traitées comme des points sans masse. Donc, il n’y a pas d’influence entre elles, et les zones de surdensité ne modifient pas le potentiel, donc n’influencent pas le mouvement des autres. Dans la réalité, lorsqu’il y a une surdensité, il y a forcément une modification du potentiel, qui va retentir sur le mouvement des étoiles. L’analyse de ces interactions est indispensable pour étudier la stabilité des spirales.
+
+### Rotation d’une spirale
+
+<span id="Rotatspira"></span>
+
+L’observation (des vitesses) montre que les orbites des étoiles dans une spirale sont très proches de cercles. Nous verrons dans le paragraphe suivant des précisions à ce sujet. Mais pour l’instant, en supposant les orbites circulaires, on peut se demander quelle est la vitesse d’une étoile en fonction de sa distance au centre de la galaxie. En effet, la masse attirante est principalement celle qui est située plus près du centre que l’étoile considérée. Lorsqu'on arrive au bord externe du disque, la masse reste donc constante, c'est la masse totale du disque (bulbe compris). Quelle est l’influence de cette stabilisation sur la vitesse des étoiles&#8239;?
+
+Notons d’abord que la vitesse v d’une étoile sur une orbite circulaire, décrite d’un mouvement uniforme (notre hypothèse), s’exprime par la formule très simple
+
+v = ω r
+
+où r est la distance de l’étoile au centre de la galaxie, et ω sa vitesse angulaire. La vitesse angulaire est l’angle dont la planète tourne autour du soleil par unité de temps (par seconde, ou par heure...).
+
+L’uniformité du mouvement signifie que ω ne dépend pas du temps. Mais ω dépend naturellement de r. La première étude à faire est de déterminer la variation de ω en fonction de r&#8239;: la courbe qui représente cette fonction se nomme *courbe de rotation* de la galaxie, et son importance cosmologique est de premier plan.
+
+En première approximation, une galaxie se divise en deux parties sur le plan dynamique&#8239;:
+
+- la région centrale, qui tourne en bloc, *à la manière d’un solide* (on dit aussi *rotation rigide*&#8239;; la propriété d’une rotation rigide est que ω est constant, le même en tout point)&#8239;: toutes les étoiles ont la même valeur de ω&#8239;; donc, dans cette région, ω est une véritable constante, qui ne dépend ni du temps ni de r&#8239;;
+- la région périphérique, dans laquelle la vitesse est constante&#8239;: v = v<sub>e</sub> = ω r = cste ⇒ ω = v<sub>e</sub> / r.
+
+![](../../../assets/galaxies/courbeRotation.gif)
+
+*Courbe de rotation simplifiée*
+
+Ce graphique cumule trois courbes différentes&#8239;:
+
+- en rouge, la courbe de rotation elle-même, qui montre que la vitesse d’une étoile est proportionnelle à la distance dans la région centrale (région de rotation rigide), et constante dans la partie périphérique, où la rotation est différentielle&#8239;;
+- en bleu, la valeur de ω, vitesse angulaire de rotation. Celle-ci est constante dans la région centrale (toutes les étoiles font le tour dans le même temps, comme les points d’un disque sur un pick-up), et décroissante en 1 / r dans la partie périphérique, selon la loi harmonique de Kepler&#8239;;
+- en fushia, les valeurs d’un paramètre théorique important, nommé k. Ce paramètre défini le comportement d’une étoile particulière, ainsi que les comportements d’ensemble de larges zones.
+
+Cette courbe de rotation est simplifiée, mais réaliste en ce sens que les courbes réelles présentent, comme celle-ci, une stabilisation des vitesses dans la partie extérieure de la galaxie, alors qu’on s’attendrait à la voir descendre. En effet, les étoiles sont bien plus nombreuses dans la région centrale, où l’essentiel de la masse de la galaxie se trouve concentrée. Ainsi, les étoiles suffisament lointaines sont toutes attirées par une masse du même ordre, quelle que soit leur distance au centre. Et par suite, elles devraient suivre les lois de Kepler, les plus éloignées étant animées de vitesses moindres. Ce paradoxe a déjà été constaté par Zwicky pour la Voie Lactée. Les étoiles éloignées tournent donc plus vite que ce que la mécanique explique !…
+
+#### Une courbe de rotation observée
+
+Le schéma ci-dessus est très simplifié. Voici une véritable courbe de rotation, observée sur la galaxie NGC 3198.
+
+![](../../../assets/galaxies/sc2.jpg)
+
+Le panneau du haut montre la densité des galaxies, du centre vers la périphérie. La courbe marquée par de + indique la densité en étoiles celle marquée par des × donne la densité du gaz. On y voit clairement que la densité d’étoiles décroit assez régulièrement, alors que la densité du gaz, elle aussi décroissante, baisse beaucoup plus lentement. Les deux courbes se croisent vers 10 kpc, rayon au-delà duquel le gaz devient majoritaire.
+
+En bas, on trouve les courbes de rotation. Celle qui est marquée par des <sub>°</sub> est la courbe observée. Les autres correspondent à des calculs fait d’après les courbes de densité. La courbe *gaz* indique à quelle vitesse le gaz devrait tourner autour du centre de la galaxie s’il s’y trouvait seul. Symétriquement, la courbe *disk* montre la vitesse des étoiles, si elles étaient seules. Si on combine ces deux courbes, pour tenir compte à la fois du gaz et des étoiles, on n’obtient pas la courbe observée, loin s’en faut. C’est pourquoi on ajoute une courbe empirique nommée *halo*, dont la contribution *sauve les apparences*.
+
+Ce halo est constitué de matière que l’on n’observe pas, c’est pourquoi on le désigne comme *matière noire*. Notez que sa répartition ne reproduit ni celle du gaz, ni celle des étoiles. Il faut donc admettre l’existence d’une matière de nature inconnue, et dont la répartition répond à des lois elles aussi inconnues. Mais surtout, cette répartition du halo ne peut être indépendante de celles des étoiles et du gaz. En effet, on voit clairement un lien entre la matière normale et la matière noire&#8239;: l’une est majoritaire au centre, l’autre à la périphérie. Si ces deux types de matière interagissent **gravitationnellement seulement**, cette répartition s’explique-t-elle&#8239;?
+
+### Orbites des étoiles
+
+<span id="Orbitétoil"></span>
+
+Comment se comportent-elles vraiment&#8239;?
+
+On peut montrer mécaniquement que le potentiel gravitationnel de la galaxie, dans lequel baignent les étoiles, est d’autant plus lisse (présente d’autant moins d’irrégularités), que le nombre d’étoiles est plus grand&#8239;! Paradoxalement donc, un grand nombre d’étoiles favorise une grande régularité des orbites, l’influence des étoiles proches étant négligeable devant l’addition des forces produites par les nombreuses autres. Ainsi, un amas globulaire doit être moins stable qu’une grande galaxie, les collisions doivent y être plus fréquentes.
+
+Considérons une étoile qui tourne sur une orbite circulaire, à distance constante du centre. La force que subit cette étoile est la même sur toute l’étendue de son orbite. Donc, le potentiel gravitationnel de la galaxie est symétrique autour de son axe. De même, la galaxie est symétrique par rapport à son plan, le potentiel prend donc des valeurs opposées identiques de part et d’autre de ce plan.
+
+Les étoiles tournant sur des orbites grossièrement circulaires, on peut considérer des perturbations d’une telle orbite, et calculer les écarts à celle-ci. La théorie montre que les orbites sont alors plus complexes, et produisent, dans le référentiel tournant avec la galaxie, des boucles dans le plan de la galaxie. A la manière des épicycles de l’Antiquité, l’étoile effectue des boucles autour de la position qu’elle occuperait si l’orbite était strictement circulaire. Les épicycles sont des ellipses, dont l’excentricité est liée à la valeur de k (paramètre vu sur la courbe de rotation). L’étoile tourne dans le sens direct sur le cercle, et dans le sens rétrograde sur l’épicycle. Pendant ce temps, elle effectue aussi un mouvement périodique de part et d’autre du plan de la galaxie.
+
+Les orbites des étoiles, dans le potentiel gravitationel d’une galaxie spirale, ne sont pas des ellipses, mais des épicycles (ellipses agrémentées de boucles). Lorsque la valeur de k divise exactement la période de rotation de l’étoile, l’orbite se referme sur elle-même&#8239;: elle est fermée. Le nombre de boucles est k / ω.
+
+### Résonances de Lindblad
+
+<span id="RésonLindb"></span>
+
+Si le potentiel gravitationel est perturbé par un phénomène quelconque (barre, compagnon en interaction…), la perturbation va introduire une vitesse de rotation spéciale, que nous nommerons ω<sub>p</sub>. Cette rotation joue un grand rôle, car elle va produire des phénomènes de résonance avec les étoiles. Les résonances se produisent lorsque les boucles se referment sur elle-même après un tour complet (puisque les étoiles vont repasser au même endroit par rapport au potentiel, ce qui va amplifier les effets).
+
+La perturbation définit la vitesse de rotation de la spirale, qui tourne en bloc (rotation rigide virtuelle, puisqu’il ne s’agit pas d’un vrai mouvement de matière). Il y a trois zones où ceci se produit&#8239;:
+
+- la zone de corotation&#8239;; la vitesse des étoiles est égale à la vitesse de la perturbation&#8239;; si on tourne entraîné par la perturbation (référentiel tournant à la vitesse angulaire de la perturbation ω<sub>p</sub>, on voit les étoiles effectuer de simples boucles fermées&#8239;;
+- les deux zones où les étoiles tournent plus ou moins rapidement que la perturbation, mais sur des trajectoires qui comportent un **nombre entier de boucles**. Les plus simples sont la *résonance interne* (RIL) et la *résonance externe de Lindblad* (REL, le suédois Bertil Lindblad les a découvertes).
+
+![](../../../assets/galaxies/Lindblad.jpg)
+
+*origine&#8239;: Galaxies et Cosmologie, F. Combes, P. Boissé, A. Mazure, A. Blanchard*
+
+Les résonances sont des zones où les orbites sont périodiques dans un référentiel tournant. Les orbites se referment sur elle-mêmes, après un nombre entier de boucles. Lorsqu’il y a une seule boucle, la combinaison des deux mouvements donne tout simplement une ellipse.
+
+La configuration dans laquelle il n’y a que deux boucles est la plus probable, car elle correspond à un minimum d’énergie. Or c’est elle qui donne une spirale à deux bras, forme la plus répandue.
+
+De nombreuses galaxies montrent une structure très régulière à deux bras. Un bel exemple en est la galaxie Arp 1, ou NGC 2857
+
+![](../../../assets/galaxies/arp1.jpg)
+
+*Arp1, Grasslands Observatory*
+
+### Ondes de densité
+
+<span id="Ondesdensi"></span>
+
+La théorie des ondes de densité est récente, elle a été développée entre 1964 et 1970, à partir d’une idée de Lindblad, par Lin et Shu. Dérivée de la théorie cinématique vue plus haut, elle prend en compte les interactions gravitationnelles entre étoiles. La grande question qui se pose est celle de la nature des ondes de densité. Sont-elles stationnaires&#8239;?
+
+Si oui, alors la structure de la galaxie est stable. Mais nous allons voir que les choses ne sont pas si simples.
+
+En fait, la structure spirale n’est pas si stable que cela. Les ondes qui la produisent subissent divers phénomènes qui les amplifient ou les éliminent.
+
+La première constatation, d’après les simulations numériques, est que l’onde spirale s’amplifie (amplification du swing). Entre la résonnance interne de Lindblad et la corotation, les ondes se réfléchissent. Pourquoi&#8239;? C’est difficile à expliquer, mais le changement de vitesse de l’onde en s’approchant de la corotation est la cause de la réflexion. Alors, l’onde repart vers le noyau, et va se réfléchir à nouveau sur la RIL. L’interférence entre les différentes réflexions de l’onde produit son amplification.
+
+Malheureusement, cette amplification n’a qu’une durée limitée&#8239;: au bout de quelques rotations, elle est devenue inexistante, par dissipation de l’énergie de l’onde. Alors, la structure spirale disparait… contrairement à ce que l’observation nous montre. D’où vient ce paradoxe&#8239;? Du fait qu’au cours de sa vie, une spirale doit être réactivée successivement par plusieurs excitateurs, provoquant chacun une nouvelle onde spirale.
+
+En fait, une onde spirale est assez naturelle, et sa production aisée. Mais elle n’est stable que sur une période de l’ordre du milliard d’années, trop courte pour expliquer l’abondance et la pérennité des spirales. Donc, depuis l’origine, une spirale a dû être réactivée plusieurs fois. La fréquence des passages proches de galaxies suffit à l’expliquer.
+
+Y a-t-il des observations pour étayer cette vision&#8239;? La réponse est affirmative&#8239;: les plus belles galaxies spirales sont en interaction avec une autre galaxie, comme par exemple la galaxie des Chiens de Chasse&#8239;:
+
+![](../../../assets/galaxies/m51kpno.jpg)
+
+*M 51 et NGC 5195, galaxie des Chiens de Chasse<br />télescope Mayall (4 m) Kitt Peak 4-meter 1975 photo AURA/NOAO/NSF*
+
+Mais la présence d’une barre entretient aussi l’onde spirale…
+
+Finalement, au cours de sa vie, une spirale pourrait nous apparaître comme telle pendant certaines périodes, où l’onde est excitée, puis comme une spirale filamenteuse lorsqu’elle s’éteint. Plus tard, une nouvelle perturbation réactive la structure spirale d’onde de densité… Ce cycle peut s’étaler sur la durée écoulée depuis le Big Bang.
+
+Les mécanismes qui peuvent produire des ondes spirales sont l’interaction avec un compagnon, et la présence d’une barre.
+
+### Galaxies barrées
+
+<span id="Galaxbarré"></span>
+
+Deux tiers des spirales sont barrées (1/3 fortement de type SB, 1/3 faiblement de type SAB). C’est le gaz froid (à très faible dispersion de vitesse) qui permet de tracer efficacement les barres faibles.
+
+Dans les spirales barrées, les bras partent des extrémités de la barre. La barre est constituée d’étoiles vieilles, et sa couleur dominante est rouge. Sa luminosité est assez lisse, sans variations brutales. La brillance de surface est pratiquement constante selon le grand axe, ce qui la distingue fortement d’une galaxie elliptique à laquelle les autres critères la font ressembler.
+
+La barre tournant, le côté devant (leading) produit une onde de compression, et des étoiles s’y allument. Aux extrémités de la barre aussi il y a formation d’étoiles.
+
+Le potentiel gravitationel des galaxies barrées est plus complexe que celui des autres (il n’est pas axisymérique). Aussi leur dynamique est nettement plus difficile à appréhender. Néanmoins, des simulations numériques permettent de vérifier que les modèles produits actuellement donnent des structures assez proches de celles observées.
+
+Enfin, la barre est elle aussi une onde de densité&#8239;! Elle est le résultat des interférences entre diverses formes d’onde (leading et trailing) près du centre de la galaxie. Cette théorie implique que la barre ne doit pas dépasser la corotation, car les ondes s’y réfléchiraient. Les bras spiraux prennent d'ailleurs naissance aux extrémités de la barre.
+
+### Galaxies en interaction
+
+<span id="Galaxinter"></span>
+
+Les galaxies sont proches les unes des autres. Pour justifier cela, considérons les étoiles à l’intérieur d’une galaxie. La distance entre deux étoiles est de l’ordre de quelques parsecs, alors que le diamètre d’une étoile est de l’ordre de quelques millions de kilomètres. Le rapport distance / diamètre est donc de l’ordre de 10<sup>14</sup> / 10<sup>6</sup> = 10<sup>8</sup>. Les galaxies ont un diamètre de l’ordre de 100.000 AL, et sont éloignées de quelques millions d’AL. Le rapport de leur distance à leur diamètre est donc seulement de l’ordre de 100. Un million de fois moins que pour les étoiles.
+
+On comprendra facilement dans ces conditions, que si les collisions d’étoiles sont pratiquement impossibles, les collisions de galaxies au contraire sont fréquentes. Des recherches récentes, qui se poursuivent activement, ont donné de très bons résultats sur l’évolution des galaxies, en fonction de leurs interactions.
+
+L’étude des interactions a été débutée par le suédois Erik Holmberg en 1940. Ce précurseur avait déjà prévu les marées produites par une galaxie sur une autre, et même simulé ces phénomènes sur des calculateurs analogiques (les ordinateurs numériques n’existant pas encore).
+
+Mais ce beau travail n’a pas été suivi, au contraire l’idée a été abandonnée, et les structures linéaires que l’on observe parfois entre deux galaxies ont été expliquées par des champs magnétiques. On a bien montré depuis que ces champs n’ont pas l’intensité suffisante pour produire de tels effets, et l’explication de Holmberg a été reprise et développée aves les moyens de la simulation informatique.
+
+Le rejet des idées de Holmberg est justifié par l’analogie entre les galaxies et les mers terrestres. Cette analogie semblait interdire la formation de filaments de matière. Mais c’était l’analogie qui n’était pas justifiée&#8239;! En effet, les marées que nous considérons sur Terre se produisent sur de la matière condensée, dont les particules constituantes sont fortement liées (dans un solide ou un liquide). Il n’en est pas de même dans les galaxies, où les interactions entre étoiles sont très faibles&#8239;; les étoiles ne sont sensibles qu’au potentiel moyen créé par l’ensemble des étoiles et non individuellement. Une galaxie tient en équilibre par autogravitation bien sûr, mais elle n’a pas de cohésion&#8239;: aucune autre force ne lie les étoiles. Une perturbation même assez faible est plus forte que la liaison entre les étoiles.
+
+En 1961, Pfleiderer et Siedentopf ont fait des simulations, et montré que les filaments étaients formés par la gravité lors d’interactions. Mais eux non plus n’ont pas été suivis, et leur travail est resté lettre morte. Il a fallu attendre 1972 pour que le travail des frères Toomre, de même nature et aboutissant aux même résultats, soit enfin considéré et entraîne l’adhésion de la communauté.
+
+La première forme d’interaction que nous allons considérer est la présence de coquilles autour de nombreuses galaxies elliptiques.
+
+### Galaxies à coquilles
+
+<span id="Galaxcoqui"></span>
+
+Ce sont des **galaxies elliptiques**, entourées de coquilles formées d’étoiles. Ces coquilles sont très ténues, et peu lumineuses. Il a été difficile de les mettre en évidence.
+
+![](../../../assets/galaxies/coquille2.jpg)
+
+*NGC 3923 par Marlin et Carter 1983<br />L’échelle représente 5’ on distingue nettement 5 coquilles*
+
+Sur les originaux de la photo reproduite ci-dessus, on peut compter jusqu’à 26 coquilles emboîtées. Elles sont invisibles sur des photos brutes, et n’apparaissent que grâce à des techniques de traitement par masque flou, qui expliquent la mauvaise qualité visuelle des photos. Ces méthodes permettent d’augmenter le contraste de ces faibles objets.
+
+Remarquez que le bord extérieur de chaque coquille est assez net, tandis que vers l’intérieur elles se diluent progressivement. Ce phénomène s’expliquera bien ci-dessous.
+
+<span id="coquille"></span>
+
+![](../../../assets/galaxies/ngc474-cfht-megacam.jpg)
+
+*NGC 474 photographiée par le CFHT et Mégacam*
+
+![](../../../assets/galaxies/NGC474_HST.jpg)
+
+*NGC 474 photographiée par le HST*
+
+<span id="animCoq"></span>
+
+Dans les galaxies elliptiques du champ, on compte 40 % de galaxies à coquilles. Bien sûr, étant données les difficultés de mise en évidence, ce nombre est une limite inférieure. Quelques spirales montrent également des coquilles.
+
+<SimulateurGalaxieCoquilles />
+
+<details>
+<summary>Galaxie à coquille</summary>
+
+Cette animation explique l’apparence des galaxies à coquilles.
+
+Les étoiles de la coquille proviennent d’une petite galaxie ayant impacté l’elliptique. Elles avaient la même énergie, à peu près, avant l’impact&#8239;; leurs orbites sont donc semblables. En particulier, les grands axes ont pratiquement la même orientation, prise ici dans le plan de l’écran. Ces orbites sont fortement elliptiques.
+
+Le périastre, où les étoiles ont leur vitesse maximale, est proche du centre galactique. À l’apoastre, point le plus éloigné, à gauche de la simulation, la vitesse est minimale. De ce fait, chaque étoile passe beaucoup plus de temps à l’apoastre qu’au périastre, et ce temps long entraîne une accumulation&#8239;: la densité d’étoiles est maximale à la distance de l’apoastre.
+
+Cette forte densité trace la coquille, dont le bord externe est bien net&#8239;: c’est l’endroit où les étoiles stationnent. En allant vers la galaxie, au contraire, la densité d’étoiles baisse en fonction de leur accélération. Le bord interne est donc flou, elle se dissoud progressivement.
+
+On visualise mieux la coquille en clignant des yeux pour rendre l’image floue.
+
+</details>
+
+L’explication qui est actuellement donnée pour la formation des coquilles tient dans l’interaction d’une elliptique, généralement massive, avec une petite spirale qui la percute. En tombant sur l’elliptique, la spirale éclate, et ses étoiles se mettent à osciller autour du centre de l’elliptique, sur des trajectoires quasiment linéaires.
+
+Lorsqu’une de ces étoiles passe au centre de l’elliptique, sa vitesse est maximale. Par contre, lorsqu’elle arrive à sa plus grande élongation, sa vitesse est nulle. Donc, l’étoile reste bien plus longtemps dans ces positions extrêmes, que devant l’elliptique. Ce qui fait qu’à tout instant, on en voit davantage dans ces positions, et par suite la brillance y est plus élevée.
+
+C’est cette différence de brillance qui permet de distinguer les coquilles, et qui leur donne leur aspect. C’est aussi pourquoi le bord externe de la coquille est net, il correspond à l’extension maximale des étoiles de la spirale, alors que le bord interne est flou, puisque les étoiles restent de moins en moins longtemps dans ces positions quand on se rapproche du centre.
+
+### Marées galactiques
+
+<span id="Maréegalac"></span>
+
+Les forces de marées sont des forces gravitationnelles différentielles&#8239;: les points les plus proches du corps perturbateur subissent une influence plus élevé que les plus lointains. De ce fait, il se produit une force de distortion entre les éléments du corps perturbé. Sur Terre, cette distortion produit les deux bourelets de marée, et explique la périodicité des marées de 12 heures au lieu des 24 heures intuitives (marée haute quand la Lune passe au-dessus de nos têtes…).
+
+La première remarque que nous ferons est qu’à grande distance, la force de marée est faible. Mais un calcul assez simple montre que sa forme produit le potentiel nécessaire à la formation d’une barre&#8239;! Cette barre est analogue aux bourelets maritimes sur Terre.
+
+Si le compagnon perturbateur n’est pas dans le plan de la galaxie perturbée, on montre aussi que la marée provoque le gauchissement du plan de la galaxie influencée&#8239;: le disque se tord en deux points diamétralement opposés, au-dessus du plan moyen d'un côté, en-dessous de l'autre côté.
+
+![](../../../assets/galaxies/warpedgalaxy800.jpg)
+
+*galaxie spirale gauchie ESO 510-13<br />Hubble Heritage Team (STScI/AURA), C. Conselice (U. Wisconsin/STScI) et al., NASA*
+
+Dans les modèles de simulation, on néglige l’autogravitation entre les étoiles d’une galaxie. Cette approximation se justifie assez bien. Mais elle se justifie encore mieux pour le gaz, moins sensible à l’autogravitation d’une part, et plus sensible aux perturbations du fait de sa basse température (faible dispersion des vitesses).
+
+Les simulations représentent très bien la galaxie M 51 des Chiens de Chasse. Elles reproduisent le pont entre les deux galaxies, et le contre-bras de l’autre côté. De plus, elles expliquent que le pont reliant les deux protagonistes se diluera rapidement, ses étoiles s’agglomérant à l’une ou l’autre des galaxies. Par contre, le contre-bras a une durée de vie beaucoup plus longue, de l’ordre du milliard d’années, et disparaîtra par dilution de ses étoiles dans le milieu intergalactique.
+
+![](../../../assets/galaxies/antennes.jpg)
+
+*NGC 4038-4039 Les Antennes*
+
+Les simulations des frères Toomre, effectuées à partir de deux disques inclinés l’un par rapport à l’autre, et qui subissent une collision, reproduisent très fidèlement ce que montre cette photo.
+
+Les interactions expliquent aussi les spirales à 4 bras. Et encore les anneaux, comme ceux qu’on voit par exemple dans la Roue de Charrette. Dans ce dernier cas, la galaxie impacteuse a percuté le centre de la cible. L'onde de choc est alors une onde radiale, qui provoque une onde de densité en anneau.
+
+![](../../../assets/galaxies/cartwheel1_hst.jpg)
+
+*galaxie de la Roue de Charrette photo Kirk Borne (STScI), NASA*
+
+Pour terminer à propos des interactions, il faut considérer la possibilité que deux galaxies fusionnent au terme de la rencontre. Lors de la rencontre, des phénomènes dynamiques complexes produisent un freinage des étoiles. Le protentiel gravitationnel de chaque galaxie est remplacé par un potentiel résultant des deux systèmes stellaires. Dans ces conditions, les vitesses des étoiles sont fortement perturbées, et la fusion peut avoir lieu.
+
+Les simulations montrent que la fusion de deux galaxies spirales donne une galaxie elliptique.
+
+Alors que les étoiles des deux galaxies se croisent sans se heurter (mais en étant fortement perturbées), les masses gazeuses ont un sort totalement différent. Les distances entre atomes étant assez faibles, il y aura de nombreuses collisions, ce qui produit une onde de choc. La compression qui s’ensuit va donner naissance à de nombreuses étoiles à la surface de contact. Les nuages de gaz restant rebondissent l’un sur l’autre, et sont expulsés.
+
+Ce mécanisme pourrait expliquer la formation des galaxies elliptiques à la suite de collisions de spirales. Il explique à la fois la forme obtenue et l’absence de gaz que l’on constate.
+
+Les coquilles s’expliquent également par ces interactions entre deux galaxies. La présence de nombreuses galaxies à coquilles (20 % du total) indiquerait donc un fort taux de collisions&#8239;: toutes les collisions ne donnent pas de coquille, aussi il en faut beaucoup pour expliquer les 20 % observés.
+
+Les études sur l’évolution des résidus de collisions, et sur leur durée de vie, comparées au pourcentage de tels restes observé, donnent à penser que 10 à 20 % des galaxies auraient fusionné depuis les débuts de l’Univers. Les grandes galaxies auraient subi 3 fusions depuis l'origine.
+
+Cette convergence de faits ne doit pas faire oublier des arguments contraires à cette explication&#8239;:
+
+- les elliptiques ont plus d’amas globulaires que la somme des spirales qui les auraient produites&#8239;;
+- les spirales sont peu concentrées, et les elliptiques fortement. Comment la collision a-t-elle pu produire cette concentration&#8239;?
+- les elliptiques naines ont très peu d’étoiles, bien moins qu’une seule galaxie spirale. Elles auraient du se former autrement…
+
+Mais ces arguments eux-même doivent être discutés. Le dernier en particulier pourrait être contourné si on considère des fusions de petites galaxies. Le mécanisme de formation des elliptiques pourrait être plus progressif, et faire intervenir un plus grand nombre de petites galaxies. Les simulations récentes montrent même que des amas globulaires peuvent se former lors d’une interaction entre deux galaxies.
+
+Enfin, un argument contraire de Alar Toomre est très intéressant&#8239;: si les elliptiques ne se forment pas de cette façon, puisqu’il y a de nombreuses interractions dont on observe les traces, que sont les objets résultant de ces chocs&#8239;? Où sont-ils&#8239;? Ils devraient constituer 15 % des galaxies observables au moins. Et leur masse ne leur permet pas de passer inaperçus&#8239;!
+
+### Les satellites de la Voie Lactée
+
+<span id="satVoiLac"></span>
+
+La Voie Lactée est une galaxie importante, dont la masse suffit pour attirer de nombreuses galaxies proches. Elle possède ainsi deux satellites, le Grand et le Petit Nuage de Magellan. Il s’agit de deux galaxies irrégulières.
+
+Grand Nuage&#8239;: mv = 0,3. Constellations de la Dorade et de la Table (Doradus, Mensa). Distance entre 200.000 et 250.000 AL.
+
+Petit Nuage&#8239;: mv = 2,4. Constellation du Toucan. Distance entre 200.000 et 250.000 AL.
+
+Le Petit Nuage de Magellan est de faible masse, et il semble qu’il soit en train de se disloquer après avoir subi un choc avec la Voie Lactée il y a 200 millions d’années.
+
+### Formation
+
+<span id="Formatio"></span>
+
+La formation d’une galaxie est un grand mystère. Elles se sont très certainement formées peu de temps après le Big Bang, mais comment&#8239;?
+
+La durée de l’effondrement initial d’une galaxie est de l’ordre d’un milliard d’année.
+
+Est-ce qu’il s’est formé des elliptiques et des spirales&#8239;? Les premières ne peuvent se former qu’à partir d’un nuage d’hydrogène non encore effondré, pour expliquer leur forme en ellipsoïde. Par contre, les spirales étant des disques, ne se sont formées qu’après effondrement et aplatissement du nuage. Comment justifier de deux modes de formation distincts et simultanés (dans les mêmes conditions)&#8239;?
+
+Quelques réponses sont données dans le chapitre consacré à l’[évolution des galaxies](../evolution-galaxies/).
+
+Les photos d’amateurs de cette page sont l’œuvre de&#8239;:
+
+> [Jean-Pierre Bousquet](http://astrosurf.com/jpbousquet/) [Jean-François Colliac](http://jfcoliac.free.fr)

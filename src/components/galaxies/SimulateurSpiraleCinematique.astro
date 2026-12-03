@@ -1,0 +1,96 @@
+---
+/**
+ * Spirale cinématique : des orbites elliptiques emboîtées, de même excentricité, chacune tournée d’un petit angle par
+ * rapport à la précédente. Là où les orbites se resserrent, les étoiles s’accumulent : deux bras spiraux apparaissent,
+ * que les étoiles traversent sans en faire partie (onde de densité). Reprend l’animation de Jacques Gispert du site
+ * d’origine (Spirale.js) et l’applet Java « spirale » qui l’avait précédée.
+ */
+---
+<div class="sim spir" data-spir data-pagefind-ignore>
+  <canvas data-toile width="600" height="500" role="img" aria-label="Soixante-dix ellipses emboîtées ; quand on les fait tourner progressivement les unes par rapport aux autres, deux bras spiraux plus lumineux apparaissent là où elles se resserrent. Une étoile rouge parcourt son orbite et traverse les bras."></canvas>
+  <div class="controls">
+    <label>Décalage entre orbites voisines <input data-decalage type="range" min="0" max="4.6" step="0.05" value="0" /><output data-decalage-out></output></label>
+    <label>Excentricité <input data-exc type="range" min="0.4" max="0.8" step="0.01" value="0.6" /><output data-exc-out></output></label>
+    <label>Vitesse <input data-vitesse type="range" min="0" max="4" step="1" value="2" /><output data-vitesse-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-sens>Sens : traînante</button>
+      <button type="button" data-etoiles aria-pressed="false">Montrer toutes les étoiles</button>
+      <button type="button" data-preset="4">Bras bien formés</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-total>–</b><span>rotation de l’orbite centrale</span></div>
+    <div><b data-res-sens>–</b><span>structure</span></div>
+  </div>
+  <p class="legende">Les orbites sont des ellipses centrées, toutes de même excentricité. L’extérieure ne tourne pas ; chacune des suivantes est tournée du décalage choisi par rapport à sa voisine. Les étoiles sont des points sans masse : c’est une approche purement cinématique.</p>
+</div>
+
+<style is:global>
+  .spir canvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:6/5;margin:0 auto;border-radius:8px;background:#04060d}
+</style>
+
+<script>
+  import { animer, fmt } from '../../lib/animation';
+  import { toile, VITESSES } from '../../lib/toile';
+
+  const LX = 600, LY = 500, N = 70, A0 = 240, PAS = 3, IND = 20, PAR_ORBITE = 8;
+  const DEG = Math.PI / 180, DEUX_PI = 2 * Math.PI;
+
+  document.querySelectorAll<HTMLElement>('[data-spir]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const ctx = toile(q<HTMLCanvasElement>('[data-toile]'), LX, LY);
+    const inD = q<HTMLInputElement>('[data-decalage]'), inE = q<HTMLInputElement>('[data-exc]'), inV = q<HTMLInputElement>('[data-vitesse]');
+    const btnSens = q<HTMLButtonElement>('[data-sens]'), btnEt = q<HTMLButtonElement>('[data-etoiles]');
+    let t = 0, sens = 1, toutes = false;
+    const phases = Array.from({ length: N * PAR_ORBITE }, (_, k) => (k % PAR_ORBITE) / PAR_ORBITE * DEUX_PI + Math.random() * 0.6);
+
+    function position(i: number, u: number, a: number, b: number, phi: number) {
+      // mouvement sur l’ellipse centrée (paramètre u), puis rotation de l’orbite de l’angle phi
+      const x = a * Math.cos(u), y = b * Math.sin(u);
+      return [LX / 2 + x * Math.cos(phi) - y * Math.sin(phi), LY / 2 - (x * Math.sin(phi) + y * Math.cos(phi))];
+    }
+
+    function dessine() {
+      const d = +inD.value, e = +inE.value, fac = Math.sqrt(1 - e * e);
+      ctx.fillStyle = '#04060d'; ctx.fillRect(0, 0, LX, LY);
+      // tracé additif : là où les orbites se resserrent, leurs traits se cumulent et le disque paraît plus lumineux
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(200,210,235,.22)';
+      for (let i = 0; i < N; i++) {
+        const a = A0 - i * PAS, phi = i * d * DEG;
+        ctx.beginPath(); ctx.ellipse(LX / 2, LY / 2, a, a * fac, -phi, 0, DEUX_PI); ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      // les étoiles : toutes parcourent leur orbite au même rythme angulaire (paramètre u)
+      if (toutes) {
+        ctx.fillStyle = '#ffe27a';
+        for (let i = 0; i < N; i++) {
+          const a = A0 - i * PAS, phi = i * d * DEG;
+          for (let k = 0; k < PAR_ORBITE; k++) {
+            const [x, y] = position(i, phases[i * PAR_ORBITE + k] + sens * t, a, a * fac, phi);
+            ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+          }
+        }
+      }
+      // l’étoile témoin et son orbite
+      const a = A0 - IND * PAS, phi = IND * d * DEG;
+      ctx.strokeStyle = '#ff5a4f'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(LX / 2, LY / 2, a, a * fac, -phi, 0, DEUX_PI); ctx.stroke();
+      const [x, y] = position(IND, sens * t, a, a * fac, phi);
+      ctx.fillStyle = '#ff5a4f'; ctx.beginPath(); ctx.arc(x, y, 5, 0, DEUX_PI); ctx.fill();
+      q('[data-decalage-out]').textContent = `${fmt(d, 2)}°`;
+      q('[data-exc-out]').textContent = fmt(e, 2);
+      q('[data-vitesse-out]').textContent = `× ${String(VITESSES[+inV.value]).replace('.', ',')}`;
+      q('[data-res-total]').textContent = `${fmt((N - 1) * d, 0)}°`;
+      q('[data-res-sens]').textContent = d === 0 ? 'aucune (barre)' : sens > 0 ? 'traînante' : 'précédente';
+    }
+
+    animer(root, q('[data-lecture]'), (dt) => { t += dt * 0.6 * VITESSES[+inV.value]; dessine(); });
+    btnSens.addEventListener('click', () => { sens = -sens; btnSens.textContent = `Sens : ${sens > 0 ? 'traînante' : 'précédente'}`; dessine(); });
+    btnEt.addEventListener('click', () => { toutes = !toutes; btnEt.setAttribute('aria-pressed', String(toutes)); dessine(); });
+    q<HTMLButtonElement>('[data-preset]').addEventListener('click', () => { inD.value = '4'; inE.value = '0.6'; dessine(); });
+    for (const x of [inD, inE, inV]) x.addEventListener('input', dessine);
+    dessine();
+  });
+</script>

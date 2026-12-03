@@ -1,0 +1,84 @@
+---
+/**
+ * Distance d’un amas d’après son décalage spectral : loi de Hubble d = c z / H₀ (valable pour z < 0,1), et, pour
+ * comparaison, les distances du modèle cosmologique standard, qui s’en écartent quand z grandit.
+ * Remplace la calculette JavaScript du site d’origine.
+ */
+const exemples = [['0,002', 'NGC 7320'], ['0,024', 'Coma'], ['0,1', 'z = 0,1'], ['0,58', 'z = 0,58'], ['1', 'z = 1']] as const;
+---
+<div class="sim hubble" data-hubble data-pagefind-ignore>
+  <div class="controls">
+    <label>Distance d (Mpc) <input data-d type="text" inputmode="decimal" autocomplete="off" spellcheck="false" /></label>
+    <label>Décalage spectral z <input data-z type="text" inputmode="decimal" value="0,024" autocomplete="off" spellcheck="false" /></label>
+    <label>Constante de Hubble H₀ <input data-h0 type="range" min="50" max="100" step="1" value="70" /><output data-h0-out></output></label>
+    <div class="boutons">
+      {exemples.map(([z, n]) => <button type="button" data-ex={z}>{n}</button>)}
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-dal>–</b><span>loi de Hubble, en années-lumière</span></div>
+    <div><b data-res-v>–</b><span>vitesse c z</span></div>
+    <div><b data-res-dc>–</b><span>distance comobile (modèle standard)</span></div>
+    <div><b data-res-dl>–</b><span>distance de luminosité</span></div>
+    <div><b data-res-da>–</b><span>distance de diamètre angulaire</span></div>
+    <div><b data-res-t>–</b><span>la lumière est partie il y a</span></div>
+  </div>
+  <p class="legende" data-avert>Modèle standard : Univers plat, 30 % de matière et 70 % d’énergie noire, avec la valeur de H₀ choisie. Au-delà de z = 0,1, la loi de Hubble simple n’est plus valable.</p>
+</div>
+
+<style is:global>
+  .hubble input[type=text]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+  .hubble input[aria-invalid=true]{border-color:var(--halpha)}
+  .hubble .legende.alerte{color:var(--halpha)}
+</style>
+
+<script>
+  import { distanceHubble, decalageHubble, distancesCosmologiques, AL_PAR_MPC, C_KM_S } from '../../lib/galaxies';
+  import { lireNombre } from '../../lib/evolution';
+  import { fmt } from '../../lib/animation';
+
+  const virgule = (x: number, n: number) => String(+x.toPrecision(n)).replace('.', ',');
+  function annees(al: number) {
+    if (al >= 1e9) return `${fmt(al / 1e9, al < 1e10 ? 2 : 1)} milliards d’al`;
+    return `${fmt(al / 1e6, al < 1e7 ? 1 : 0)} millions d’al`;
+  }
+  const mpc = (d: number) => `${fmt(d, d < 100 ? 1 : 0)} Mpc`;
+
+  document.querySelectorAll<HTMLElement>('[data-hubble]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inD = q<HTMLInputElement>('[data-d]'), inZ = q<HTMLInputElement>('[data-z]'), inH = q<HTMLInputElement>('[data-h0]');
+    let source: 'd' | 'z' = 'z';
+
+    function calcule() {
+      const H0 = +inH.value;
+      q('[data-h0-out]').textContent = `${H0} km/s/Mpc`;
+      let z = NaN;
+      if (source === 'z') {
+        z = lireNombre(inZ.value);
+        if (z >= 0) inD.value = virgule(distanceHubble(z, H0), 4);
+      } else {
+        const d = lireNombre(inD.value);
+        if (d >= 0) { z = decalageHubble(d, H0); inZ.value = virgule(z, 3); }
+      }
+      const ok = z >= 0 && z <= 20;
+      inZ.setAttribute('aria-invalid', String(!ok && source === 'z'));
+      inD.setAttribute('aria-invalid', String(!ok && source === 'd'));
+      const champs = ['dal', 'v', 'dc', 'dl', 'da', 't'];
+      if (!ok) { for (const c of champs) q(`[data-res-${c}]`).textContent = '–'; return; }
+      const cosmo = distancesCosmologiques(z, H0);
+      q('[data-res-dal]').textContent = annees(distanceHubble(z, H0) * AL_PAR_MPC);
+      const v = C_KM_S * z;
+      q('[data-res-v]').textContent = v > C_KM_S ? `${fmt(v, 0)} km/s (> c !)` : `${fmt(v, 0)} km/s`;
+      q('[data-res-dc]').textContent = mpc(cosmo.comobile);
+      q('[data-res-dl]').textContent = mpc(cosmo.luminosite);
+      q('[data-res-da]').textContent = mpc(cosmo.angulaire);
+      q('[data-res-t]').textContent = cosmo.retour < 1 ? `${fmt(cosmo.retour * 1000, 0)} millions d’années` : `${fmt(cosmo.retour, 2)} milliards d’années`;
+      q('[data-avert]').classList.toggle('alerte', z > 0.1);
+    }
+    inZ.addEventListener('input', () => { source = 'z'; calcule(); });
+    inD.addEventListener('input', () => { source = 'd'; calcule(); });
+    inH.addEventListener('input', calcule);
+    root.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => { inZ.value = b.dataset.ex!; source = 'z'; calcule(); }));
+    calcule();
+  });
+</script>

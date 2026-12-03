@@ -1,0 +1,152 @@
+---
+/**
+ * Taille d’un quasar : un éclair émis au même instant par toute la face visible du quasar ne nous parvient pas d’un
+ * coup. La lumière du centre, plus proche, arrive la première, celle des bords R / c plus tard. La durée de la
+ * variation observée donne donc une limite au rayon : R = c τ. Remplace l’applet Java « Quasar » du site d’origine.
+ */
+const QX = 520, QY = 140, R = 80, ECRAN = 300, IX = 110, IR = 56;
+const demi = Array.from({ length: 41 }, (_, k) => { const y = -R + (2 * R * k) / 40; return `${k ? 'L' : 'M'}${(QX - Math.sqrt(R * R - y * y)).toFixed(1)} ${(QY + y).toFixed(1)}`; }).join('');
+---
+<div class="sim quasar" data-quasar data-pagefind-ignore>
+  <svg viewBox="0 0 640 350" role="img" aria-label="À droite le quasar ; au milieu un écran vu de profil ; à gauche l’image du quasar sur l’écran. Après l’éclair, la lumière jaune atteint d’abord le centre de l’image puis s’étend vers les bords. En bas, la courbe de lumière reçue.">
+    <defs>
+      <clipPath id="qs-clip"><rect x={ECRAN} y="0" width={640 - ECRAN} height="240" /></clipPath>
+      <clipPath id="qs-image"><circle cx={IX} cy={QY} r={IR} /></clipPath>
+    </defs>
+    <text x={IX} y="26" text-anchor="middle" class="etiq">image sur l’écran</text>
+    <text x={ECRAN} y="26" text-anchor="middle" class="etiq">écran (profil)</text>
+    <text x={QX} y="26" text-anchor="middle" class="etiq">quasar</text>
+    <circle cx={IX} cy={QY} r={IR} class="rouge" />
+    <g clip-path="url(#qs-image)"><path data-anneau class="jaune" fill-rule="evenodd" /></g>
+    <circle cx={IX} cy={QY} r={IR} class="bord" />
+    <line x1={ECRAN} x2={ECRAN} y1={QY - R - 20} y2={QY + R + 20} class="ecran" />
+    <g data-impacts></g>
+    <circle cx={QX} cy={QY} r={R} class="rouge" data-quasar-disque />
+    <path d={demi} class="face" />
+    <g clip-path="url(#qs-clip)"><path data-front d={demi} class="front" visibility="hidden" /></g>
+    <line x1={QX - R} x2={QX} y1={QY + R + 18} y2={QY + R + 18} class="cote" />
+    <text x={QX - R / 2} y={QY + R + 34} text-anchor="middle" class="etiq doux" data-r-etiq>R</text>
+    <text x="230" y={QY + 4} text-anchor="middle" class="etiq doux">← vers la Terre</text>
+    <!-- courbe de lumière -->
+    <line x1="40" x2="600" y1="330" y2="330" class="axe" />
+    <line x1="40" x2="40" y1="262" y2="330" class="axe" />
+    <text x="46" y="258" class="etiq doux">éclat reçu</text>
+    <text x="600" y="346" text-anchor="end" class="etiq doux">temps</text>
+    <path data-courbe class="courbe" />
+    <g data-tau visibility="hidden">
+      <line data-tau-trait y1="300" y2="300" class="tau" />
+      <text data-tau-texte y="294" text-anchor="middle" class="etiq">τ = R / c</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <label>Rayon du quasar <input data-rayon type="range" min="-0.9" max="2" step="0.01" value="1.48" /><output data-rayon-out></output></label>
+    <div class="boutons">
+      <button type="button" data-eclair>⚡ Éclair</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-tau>–</b><span>durée de la variation</span></div>
+    <div><b data-res-km>–</b><span>rayon : vitesse de la lumière × durée</span></div>
+    <div><b data-res-ua>–</b><span>en unités astronomiques</span></div>
+  </div>
+  <p class="legende">Le curseur règle le rayon (échelle logarithmique, de 3 heures-lumière à 100 jours-lumière) ; le dessin garde la même taille. Pour comparaison, Neptune tourne à 30 UA du Soleil, soit 4 heures-lumière.</p>
+</div>
+
+<style is:global>
+  .quasar .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .quasar .etiq.doux{fill:var(--doux)}
+  .quasar .rouge{fill:#c8322b}
+  .quasar .jaune{fill:#ffd84a}
+  .quasar .bord{fill:none;stroke:var(--trait)}
+  .quasar .ecran{stroke:var(--texte);stroke-width:3}
+  .quasar .impact{fill:#ffd84a}
+  .quasar .face{fill:none;stroke:#ff8a5c;stroke-width:2;stroke-dasharray:4 3}
+  .quasar .front{fill:none;stroke:#ffd84a;stroke-width:5;stroke-linecap:round}
+  .quasar .cote{stroke:var(--doux)}
+  .quasar .axe{stroke:var(--doux)}
+  .quasar .courbe{fill:none;stroke:var(--sodium);stroke-width:2.2}
+  .quasar .tau{stroke:var(--oiii);stroke-width:1.5}
+</style>
+
+<script>
+  import { fmt } from '../../lib/animation';
+  import { scientifique } from '../../lib/evolution';
+
+  const QX = 520, QY = 140, R = 80, ECRAN = 300, IX = 110, IR = 56;
+  const V = 70;                   // vitesse de la lumière sur le dessin, px/s
+  const DUREE_ECLAIR = 0.25;       // s
+  const T0 = (QX - R - ECRAN) / V; // arrivée de la lumière du centre
+  const TAU = R / V;               // étalement des arrivées
+  const TX = (t: number) => 40 + (t / (T0 + TAU + 1.2)) * 560; // axe du temps de la courbe
+  const KM_JL = 299_792.458 * 86_400, UA = 149_597_870.7;
+
+  document.querySelectorAll<HTMLElement>('[data-quasar]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const front = q<SVGPathElement>('[data-front]'), anneau = q<SVGPathElement>('[data-anneau]'), courbe = q<SVGPathElement>('[data-courbe]');
+    const impacts = q<SVGGElement>('[data-impacts]'), inR = q<HTMLInputElement>('[data-rayon]');
+    let debut = 0, enCours = false;
+
+    // demi-rayon |y| de la zone atteinte au temps t (lumière émise au temps 0, front avancé de V t)
+    const atteint = (t: number) => { const p = V * t - (QX - R - ECRAN); return p <= 0 ? 0 : p >= R ? R : Math.sqrt(R * R - (R - p) ** 2); };
+    // fraction de la face visible dont l’éclair arrive entre t − δ et t : surface d’une zone de sphère proportionnelle à sa profondeur
+    const eclat = (t: number) => { const prof = (x: number) => Math.min(R, Math.max(0, V * x - (QX - R - ECRAN))); return (prof(t) - prof(t - DUREE_ECLAIR)) / (V * DUREE_ECLAIR); };
+
+    function cercle(r: number) { return r <= 0 ? '' : `M${IX - r} ${QY}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; }
+
+    function etape(t: number) {
+      // front d’onde : la demi-sphère éclairée, décalée vers la Terre
+      front.setAttribute('transform', `translate(${-V * t} 0)`);
+      front.setAttribute('visibility', t <= T0 + TAU + DUREE_ECLAIR ? 'visible' : 'hidden');
+      // image : anneau jaune entre les zones atteintes à t − δ et à t
+      const r1 = (atteint(t) / R) * IR, r0 = (atteint(t - DUREE_ECLAIR) / R) * IR;
+      anneau.setAttribute('d', cercle(r1) + cercle(r0));
+      impacts.replaceChildren();
+      if (r1 > 0 && r1 > r0) {
+        const ns = 'http://www.w3.org/2000/svg';
+        for (const sgn of [-1, 1]) {
+          const e = document.createElementNS(ns, 'rect');
+          const y0 = (r0 / IR) * R, y1 = (r1 / IR) * R;
+          e.setAttribute('x', String(ECRAN - 4)); e.setAttribute('width', '8');
+          e.setAttribute('y', String(sgn > 0 ? QY + y0 : QY - y1)); e.setAttribute('height', String(Math.max(1, y1 - y0)));
+          e.setAttribute('class', 'impact'); impacts.append(e);
+        }
+      }
+      // courbe de lumière : éclat de base (rouge) + éclair
+      let d = '';
+      for (let s = 0; s <= t; s += 0.02) d += `${d ? 'L' : 'M'}${TX(s).toFixed(1)} ${(318 - 40 * eclat(s)).toFixed(1)}`;
+      courbe.setAttribute('d', d);
+      const fini = t > T0 + TAU + DUREE_ECLAIR;
+      q('[data-tau]').setAttribute('visibility', fini ? 'visible' : 'hidden');
+      return !fini || t < T0 + TAU + 1.2;
+    }
+
+    function boucle(ms: number) {
+      if (!debut) debut = ms;
+      const t = (ms - debut) / 1000;
+      if (etape(t)) requestAnimationFrame(boucle); else enCours = false;
+    }
+
+    q('[data-eclair]').addEventListener('click', () => {
+      if (enCours) return;
+      enCours = true; debut = 0; requestAnimationFrame(boucle);
+    });
+
+    // position de la flèche τ sur la courbe
+    const tau = q('[data-tau-trait]'), tauT = q('[data-tau-texte]');
+    tau.setAttribute('x1', TX(T0).toFixed(1)); tau.setAttribute('x2', TX(T0 + TAU + DUREE_ECLAIR).toFixed(1));
+    tauT.setAttribute('x', TX(T0 + TAU / 2).toFixed(1));
+
+    function valeurs() {
+      const jours = 10 ** +inR.value;  // de 3 heures-lumière (10^−0,9 jour) à 100 jours-lumière
+      const km = jours * KM_JL;
+      q('[data-rayon-out]').textContent = jours < 1 ? `${fmt(jours * 24, 1)} heures-lumière` : `${fmt(jours, jours < 10 ? 1 : 0)} jours-lumière`;
+      q('[data-res-tau]').textContent = jours < 1 ? `${fmt(jours * 24, 1)} heures` : `${fmt(jours, jours < 10 ? 1 : 0)} jours`;
+      const s = scientifique(km);
+      q('[data-res-km]').innerHTML = `${s.mantisse} × 10<sup>${s.exposant}</sup> km`;
+      q('[data-res-ua]').textContent = `${fmt(km / UA, km / UA < 100 ? 1 : 0)} UA`;
+    }
+    inR.addEventListener('input', valeurs);
+    valeurs();
+    etape(0);
+  });
+</script>

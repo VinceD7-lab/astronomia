@@ -70,6 +70,16 @@ export const locales: Record<string, string> = {
   '4eme_partie/trouNoir.php': '/partie-4/trous-noirs/',
   '4eme_partie/sursautsGamma.php': '/partie-4/sursauts-gamma/',
   '4eme_partie/nainesBlanches_java/masseRayon.html': '/partie-4/naines-blanches/#Chandra',
+  '5eme_partie/intro5.php': '/partie-5/introduction/',
+  '5eme_partie/milieuInter.php': '/partie-5/milieu-interstellaire/',
+  '5eme_partie/hNeutre.php': '/partie-5/raie-21-cm/',
+  '5eme_partie/voieLactee.php': '/partie-5/voie-lactee/',
+  '5eme_partie/rayonsCosmiques.php': '/partie-5/rayons-cosmiques/',
+  '5eme_partie/galaxies.php': '/partie-5/galaxies/',
+  '5eme_partie/amasGalaxies.php': '/partie-5/amas-galaxies/',
+  '5eme_partie/galaxiesActives.php': '/partie-5/galaxies-actives/',
+  '5eme_partie/evolGalaxies.php': '/partie-5/evolution-galaxies/',
+  '5eme_partie/galaxiesActives_java/quasar.html': '/partie-5/galaxies-actives/#tailleQuasar',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */

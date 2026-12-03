@@ -1,0 +1,101 @@
+---
+/**
+ * Galaxie à coquilles : les étoiles d’une petite galaxie absorbée par une elliptique oscillent sur des orbites très
+ * allongées, presque rectilignes. Elles passent vite près du centre et s’attardent à leur point le plus éloigné :
+ * elles s’y accumulent et dessinent une coquille au bord externe net, au bord interne flou. Reprend l’animation de
+ * Jacques Gispert du site d’origine (Coq.js) ; le profil de densité, en bas, est un ajout.
+ */
+---
+<div class="sim coq" data-coq data-pagefind-ignore>
+  <canvas data-toile width="700" height="440" role="img" aria-label="Une galaxie elliptique rouge à droite ; des étoiles jaunes font des allers et retours vers la gauche et s’accumulent à leur point le plus éloigné, formant une coquille au bord net. En bas, le nombre d’étoiles selon la distance."></canvas>
+  <div class="controls">
+    <label>Vitesse <input data-vitesse type="range" min="0" max="4" step="1" value="2" /><output data-vitesse-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-creer>Créer</button>
+      <button type="button" data-profil aria-pressed="true">Profil de densité</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="off">
+    <div><b data-res-gal>–</b><span>étoiles de l’elliptique</span></div>
+    <div><b data-res-coq>–</b><span>étoiles de la coquille</span></div>
+  </div>
+  <p class="legende">Toutes les étoiles de la coquille ont à peu près la même énergie : leurs orbites, fortement elliptiques (excentricité 0,8), ont presque la même orientation. Le profil de densité montre l’accumulation à l’apoastre, à gauche.</p>
+</div>
+
+<style is:global>
+  .coq canvas{display:block;width:100%;max-width:700px;height:auto;aspect-ratio:70/44;margin:0 auto;border-radius:8px;background:#04060d}
+</style>
+
+<script>
+  import { animer } from '../../lib/animation';
+  import { toile, VITESSES } from '../../lib/toile';
+
+  const LX = 700, LY = 440, YC = 190, XC = 510; // centre de l’elliptique
+  const A = 250, E = 0.8, T = 1000, NB_COQ = 500; // orbites de la coquille : demi-grand axe (px), excentricité, période (trames)
+  const HAUT_PROFIL = 70, Y_PROFIL = LY - 12, CASES = 70;
+  const DEUX_PI = 2 * Math.PI;
+
+  /** Anomalie excentrique (équation de Kepler, méthode de Newton). */
+  function kepler(M: number) {
+    let u = M;
+    for (let k = 0; k < 8; k++) u -= (u - E * Math.sin(u) - M) / (1 - E * Math.cos(u));
+    return u;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-coq]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const ctx = toile(q<HTMLCanvasElement>('[data-toile]'), LX, LY);
+    const inV = q<HTMLInputElement>('[data-vitesse]'), btnProfil = q<HTMLButtonElement>('[data-profil]');
+    let trame = 0, profil = true;
+    let galaxie: [number, number][] = [], coquille: { phase: number; p: number; k: number }[] = [];
+
+    function creer() {
+      const n = Math.round(300 + 50 * Math.random());
+      galaxie = [];
+      while (galaxie.length < n) {
+        const x = 2 * Math.random() - 1, y = 2 * Math.random() - 1;
+        if (x * x + y * y <= 1) galaxie.push([XC + 100 * x, YC + 60 * y]);
+      }
+      // chaque étoile de la coquille : instant de passage aléatoire, orientation à ± 6° de l’axe
+      coquille = Array.from({ length: NB_COQ }, () => { const ang = 0.1 * (1 - 2 * Math.random()); return { phase: T * Math.random(), p: Math.cos(ang), k: Math.tan(ang) }; });
+      trame = 0;
+      q('[data-res-gal]').textContent = String(n);
+      q('[data-res-coq]').textContent = String(NB_COQ);
+      dessine();
+    }
+
+    function dessine() {
+      ctx.fillStyle = '#04060d'; ctx.fillRect(0, 0, LX, LY);
+      ctx.fillStyle = '#d9473a';
+      for (const [x, y] of galaxie) ctx.fillRect(x - 1, y - 1, 2, 2);
+      const cases = new Array(CASES).fill(0), xmin = XC - A * (1 + E) - 10, xmax = XC + A * (1 - E) + 10;
+      ctx.fillStyle = '#ffe27a';
+      for (const s of coquille) {
+        const u = kepler((DEUX_PI * (trame + s.phase)) / T);
+        const x = A * (Math.cos(u) - E); // abscisse par rapport au foyer (centre de l’elliptique) : +50 au périastre, −450 à l’apoastre
+        const px = XC + s.p * x, py = YC + s.k * x;
+        ctx.fillRect(px - 1, py - 1, 2, 2);
+        const c = Math.floor(((px - xmin) / (xmax - xmin)) * CASES);
+        if (c >= 0 && c < CASES) cases[c]++;
+      }
+      if (profil) {
+        const max = Math.max(...cases, 1), w = (xmax - xmin) / CASES;
+        ctx.strokeStyle = 'rgba(220,226,240,.35)'; ctx.beginPath(); ctx.moveTo(xmin, Y_PROFIL + 0.5); ctx.lineTo(xmax, Y_PROFIL + 0.5); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,226,122,.75)';
+        cases.forEach((n, i) => { const h = (n / max) * HAUT_PROFIL; ctx.fillRect(xmin + i * w, Y_PROFIL - h, w - 1, h); });
+        ctx.fillStyle = 'rgba(220,226,240,.8)'; ctx.font = '12px ui-monospace, monospace';
+        ctx.textAlign = 'end'; ctx.fillText('nombre d’étoiles selon la distance', xmax, Y_PROFIL - HAUT_PROFIL - 6);
+        ctx.textAlign = 'center'; ctx.fillText('apoastre', XC - A * (1 + E), Y_PROFIL - HAUT_PROFIL - 6); ctx.textAlign = 'start';
+      }
+      q('[data-vitesse-out]').textContent = `× ${String(VITESSES[+inV.value]).replace('.', ',')}`;
+    }
+
+    let reste = 0;
+    animer(root, q('[data-lecture]'), (dt) => { reste += dt * 40 * VITESSES[+inV.value]; trame += Math.floor(reste); reste %= 1; dessine(); });
+    q('[data-creer]').addEventListener('click', creer);
+    btnProfil.addEventListener('click', () => { profil = !profil; btnProfil.setAttribute('aria-pressed', String(profil)); dessine(); });
+    inV.addEventListener('input', dessine);
+    creer();
+  });
+</script>

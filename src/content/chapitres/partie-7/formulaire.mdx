@@ -1,0 +1,48 @@
+---
+title: Formulaire
+partie: 7
+chemin: 7eme_partie/formulaire.php
+maj: "18/08/2017"
+resume: "Les principales formules utilisées dans le cours : gravitation, orbites, rayonnement, magnitudes, étoiles et décalage spectral."
+---
+
+La seconde colonne décrit la signification des variables utilisées dans la formule de la troisième colonne. Si rien n’est indiqué, la signification des variables doit être recherchée au-dessus (décrite dans une formule précédente). Si une variable change de signification, la nouvelle est donnée.
+
+<div class="tableau">
+<table>
+<thead>
+<tr><th>description</th><th>validité</th><th>paramètres</th><th>formule</th></tr>
+</thead>
+<tbody>
+<tr><td>Force gravitationnelle</td><td></td><td>f&#8239;: force exercée&#8239;; G&#8239;: constante de la gravitation&#8239;;<br />M et m&#8239;: masses des deux corps&#8239;; r&#8239;: distance entre les deux corps</td><td>$f = -\dfrac{G M m}{r^2}$</td></tr>
+<tr><td>Excentricité d’une ellipse en fonction des deux demi-axes</td><td></td><td>a&#8239;: demi grand axe&#8239;; b&#8239;: demi petit axe&#8239;; e&#8239;: excentricité</td><td>$e^2 = \dfrac{a^2 - b^2}{a^2}$</td></tr>
+<tr><td></td><td></td><td>c&#8239;: demi distance focale</td><td>$e = c / a$</td></tr>
+<tr><td></td><td></td><td></td><td>$a^2 = b^2 + c^2$</td></tr>
+<tr><td>Distance périhélique (distance de la planète au Soleil au périhélie)</td><td></td><td></td><td>$a\,(1 - e)$</td></tr>
+<tr><td>Distance aphélique (distance de la planète au Soleil à l’aphélie)</td><td></td><td></td><td>$a\,(1 + e)$</td></tr>
+<tr><td>Vitesse d’une planète sur son orbite</td><td></td><td>v&#8239;: vitesse&#8239;; r&#8239;: rayon-vecteur&#8239;; M&#8239;: masse du Soleil&#8239;;<br />m&#8239;: masse de la planète</td><td>$v^2 = G\,(M + m)\left(\dfrac{2}{r} - \dfrac{1}{a}\right)$</td></tr>
+<tr><td>Vitesse au périhélie</td><td></td><td></td><td>$v^2 = \dfrac{G\,(M + m)}{a} \times \dfrac{1 + e}{1 - e}$</td></tr>
+<tr><td>Vitesse à l’aphélie</td><td></td><td></td><td>$v^2 = \dfrac{G\,(M + m)}{a} \times \dfrac{1 - e}{1 + e}$</td></tr>
+<tr><td>Position de la planète sur son orbite</td><td></td><td>u&#8239;: anomalie excentrique&#8239;; n&#8239;: moyen mouvement&#8239;; t&#8239;: temps</td><td>$u - e \sin u = n\,t$</td></tr>
+<tr><td><em>idem</em></td><td></td><td>v&#8239;: anomalie vraie</td><td>$\tan\dfrac{u}{2} = \sqrt{\dfrac{1 - e}{1 + e}}\,\tan\dfrac{v}{2}$</td></tr>
+<tr><td>Energie reçue du Soleil / celle reçue sur Terre</td><td></td><td>E<sub>p</sub>&#8239;: énergie reçue par la planète&#8239;; E<sub>T</sub>&#8239;: énergie reçue par la Terre <br />d<sub>T</sub>&#8239;: distance Terre-Soleil&#8239;; d<sub>p</sub>&#8239;: distance Planète-Soleil</td><td>$E_p = E_T \left(\dfrac{d_T}{d_p}\right)^2$</td></tr>
+<tr><td>Loi de Stefan-Boltzmann</td><td></td><td></td><td>$W = \sigma\,T^4$</td></tr>
+<tr><td>loi de Pogson</td><td></td><td>relation entre la magnitude absolue et la luminosité d’une étoile</td><td>$M = -2{,}5 \log L + \text{cste}$</td></tr>
+<tr><td></td><td></td><td>relation de définition de la magnitude absolue</td><td>$m - M = 5 \log d - 5$</td></tr>
+<tr><td>valeur de l’année-lumière</td><td></td><td></td><td>$1\ \text{AL} \approx 9{,}46 \times 10^{12}\ \text{km} \approx 10^{13}\ \text{km}$</td></tr>
+<tr><td>intervalle de masse des étoiles</td><td></td><td></td><td>$0{,}08\ M_\odot < M_* < 120\ M_\odot$</td></tr>
+<tr><td>intervalle de masse des naines brunes</td><td></td><td></td><td>$0{,}01\ M_\odot < M_* < 0{,}08\ M_\odot$</td></tr>
+<tr><td>intervalle de masse des planètes</td><td></td><td></td><td>$M_* < 0{,}01\ M_\odot$</td></tr>
+<tr><td>intervalle de luminosité des étoiles</td><td></td><td></td><td>$0{,}005\ L_\odot < L_* < 900\,000\ L_\odot$</td></tr>
+<tr><td>intervalle de rayon des étoiles</td><td></td><td></td><td>$0{,}02\ R_\odot < R_* < 1\,100\ R_\odot$</td></tr>
+<tr><td>intervalle de température effective des étoiles</td><td></td><td></td><td>$2\,000\ \text{K} < T_\text{eff} < 150\,000\ \text{K}$</td></tr>
+<tr><td>température effective d’une étoile</td><td></td><td></td><td>$T_\text{eff} = \left(\dfrac{L}{4 \pi \sigma R^2}\right)^{1/4}$</td></tr>
+<tr><td>3<sup>me</sup> loi de Kepler</td><td></td><td>M et m&#8239;: masses de l’étoile et de la planète</td><td>$\dfrac{a^3}{T^2} = \dfrac{G\,(M + m)}{4 \pi^2}$</td></tr>
+<tr><td>Opacité d’un gaz</td><td></td><td>ρ&#8239;: masse volumique du gaz&#8239;; T&#8239;: température du gaz.</td><td>$\kappa = \kappa_0\,\dfrac{\rho}{T^{3,5}}$</td></tr>
+<tr><td>Loi de Wien</td><td></td><td>T&#8239;: température en kelvins&#8239;; λ<sub>m</sub>&#8239;: longueur d’onde du maximum en micromètres.</td><td>$\lambda_m = \dfrac{2\,898\ \mu\text{m·K}}{T}$</td></tr>
+<tr><td>conversion énergie-température</td><td></td><td></td><td>$1\ \text{eV} \leftrightarrow 11\,600\ \text{K}$</td></tr>
+<tr><td>Décalage spectral pour un objet proche</td><td></td><td>λ est la longueur d’onde&#8239;; v la vitesse&#8239;; c la célérité de la lumière.</td><td>$z = \dfrac{\Delta\lambda}{\lambda} = \dfrac{v}{c}$</td></tr>
+<tr><td>Température du fond de rayonnement cosmique depuis le Big Bang</td><td></td><td>T<sub>0</sub> est la température actuelle, 2,7 K&#8239;; T est la température au temps correspondant à z.</td><td>$T = T_0\,(1 + z)$</td></tr>
+</tbody>
+</table>
+</div>

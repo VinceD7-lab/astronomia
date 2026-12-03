@@ -86,6 +86,16 @@ export const locales: Record<string, string> = {
   '6eme_partie/RelativiteGenerale.php': '/partie-6/relativite-generale/',
   '6eme_partie/cosmologie.php': '/partie-6/cosmologie/',
   '6eme_partie/physiqueParticules_java/heisenberg.html': '/partie-6/physique-particules/#animHeisenberg',
+  '7eme_partie/exercices.php': '/partie-7/exercices/',
+  '7eme_partie/observation.php': '/partie-7/observation/',
+  '7eme_partie/FemmesAstronomes.php': '/partie-7/femmes-astronomes/',
+  '7eme_partie/infox.php': '/partie-7/fausses-informations/',
+  '7eme_partie/lexique.php': '/partie-7/lexique/',
+  '7eme_partie/exoplanetes.php': '/partie-7/exoplanetes/',
+  '7eme_partie/fiches.php': '/partie-7/fiches/',
+  '7eme_partie/formulaire.php': '/partie-7/formulaire/',
+  '7eme_partie/maths.php': '/partie-7/maths/',
+  '1ere_partie/sphereArmillaire/plansSphere.php': '/partie-7/plans-sphere-armillaire/',
 };
 
 /** Adresse d’une page du cours : la nouvelle page si elle existe, sinon la page d’origine. */

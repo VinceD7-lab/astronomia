@@ -1,0 +1,98 @@
+---
+/**
+ * Lexique : les 1 641 définitions de src/data/lexique.json, regroupées par lettre, avec un champ de recherche
+ * qui filtre les entrées (sans tenir compte des accents ni de la casse). Les liens vers le cours passent par
+ * lien() : ils mènent aux pages migrées quand elles existent, sinon au site d’origine.
+ */
+import donnees from '../../data/lexique.json';
+import { lien } from '../../data/cours';
+
+interface Entree { l: string; t: string; id: string; lien: string | null; d: string }
+const entrees = donnees as Entree[];
+const lettres = [...new Set(entrees.map((e) => e.l))];
+const definition = (d: string) => d.replace(/href="@@([^"]*)"/g, (_, c: string) => {
+  const cible = c.startsWith('http') ? { href: c, local: false } : lien(c);
+  return `href="${cible.href}"`;
+});
+---
+<div class="lexique" data-lexique>
+  <div class="sim lx-outils" data-pagefind-ignore>
+    <div class="controls">
+      <label><span>Rechercher un terme ou un mot dans les définitions</span>
+        <input type="search" data-recherche placeholder="par exemple : Jupiter, naine, raie…" autocomplete="off" spellcheck="false" />
+      </label>
+      <label class="lx-option"><span><input type="checkbox" data-termes-seuls /> dans les termes seulement</span></label>
+    </div>
+    <p class="lx-compte" aria-live="polite" data-compte>{entrees.length} termes</p>
+    <nav class="lx-lettres" aria-label="Lettres">
+      {lettres.map((l) => <a href={`#lettre-${l}`} data-lettre={l}>{l}</a>)}
+    </nav>
+  </div>
+  {lettres.map((l) => (
+    <section class="lx-section" data-section={l}>
+      <h2 id={`lettre-${l}`}>{l}</h2>
+      <dl>
+        {entrees.filter((e) => e.l === l).map((e) => (
+          <div class="lx-e" id={e.id}>
+            <dt>{e.lien ? <a href={lien(e.lien).href}>{e.t}</a> : e.t}</dt>
+            <dd set:html={definition(e.d)} />
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+  <p class="lx-aucun" data-aucun hidden>Aucun terme ne correspond à cette recherche.</p>
+</div>
+
+<style is:global>
+  .lexique .lx-outils{position:sticky;top:0;z-index:2;contain-intrinsic-size:auto 160px}
+  .lexique .lx-outils input[type=search]{font-family:var(--lecture);font-size:1rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.45rem .6rem;width:100%}
+  .lexique .lx-option span{display:flex;align-items:center;gap:.4rem}
+  .lexique .lx-compte{font-family:var(--mono);font-size:.8rem;color:var(--sodium);margin:.6rem 0 .2rem}
+  .lexique .lx-lettres{display:flex;flex-wrap:wrap;gap:.15rem .55rem;font-family:var(--mono);font-size:.9rem}
+  .lexique .lx-lettres a[aria-disabled=true]{opacity:.3;pointer-events:none}
+  .lexique dl{margin:0}
+  .lexique .lx-e{padding:.55rem 0;border-top:1px solid var(--trait);scroll-margin-top:11rem}
+  .lexique .lx-e:target{background:color-mix(in srgb,var(--oiii) 12%,transparent)}
+  .lexique dt{font-family:var(--titre);font-weight:600}
+  .lexique dd{margin:.2rem 0 0 0}
+  .lexique dd ul{margin:.2rem 0}
+  .lexique .lx-section h2{scroll-margin-top:11rem}
+</style>
+
+<script>
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('[data-lexique]').forEach((root) => {
+    const champ = root.querySelector<HTMLInputElement>('[data-recherche]')!;
+    const termesSeuls = root.querySelector<HTMLInputElement>('[data-termes-seuls]')!;
+    const compte = root.querySelector<HTMLElement>('[data-compte]')!;
+    const aucun = root.querySelector<HTMLElement>('[data-aucun]')!;
+    const entrees = [...root.querySelectorAll<HTMLElement>('.lx-e')].map((e) => ({
+      e, terme: norm(e.querySelector('dt')!.textContent ?? ''), tout: norm(e.textContent ?? ''),
+    }));
+    const sections = [...root.querySelectorAll<HTMLElement>('[data-section]')];
+    const total = entrees.length;
+    function filtre() {
+      const q = norm(champ.value.trim());
+      let n = 0;
+      for (const x of entrees) {
+        const ok = !q || (termesSeuls.checked ? x.terme : x.tout).includes(q);
+        x.e.hidden = !ok; if (ok) n++;
+      }
+      for (const s of sections) {
+        const vide = !s.querySelector('.lx-e:not([hidden])');
+        s.hidden = vide;
+        root.querySelector(`[data-lettre="${s.dataset.section}"]`)?.setAttribute('aria-disabled', String(vide));
+      }
+      compte.textContent = q ? `${n} terme${n > 1 ? 's' : ''} sur ${total}` : `${total} termes`;
+      aucun.hidden = n > 0;
+    }
+    champ.addEventListener('input', filtre);
+    termesSeuls.addEventListener('change', filtre);
+    // un lien vers une entrée masquée par le filtre : on efface la recherche
+    root.addEventListener('click', (ev) => {
+      const a = (ev.target as Element).closest('a[href^="#"]');
+      if (a && champ.value) { const cible = document.getElementById(a.getAttribute('href')!.slice(1)); if (cible?.closest('[hidden]')) { champ.value = ''; filtre(); } }
+    });
+  });
+</script>

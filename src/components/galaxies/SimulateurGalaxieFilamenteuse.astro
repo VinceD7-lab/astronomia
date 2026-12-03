@@ -1,0 +1,123 @@
+---
+/**
+ * Galaxie filamenteuse : des amas d’étoiles naissent ensemble dans un disque en rotation différentielle ; les étoiles
+ * proches du centre tournent plus vite, chaque amas s’étire en arc de spirale. Les étoiles jeunes (jaunes) vieillissent
+ * et deviennent rouges. Reprend l’animation de Jacques Gispert du site d’origine (GFil.js).
+ */
+---
+<div class="sim gfil" data-gfil data-pagefind-ignore>
+  <canvas data-toile width="540" height="540" role="img" aria-label="Un disque de vieilles étoiles rouges, parsemé d’amas d’étoiles jeunes jaunes ; en tournant, chaque amas s’étire en un arc de spirale."></canvas>
+  <div class="controls">
+    <label>Vitesse <input data-vitesse type="range" min="0" max="4" step="1" value="2" /><output data-vitesse-out></output></label>
+    <div class="boutons">
+      <button type="button" data-lecture aria-pressed="false">▶ Lecture</button>
+      <button type="button" data-creer>Créer (40 amas)</button>
+      <button type="button" data-unique>Unique (1 amas)</button>
+      <button type="button" data-forcer aria-pressed="false">Renouveler les amas</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="off">
+    <div><b data-age>–</b><span>âge des amas</span></div>
+    <div><b data-jeunes>–</b><span>étoiles jeunes (jaunes)</span></div>
+    <div><b data-tour>–</b><span>tours à la périphérie</span></div>
+  </div>
+  <p class="legende">Les 500 étoiles rouges du fond sont de vieilles étoiles, réparties sans structure. Avec « Renouveler les amas », de nouveaux amas naissent régulièrement à la place des plus vieux, comme tant qu’il reste du gaz dans la galaxie.</p>
+</div>
+
+<style is:global>
+  .gfil canvas{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1;margin:0 auto;border-radius:8px;background:#04060d}
+</style>
+
+<script>
+  import { animer, fmt } from '../../lib/animation';
+  import { toile, VITESSES } from '../../lib/toile';
+
+  const L = 540, R_GALAX = 220, NB_FOND = 500, MA_PAR_TRAME = 0.153, TRAMES_PAR_S = 100;
+  const DEUX_PI = 2 * Math.PI;
+  // vitesse angulaire (radians par trame) : rotation solide au centre, képlérienne ensuite (comme l’original)
+  const omega = (r: number) => (r < 30 ? 0.00123 * r + 0.001 : DEUX_PI / Math.sqrt(r * r * r));
+
+  interface Etoile { r: number; phase: number; w: number; duree: number; nais: number }
+
+  document.querySelectorAll<HTMLElement>('[data-gfil]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const ctx = toile(q<HTMLCanvasElement>('[data-toile]'), L, L);
+    const inV = q<HTMLInputElement>('[data-vitesse]'), btnForcer = q<HTMLButtonElement>('[data-forcer]');
+    let trame = 0, fond: Etoile[] = [], amas: { cx: number; cy: number; nais: number; etoiles: Etoile[] }[] = [], unique = false, forcer = false;
+
+    const etoile = (r: number, phase: number, nais: number, jeune: boolean): Etoile =>
+      ({ r, phase, w: omega(r), duree: jeune ? 1000 + 400 * Math.random() : 0, nais });
+
+    function creerAmas(rAmas: number, abondance: number) {
+      let dAG = 0, theta = 0, essais = 0;
+      do { dAG = 60 + (R_GALAX - 60) * Math.random(); theta = DEUX_PI * Math.random(); essais++; }
+      while (essais < 200 && amas.some((a) => {
+        const x = dAG * Math.cos(theta), y = dAG * Math.sin(theta);
+        return (x - a.cx) ** 2 + (y - a.cy) ** 2 < rAmas * rAmas;
+      }));
+      const etoiles: Etoile[] = [];
+      for (let j = 0; j < abondance; j++) {
+        const d = rAmas * Math.sqrt(Math.random()), a = DEUX_PI * Math.random();
+        const x = dAG * Math.cos(theta) + d * Math.cos(a), y = dAG * Math.sin(theta) + d * Math.sin(a);
+        etoiles.push(etoile(Math.hypot(x, y), Math.atan2(y, x), trame, true));
+      }
+      // la position de l’amas, à sa naissance, sert à éviter les chevauchements
+      return { cx: dAG * Math.cos(theta), cy: dAG * Math.sin(theta), nais: trame, etoiles };
+    }
+
+    function creer(seul: boolean) {
+      unique = seul; trame = 0; amas = [];
+      fond = Array.from({ length: NB_FOND }, () => { const k = 10 + 60 * Math.random(); return etoile(k + (R_GALAX - k) * Math.random(), DEUX_PI * Math.random(), 0, false); });
+      if (seul) amas.push(creerAmas(30, 60));
+      else for (let i = 0; i < 40; i++) amas.push(creerAmas(20, Math.round(30 + 20 * Math.random())));
+      dessine();
+    }
+
+    function renouveler() {
+      // remplace le plus vieil amas par un amas qui naît maintenant
+      let k = 0;
+      amas.forEach((a, i) => { if (a.nais < amas[k].nais) k = i; });
+      if (trame - amas[k].nais < 1000) return;
+      amas.splice(k, 1);
+      amas.push(creerAmas(20, Math.round(30 + 20 * Math.random())));
+    }
+
+    function point(e: Etoile, couleur: string) {
+      const a = e.phase + (trame - e.nais) * e.w;
+      ctx.fillStyle = couleur;
+      ctx.beginPath(); ctx.arc(L / 2 + e.r * Math.cos(a), L / 2 - e.r * Math.sin(a), 1.6, 0, DEUX_PI); ctx.fill();
+    }
+
+    function dessine() {
+      ctx.fillStyle = '#04060d'; ctx.fillRect(0, 0, L, L);
+      for (const e of fond) point(e, '#d9473a');
+      let jeunes = 0;
+      for (const a of amas) for (const e of a.etoiles) {
+        const jeune = trame - e.nais < e.duree;
+        if (jeune) jeunes++;
+        point(e, jeune ? '#ffe27a' : '#d9473a');
+      }
+      ctx.fillStyle = '#fff'; ctx.fillRect(L / 2 - 1, L / 2 - 1, 2, 2);
+      const age = trame * MA_PAR_TRAME;
+      q('[data-age]').textContent = `${fmt(age, 0)} Ma`;
+      q('[data-jeunes]').textContent = `${jeunes}`;
+      q('[data-tour]').textContent = fmt((trame * omega(R_GALAX)) / DEUX_PI, 2);
+      q('[data-vitesse-out]').textContent = `× ${String(VITESSES[+inV.value]).replace('.', ',')}`;
+    }
+
+    let reste = 0;
+    animer(root, q('[data-lecture]'), (dt) => {
+      reste += dt * TRAMES_PAR_S * VITESSES[+inV.value];
+      while (reste >= 1) {
+        reste -= 1; trame++;
+        if (forcer && !unique && trame > 1000 && trame % 50 === 25) renouveler();
+      }
+      dessine();
+    });
+    q('[data-creer]').addEventListener('click', () => creer(false));
+    q('[data-unique]').addEventListener('click', () => creer(true));
+    btnForcer.addEventListener('click', () => { forcer = !forcer; btnForcer.setAttribute('aria-pressed', String(forcer)); });
+    inV.addEventListener('input', dessine);
+    creer(false);
+  });
+</script>

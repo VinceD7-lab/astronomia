@@ -1,0 +1,100 @@
+---
+/**
+ * Vitesse d’éloignement et décalage spectral, avec la formule relativiste de l’effet Doppler, et position de la raie
+ * Lyman α décalée dans le spectre. Remplace la calculette JavaScript du site d’origine (GalActCalculette.js).
+ */
+const exemples = [['0,158', '3C 273'], ['0,367', '3C 48'], ['2', 'z = 2'], ['6,419', 'SDSS J1148+5251']] as const;
+// spectre : de 100 à 1 000 nm, échelle linéaire
+const SX = (l: number) => 20 + ((l - 100) / 900) * 560;
+---
+<div class="sim dspec" data-dspec data-pagefind-ignore>
+  <div class="controls">
+    <label>Vitesse v (km/s) <input data-v type="text" inputmode="decimal" autocomplete="off" spellcheck="false" /></label>
+    <label>Décalage spectral z <input data-z type="text" inputmode="decimal" value="0,158" autocomplete="off" spellcheck="false" /></label>
+    <div class="boutons">
+      {exemples.map(([z, n]) => <button type="button" data-ex={z}>{n}</button>)}
+    </div>
+  </div>
+  <svg viewBox="0 0 600 96" role="img" aria-label="Spectre de 100 à 1 000 nanomètres, avec l’ultraviolet, le visible et l’infrarouge ; un trait marque la raie Lyman alpha décalée.">
+    <defs>
+      <linearGradient id="dspec-vis" x1="0" x2="1">
+        <stop offset="0" stop-color="#6a3ad0" /><stop offset=".15" stop-color="#3b5bff" /><stop offset=".33" stop-color="#22b5d6" />
+        <stop offset=".5" stop-color="#3fd35a" /><stop offset=".65" stop-color="#f2e23b" /><stop offset=".8" stop-color="#f39a2b" /><stop offset="1" stop-color="#d8262b" />
+      </linearGradient>
+    </defs>
+    <rect x={SX(100)} y="20" width={SX(380) - SX(100)} height="34" class="uv" />
+    <rect x={SX(380)} y="20" width={SX(750) - SX(380)} height="34" fill="url(#dspec-vis)" />
+    <rect x={SX(750)} y="20" width={SX(1000) - SX(750)} height="34" class="ir" />
+    <text x={(SX(100) + SX(380)) / 2} y="14" text-anchor="middle" class="etiq doux">ultraviolet</text>
+    <text x={(SX(380) + SX(750)) / 2} y="14" text-anchor="middle" class="etiq doux">visible</text>
+    <text x={(SX(750) + SX(1000)) / 2} y="14" text-anchor="middle" class="etiq doux">infrarouge</text>
+    {[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((l) => <text x={SX(l)} y="70" text-anchor="middle" class="etiq doux petit">{l}</text>)}
+    <text x="580" y="88" text-anchor="end" class="etiq doux petit">nm</text>
+    <line data-repos x1={SX(121.6)} x2={SX(121.6)} y1="18" y2="56" class="repos" />
+    <g data-raie><line y1="16" y2="58" class="raie" /><text y="88" text-anchor="middle" class="etiq">Lyα</text></g>
+  </svg>
+  <div class="readout" aria-live="polite">
+    <div><b data-res-beta>–</b><span>vitesse / vitesse de la lumière</span></div>
+    <div><b data-res-approx>–</b><span>approximation v = c z</span></div>
+    <div><b data-res-lya>–</b><span>raie Lyman-alpha observée</span></div>
+  </div>
+  <p class="legende">La raie Lyman α de l’hydrogène est émise à 121,6 nm, dans l’ultraviolet (trait pointillé). Le décalage la fait glisser vers le visible à partir de z ≈ 2,1, puis vers l’infrarouge au-delà de z ≈ 5,2. Au-delà de 1 000 nm, le trait reste au bord du spectre.</p>
+</div>
+
+<style is:global>
+  .dspec svg{margin-top:1rem}
+  .dspec input[type=text]{font-family:var(--mono);font-size:.95rem;color:var(--texte);background:var(--nuit);border:1px solid var(--trait);border-radius:6px;padding:.4rem .55rem;width:100%}
+  .dspec input[aria-invalid=true]{border-color:var(--halpha)}
+  .dspec .etiq{font-family:var(--mono);font-size:12px;fill:var(--texte)}
+  .dspec .etiq.doux{fill:var(--doux)}
+  .dspec .etiq.petit{font-size:10px}
+  .dspec .uv{fill:#3b2a6e}
+  .dspec .ir{fill:#5a1712}
+  .dspec .repos{stroke:var(--texte);stroke-width:1.5;stroke-dasharray:3 3}
+  .dspec .raie{stroke:var(--texte);stroke-width:3}
+  .dspec .dom-UV{color:#9b7bff}.dspec .dom-visible{color:var(--oiii)}.dspec .dom-IR{color:var(--halpha)}
+</style>
+
+<script>
+  import { decalageDeVitesse, vitesseDeDecalage, longueurDecalee, domaine, C_KM_S, LYMAN_ALPHA } from '../../lib/galaxies';
+  import { lireNombre } from '../../lib/evolution';
+  import { fmt } from '../../lib/animation';
+
+  const SX = (l: number) => 20 + ((Math.min(1000, l) - 100) / 900) * 560;
+  const NOMS = { UV: 'ultraviolet', visible: 'visible', IR: 'infrarouge' } as const;
+
+  document.querySelectorAll<HTMLElement>('[data-dspec]').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const inV = q<HTMLInputElement>('[data-v]'), inZ = q<HTMLInputElement>('[data-z]');
+    let source: 'v' | 'z' = 'z';
+
+    function calcule() {
+      let z = NaN;
+      if (source === 'z') {
+        z = lireNombre(inZ.value);
+        if (z >= 0) inV.value = fmt(vitesseDeDecalage(z), 0).replace(/\s/g, ' ');
+      } else {
+        const v = lireNombre(inV.value);
+        if (v >= 0 && v < C_KM_S) { z = decalageDeVitesse(v); inZ.value = String(+z.toPrecision(4)).replace('.', ','); }
+      }
+      const ok = z >= 0 && Number.isFinite(z);
+      (source === 'z' ? inZ : inV).setAttribute('aria-invalid', String(!ok));
+      (source === 'z' ? inV : inZ).setAttribute('aria-invalid', 'false');
+      if (!ok) { for (const c of ['beta', 'approx', 'lya']) q(`[data-res-${c}]`).textContent = '–'; return; }
+      const v = vitesseDeDecalage(z), l = longueurDecalee(LYMAN_ALPHA, z), dom = domaine(l);
+      q('[data-res-beta]').textContent = fmt(v / C_KM_S, 3);
+      const approx = C_KM_S * z;
+      q('[data-res-approx]').textContent = approx > C_KM_S ? `${fmt(approx, 0)} km/s : plus que c !` : `${fmt(approx, 0)} km/s (écart ${fmt((100 * (approx - v)) / v, 0)} %)`;
+      const res = q<HTMLElement>('[data-res-lya]');
+      res.textContent = `${fmt(l, 1)} nm (${NOMS[dom]})`;
+      res.className = `dom-${dom}`;
+      const x = SX(l).toFixed(1), g = q('[data-raie]');
+      g.querySelector('line')!.setAttribute('x1', x); g.querySelector('line')!.setAttribute('x2', x);
+      g.querySelector('text')!.setAttribute('x', x);
+    }
+    inZ.addEventListener('input', () => { source = 'z'; calcule(); });
+    inV.addEventListener('input', () => { source = 'v'; calcule(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => { inZ.value = b.dataset.ex!; source = 'z'; calcule(); }));
+    calcule();
+  });
+</script>
